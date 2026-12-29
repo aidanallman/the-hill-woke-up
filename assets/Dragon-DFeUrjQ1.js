@@ -4387,7 +4387,7 @@ vec3 lookSky(vec3 d){
   float sd = max(dot(d, uSunDir), 0.0);
   float g = pow(sd, 5.0) * 0.38 + pow(sd, 28.0) * 0.42 + az * az * az * low * 0.22;
   c = mix(c, uSkyGlow, clamp(g * uSkyShape.z, 0.0, 1.0));
-  if (uFlash > 0.001) { vec3 fd = normalize(uFlashPos - cameraPosition); c += uFlashColor * uFlash * (0.05 + 0.30 * pow(max(dot(d, fd), 0.0), 14.0)); }
+  if (uFlash > 0.001) { vec3 fd = normalize(uFlashPos - cameraPosition); c += uFlashColor * uFlash * (0.05 + 0.13 * pow(max(dot(d, fd), 0.0), 14.0)); }
   return c;
 }
 // air between the camera and a point: thin up high, thick near the cloud sea
@@ -4412,12 +4412,14 @@ float lookRamp(float ndl, float wrap){
   return soft * soft * 0.35 + smoothstep(-wrap * 0.45, 0.42 + wrap * 0.35, ndl) * 0.65;
 }
 // 1 = keep, 0 = gone: things near the line from camera to hill melt away. a, b: how wide the clear lane is at the camera and at the hill
-float lookClear(vec3 w, float a, float b){
+// past: metres beyond the hill's middle where it stops. Stone stops short of the hill (0), so you still see what you hit. Cloud lets go of the whole village (40)
+float lookClearTo(vec3 w, float a, float b, float past){
   if (uHill.w < 0.01) return 1.0;
   vec3 h = uHill.xyz - cameraPosition, r = w - cameraPosition; float L = max(length(h), 1.0); h /= L; float t = dot(r, h), k = clamp(t / L, 0.0, 1.0), R = mix(a, b, k);
-  float gone = (1.0 - smoothstep(R * 0.75, R * 1.9, length(r - h * t))) * smoothstep(L + 6.0, L - 34.0, t) * smoothstep(-a * 1.5, 0.0, t);
+  float gone = (1.0 - smoothstep(R * 0.75, R * 1.9, length(r - h * t))) * smoothstep(L + 6.0 + past, L - 34.0 + past, t) * smoothstep(-a * 1.5, 0.0, t);
   return 1.0 - max(gone, 1.0 - smoothstep(7.0, 30.0, length(r))) * uHill.w;
 }
+float lookClear(vec3 w, float a, float b){ return lookClearTo(w, a, b, 0.0); }
 float lookGrain(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 vec3 lookGrade(vec3 c){
   c *= uGrade.x;
@@ -4455,7 +4457,7 @@ varying vec3 vLookV;
         #endif
         }`).replace(`#include <normal_fragment_maps>`,`#include <normal_fragment_maps>
           ${c} vec3 lookN = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
-          ${n.clear?`{ float cl = lookClear(lookW, ${l7(n.clear[0])}, ${l7(n.clear[1])}); if (cl < 0.995) cl = clamp(cl * 1.35 - 0.12 + (lookGrain(gl_FragCoord.xy) - 0.5) * 0.24, 0.0, 1.0); if (cl < 0.02) discard; diffuseColor.a = cl; }`:``}
+          ${n.clear?`{ float cl = lookClear(lookW, ${l7(n.clear[0])}, ${l7(n.clear[1])}); cl = clamp(cl * 1.25 - 0.12, 0.0, 1.0); if (cl < 0.004) discard; diffuseColor.a = cl; }`:``}
           ${n.color||``}`).replace(`#include <lights_fragment_begin>`,c7||=X.lights_fragment_begin.replace(`#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )`,`#if 0`).replace(`#if ( NUM_SUN_LIGHTS > 0 ) && defined( RE_Direct )`,`#if 0`)).replace(`#include <opaque_fragment>`,`
           float lookNdl = dot(lookN, uSunDir);
           float lookSh = lookShadow() * lookCloudShade(lookW); ${n.shadow||``}
