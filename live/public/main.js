@@ -46,7 +46,7 @@ function titleAt() { const [x, y, s] = scene.L.title; return [x, scene.L.W === 1
 function lettering() {
   const L = scene.L, [x, y0, s] = titleAt(), glowC = 'rgba(6,18,38,.5)', col = night.hour > 6.7 && night.hour < 17 ? '#20344a' : '#fdf0cf'; const o = { align: 'center', color: col, halo: night.hour > 6.7 && night.hour < 17 ? null : glowC, haloW: 20 };
   write(ctx, 'The night shift', x, y0, s, { ...o, weight: 12.5 }); const h = night.hour, hh = Math.floor(h), mm = String(Math.floor(h % 1 * 60)).padStart(2, '0'), clock = `${(hh + 11) % 12 + 1}:${mm} ${h < 5 ? 'in the night' : h < 12 ? 'in the morning' : h < 18 ? 'in the afternoon' : 'at night'}`;
-  write(ctx, REPLAY ? 'Real AI agents, building a game overnight' : 'Real AI agents, building a game right now', x, y0 + s * .62, L.letter * .92, { ...o, weight: 11 }); write(ctx, clock, x, y0 + s * .62 + L.letter * 1.25, L.letter * .92, { ...o, weight: 11, color: col === '#fdf0cf' ? '#ffd98a' : '#8a4a24' });
+  write(ctx, REPLAY ? 'AI agents building a game: one real night, sped up' : 'Real AI agents, building a game right now', x, y0 + s * .62, L.letter * .92, { ...o, weight: 11 }); write(ctx, clock, x, y0 + s * .62 + L.letter * 1.25, L.letter * .92, { ...o, weight: 11, color: col === '#fdf0cf' ? '#ffd98a' : '#8a4a24' });
 }
 function hoverSign() { hover.T -= 1 / 60; if (hover.T <= 0 && !hover.stay) { hover = null; return; } const { x, y, text } = hover, K = scene.L.letter * .8, W = Math.min(measure(text, K), 520); const lines = wrapT(text, K, 520), w = Math.max(...lines.map(l => measure(l, K))) + 30, h = lines.length * K * 1.05 + 18, X = clamp(x, w / 2 + 14, scene.L.W - w / 2 - 14), Y = Math.max(view.y0 + h + 10, y - 40); ctx.fillStyle = 'rgba(8,16,28,.4)'; ctx.fillRect(X - w / 2 + 5, Y - h + 7, w, h); ctx.fillStyle = '#c79c66'; ctx.fillRect(X - w / 2, Y - h, w, h); lines.forEach((l, i) => write(ctx, l, X, Y - h + 9 + K * (i * 1.05 + .74), K, { align: 'center', color: '#241608' })); }
 import { wrap as wrapT } from './hand.js';
@@ -66,6 +66,6 @@ async function start() {
   if (Q.has('test')) (window.__night = night, window.__say = (agent, type, text, to) => night.event({ t: evT, agent, type, text, to }), window.__act = (agent, kind, file) => night.event({ t: evT, agent, kind, file }));
   if (!REPLAY && !STEP) { const es = new EventSource('./events'); es.onmessage = m => { const e = JSON.parse(m.data); let i = events.length; while (i > at && events[i - 1].t > e.t) i--; events.splice(i, 0, e); if (e.type) { stars(); stage.order8 = order8; } }; }
   window.__step = (dt, skip) => step(dt, skip); window.__info = () => ({ play, dur, evT, n: events.length }); if (STEP) { step(0); return; }
-  let last = performance.now(); const loop = now => { requestAnimationFrame(loop); if (!REPLAY && now - last < 30) return; const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt); }; requestAnimationFrame(loop);
+  let last = performance.now(); const loop = now => { requestAnimationFrame(loop); if (!REPLAY && now - last < 30) return; const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; step(dt); }; requestAnimationFrame(loop);
 }
 start();

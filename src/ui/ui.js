@@ -62,7 +62,7 @@ export class UI {
   event(e) { // a fall or a homecoming
     const back = e.type === 'caught' || e.type === 'home', key = back ? 'wb' : 'wo', i = this[key] = (this[key] ?? -1) + 1, text = back ? say.back(e, i) : say.over(e, i); this.line.note(text, back ? 'back' : 'over', { kind: e.kind, name: e.name, look: e.look }); this.live.textContent = text;
   }
-  note(text, tone = 'plain') { this.line.note(text, tone); this.live.textContent = text; }
+  note(text, tone = 'plain', live = null) { this.line.note(text, tone, null, live); this.live.textContent = text; }
   hint(mode) { this.hintT = 0; this.hintMode = mode; }
   endHint() { if (this.hintT >= 0 && this.hintT < 3.1) this.hintT = Math.max(this.hintT, 3.1); }
   showCard(photo, result) { this.card = { photo, result, portrait: this.portrait, k: 0 }; this.#card(); this.set('card'); this.live.textContent = `${result.aboard} aboard. ${result.verdict}`; }
@@ -76,7 +76,7 @@ export class UI {
     this.title.update(dt, { w, h, hand: s.hillAt, handText: WORDS.poke, safeBottom: safe.b });
     this.line.update(dt, { roll: s.roll, rollRate: s.rollRate, portrait, w, safeTop: safe.t, way: s.way ?? null }); this.tea.update(dt, { lean: s.lean, tilt: s.screenTilt, level: s.level, alarm: s.alarm, portrait, reduced: this.reduced, bottom: safe.b });
     if (!this.pauseBtn.hidden) { const k = portrait ? 0.86 : 1; Object.assign(this.pauseBtn.style, { left: '8px', top: safe.t + 24 + 'px', width: 150 * k + 'px', height: 130 * k + 'px' }); }
-    this.chalk.update(this.mode === 'paused' ? 0 : dt, w, h, this.mode === 'play' || this.mode === 'landing' || this.mode === 'paused'); this.#hint(dt, s.catchAt); if (!this.bell.hidden) this.#bell(dt);
+    this.chalk.update(this.mode === 'paused' ? 0 : dt, w, h, this.mode === 'play' || this.mode === 'landing' || this.mode === 'paused', safe.t); this.#hint(dt, s.catchAt); if (!this.bell.hidden) this.#bell(dt);
     if (this.row.length) this.#row(dt, T);
   }
   #row(dt, T) {

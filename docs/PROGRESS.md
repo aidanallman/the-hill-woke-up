@@ -83,3 +83,18 @@ Weak or unchecked
 **Checks.** `node tools/autoplay.mjs tries skilled thrash rest --seeds 1,2,3 -v`. `node tools/replay.mjs a1 a2` plays the two judges' recorded hands again. Players live in `tools/players.mjs`.
 **At the door.** The watchman is inline in index.html: hears a script that never came, starts over twice (second time on the light tier), then shows a drawn hill to tap. It retries the dragon files itself. `game.js` tells it how loading goes (`__door.beat`, `.up`, `.again`).
 **Weak.** The clumsy bot now lands 23 to 38 (seeds 1 to 6), so somebody worse than it can still lose in the Needles. One second of plain white between storm and herd. Geese are small until close, hence the red chalk. No real phone, gamepad or reduced motion check since the redesign.
+
+## Public release
+
+First public build 03:28 on Dec 29 from fa3f509, at https://aidanallman.github.io/the-hill-woke-up/ (replay at watch/). The public repo has its own short history: main holds the files, gh-pages holds the build. The working history stays on this machine. To update: `tools/publish.sh "what changed" workfolder`, where workfolder holds checkouts `pub` (main), `site` (gh-pages) and `scan.sh`. Checked on release: 30 of 30 cold loads with the processor slowed six times (slowest 5.1 s), one full flight won with 12 on the frozen copy, one lost with 9 on the live address.
+
+## Pilot, after the director's phone flight (04:28, Dec 29)
+**Changed.** Name tags are laid out in one place, `arrange()` in `src/ui/chalk.js`: one arrow a side, shared; rings that touch become one; a tag that finds no free spot is left off. The red low note reads its number off the sheet. Any knock against stone says so (`graze()` in run.js), and "Oof" stays up 2 s because people go over about 0.8 s after the hit and the old word was fading by then. First picture is a still of the real title view (`public/title-tall.webp` 33 KB, `title-wide.webp` 62 KB, made with `shot.mjs --webp`); remake both if `TITLE` in camera.js changes. The drawn hill shows only if the still never came and loading has failed. Share tags and `public/og.jpg`.
+**First minute.** `PLAN` meadow and clouds: more people, closer, one flock of geese (was two). Arches cost four (was three).
+**Bots, phone shape, seeds 1, 2, 3.** `gentle` is new: slow and smooth side to side, roughly toward people.
+- gentle at 0:45: 27, 30, 32. At 1:00: 25, 30, 28. Home with 20, 33, 22. On a laptop, seed 3: 28 at 0:45
+- tries home with 27, 24, 23. skilled home with 46, 55, 42
+- thrash lost at 34, 42, 35 s
+- rest 23, 24, 23 at 0:45, 20, 22, 22 at 1:00, lost at 173, 181, 181 s
+**Looked at.** Load frame by frame in both shapes, "Tap to try again" with and without the still, key hint, arrow steering, Escape and Enter, tapping a sheep, soft and rough landing (Bump, three over), reduced motion (title camera still, shake switched off).
+**Weak.** A resting hand is only 2 to 4 down at 1:00 and loses at the very end of its luck: two near variants of the tuning got it home with 10 and 11. It gets shoved into waiting people when stone pushes it aside. An off-screen arrow can still sit on top of a ring at the edge. Real phone still unchecked.

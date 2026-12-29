@@ -13,13 +13,13 @@ export const TUNE = {
   ahead: 300, side: [36, 54], reach: { x: 26, z: 34, up: 18, down: 14 }, // where people wait, and how close is close enough
   lead: { squall: 2.8, wash: 5.8 }, // the rest are set out TUNE.ahead metres early
   near: 17,            // metres of daylight that still count as a near miss
-  bump: { tower: 2, arch: 3, geese: 4, cell: 3, dragon: 3, wash: 2 }, // how many a hit sends over
+  bump: { tower: 2, arch: 4, geese: 4, cell: 3, dragon: 3, wash: 2 }, // how many a hit sends over
   rest: 2.6,           // seconds to get your breath back before the next thing may hit us
 };
 // seconds into each stretch, what, and how. side: 1 right, -1 left, 0 straight ahead, otherwise it swaps sides by itself
 const PLAN = {
-  meadow: [[4.6, 'one', { want: 'Kevin', off: 17 }], [8.4, 'one', { off: 30 }]],
-  clouds: [[4, 'two'], [8.5, 'one'], [14, 'geese'], [15, 'curve'], [20.5, 'highlow'], [24.5, 'geese'], [26, 'fork']],
+  meadow: [[4.6, 'one', { want: 'Kevin', off: 17 }], [8.4, 'two', { off: 34 }]],
+  clouds: [[3, 'curve', { n: 3, off: 38 }], [7.5, 'two', { off: 39 }], [12, 'curve', { n: 4, off: 40 }], [16.5, 'geese'], [18, 'curve', { off: 46 }], [22.5, 'two', { off: 39 }], [26, 'fork']], // gathering: friends close by, one flock to learn on. The stones do the testing
   needles: [[2, 'one'], [7, 'two'], [12, 'one', { dy: -16 }], [17, 'curve', { n: 3 }], [22, 'one'], [26.5, 'two'], [31, 'one', { dy: -16 }], [35.5, 'ring'], [40, 'one'], [43, 'two']],
   weather: [[2, 'one'], [4, 'cell'], [7, 'two'], [11, 'squall'], [12.5, 'one'], [16, 'cell'], [18.5, 'curve', { n: 3 }], [24, 'squall'], [25.5, 'one'], [29, 'cell'], [31, 'two'], [35.5, 'cell'], [37, 'one']],
   herd: [[0.5, 'curve'], [5, 'curve'], [9.5, 'two'], [11.8, 'wash'], [15, 'curve'], [18.5, 'highlow'], [22, 'curve'], [26, 'fork']],
@@ -58,7 +58,7 @@ export class Course {
     // swap sides, but lead back toward the middle when we have wandered
     let side = o.side ?? -this.side; if (o.side === undefined && Math.abs(rest - road) > 60) side = -Math.sign(rest - road); if (side) this.side = side; const x = rest + side * off, dy = o.dy || 0, S = side || 1;
     if (type === 'one') this.put(x, y, z, { dy, want: o.want });
-    else if (type === 'two') { this.put(x, y, z); this.put(rest - side * Math.max(33, off * 0.8), y, z - 125); }
+    else if (type === 'two') { this.put(x, y, z); this.put(rest - side * Math.max(39, off * 0.8), y, z - 125); }
     else if (type === 'curve') { const n = o.n || 5; for (let i = 0; i < n; i++) { const u = i / (n - 1); this.put(rest + S * (Math.max(35, off * 0.85) + Math.sin(u * Math.PI) * 34), y + Math.sin(u * Math.PI) * 5, z - i * 34); } }
     else if (type === 'highlow') { this.put(x, y + 24, z, { dy: 24 }); this.put(rest - side * Math.max(33, off * 0.75), y - 20, z - 150, { dy: -20 }); }
     else if (type === 'fork') { for (let i = 0; i < 3; i++) this.put(rest - off - 6 + i * 5, y + (i % 2) * 5, z - i * 12, { want: 'sheep', free: 1 }); this.put(rest + off + 8, y, z - 12, { want: ['piano', 'cow', 'boat', 'bed', 'granny'].find(k => this.out().some(q => q.kind === k)), free: 1 }); }
@@ -100,7 +100,7 @@ export class Course {
   }
   // something hit the hill. side is where it came from; they go over on the far side, or the low one
   thump(type, side) {
-    const { run } = this, f = run.flight, rx = Math.cos(f.heading), rz = Math.sin(f.heading); this.rest = TUNE.rest; run.bumps++; f.addJolt(-side * rx * 5, 2.6, -side * rz * 5); if (f._roll) f._roll.v -= side * 2.6; f.speed *= type === 'tower' ? 0.74 : 0.88; run.row = 0; run.gapT = 2.2; run.rig.bump(1.1); run.ui.tea.jolt(1.6); run.emit('bump', f.base); run.slow = Math.max(run.slow, 0.45); run.hits.push(type); run.pop('Oof', null);
+    const { run } = this, f = run.flight, rx = Math.cos(f.heading), rz = Math.sin(f.heading); this.rest = TUNE.rest; run.bumps++; f.addJolt(-side * rx * 5, 2.6, -side * rz * 5); if (f._roll) f._roll.v -= side * 2.6; f.speed *= type === 'tower' ? 0.74 : 0.88; run.row = 0; run.gapT = 2.2; run.rig.bump(1.1); run.ui.tea.jolt(1.6); run.emit('bump', f.base); run.slow = Math.max(run.slow, 0.45); run.hits.push(type); run.pop('Oof', null, true, '#ff6a45'); run.saidT = run.t;
     const n = TUNE.bump[type] + (this.r() < 0.4 ? -1 : 0); run.knock(n, -side); this.seenIt('hit ' + type);
   }
   close(type) { const { run } = this; run.near++; run.village.cheer(0, 0, 40); run.sound.play('cheer', { gain: 0.6 }); run.pop('Close!', null); this.seenIt('near ' + type); }

@@ -8,8 +8,8 @@ export class Line {
   reset(n) { this.shown = this.count = n; this.flip = 0; this.notes.length = this.queue.length = 0; }
   set(n) { if (n === this.count) return; const d = n - this.count; this.count = n; this.v += d < 0 ? -5 : 4; if (this.flip <= 0) this.flip = 1; this.bump = d; }
   // One note at a time, always in the same place, with the face of whoever it is about. Several at once share one.
-  note(text, tone, who = null) { // tone: over | back | plain | loud
-    if (tone === 'loud') { this.queue.length = 0; for (const n of this.notes) if (!n.off) n.off = 1e-3; this.queue.push({ text, tone, who, n: 1 }); return; }
+  note(text, tone, who = null, live = null) { // tone: over | back | plain | loud. live: says it afresh from the number on the sheet, so the two always agree
+    if (tone === 'loud') { this.queue.length = 0; for (const n of this.notes) if (!n.off) n.off = 1e-3; this.queue.push({ text, tone, who, n: 1, live }); return; }
     const now = this.notes.find(q => !q.off), same = this.queue.find(q => q.tone === tone && who) || (now && who && now.tone === tone && now.t < 0.9 ? now : null);
     if (same) { same.n++; same.text = same.who.name + ' and ' + (same.n - 1) + ' more ' + (tone === 'over' ? 'are over the side' : 'are aboard'); return; }
     this.queue.push({ text, tone, who, n: 1 }); if (this.queue.length > 2) this.queue.splice(this.queue.findIndex(q => q.tone !== 'loud'), 1);
@@ -22,7 +22,7 @@ export class Line {
     if (this.flip > 0) { const was = this.flip; this.flip -= dt * 3.2; if (was > 0.5 && this.flip <= 0.5) this.shown = this.count; if (this.flip <= 0 && this.shown !== this.count) this.flip = 1; }
     const cur = this.notes.find(n => !n.off), hold = cur && ({ loud: 4.6, plain: 3.8 }[cur.tone] || 3); if (cur && cur.t > (this.queue.length ? Math.min(hold, 2.2) : hold) && !(cur.tone === 'loud' && cur.t < hold)) cur.off = 1e-3;
     if (this.queue.length && !this.notes.length) this.notes.push({ ...this.queue.shift(), t: 0, a: -0.22, v: 1.2, off: 0, seed: ++this.seed });
-    for (const n of this.notes) { n.t += dt; step(n, 30, 2.8); if (n.off) n.off += dt; } this.notes = this.notes.filter(n => n.off < 0.2); this.way = way;
+    for (const n of this.notes) { if (n.live) { if (this.shown < 10) n.off = n.off || 1e-3; else n.text = n.live(this.shown); } n.t += dt; step(n, 30, 2.8); if (n.off) n.off += dt; } this.notes = this.notes.filter(n => n.off < 0.2); this.way = way;
     this.#draw(portrait, w, safeTop);
   }
   #draw(portrait, sw, top) {

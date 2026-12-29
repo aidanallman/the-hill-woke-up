@@ -37,7 +37,8 @@ try {
   const { Game } = await import('./game/game.js'); const g = window.__g0 = new Game({ canvas, ui, input, params, reduced }); await g.load(); game = g; door.up(); cancelAnimationFrame(raf); document.body.classList.add('ready');
   window.__step = (dt, skipRender) => { game.step(dt, skipRender); }; Object.defineProperty(window, '__game', { get: () => game.state() }); if (params.has('dev')) window.__dev = game;
   if (early) game.press();
-  if (!stepping) { let was = performance.now(); game.renderer.setAnimationLoop(now => { const ms = now - was; was = now; if (document.hidden) return; game.measure(ms); game.step(Math.min(0.05, ms / 1000)); }); }
+  if (!stepping) { let was = -1; game.renderer.setAnimationLoop(now => { const ms = was < 0 ? 16.7 : Math.max(0, now - was); was = Math.max(was, now); // the first frame can be stamped before this line ran: time must never run backwards, the springs explode
+      if (document.hidden) return; game.measure(ms); game.step(Math.min(0.05, ms / 1000)); }); }
 } catch (e) {
   console.error(e); const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   if (gl) door.again(); else { door.up(); sorry('The hill will not wake up in this browser. It needs WebGL 2, so try a newer one.'); }

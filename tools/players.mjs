@@ -1,4 +1,4 @@
-// The four players. Each one looks at window.__game and answers with a stick, -1 to 1.
+// The players. Each one looks at window.__game and answers with a stick, -1 to 1.
 const clamp = (x, l = 1) => Math.max(-l, Math.min(l, x));
 export const across = n => { const s = Math.min(1, Math.abs(n)); return Math.sign(n) * (s < 0.01 ? 0 : 0.045 + 0.955 * (1 - Math.pow(1 - s, 1 / 1.2))); };
 export const hand = n => { const s = Math.abs(n); let x = s; for (let i = 0; i < 12; i++) x -= (0.62 * x + 0.38 * x ** 3 - s) / (0.62 + 1.14 * x * x); return Math.sign(n) * (s < 0.01 ? 0 : 0.045 + 0.955 * Math.min(1, x)); };
@@ -8,6 +8,8 @@ export const nearest = (g, far) => { let b = null; for (const p of g.people) { i
 const dodge = (g, far, room) => { let b = null; for (const d of g.dangers) { if (d.x === undefined || d.hit) continue; const r = rel(g.flight, d); if (r.a < 0 || r.a > far) continue; const want = d.r + (d.type === 'tower' ? 27 : 13) + room; if (d.type === 'arch') { if (!b || r.a < b.a) b = { a: r.a, x: clamp(r.l / 60, 0.6), y: r.a < 260 ? -0.45 : 0 }; } else if (Math.abs(r.l) < want && (!b || r.a < b.a)) b = { a: r.a, x: (r.l > 0 ? -1 : 1) * clamp((want - Math.abs(r.l)) / 22 + 0.25, 1), y: 0 }; } return b; };
 export const BRAINS = {
   tries(g, m) { (m.q ||= []).push(g); const old = m.q.length > 2 ? m.q.shift() : m.q[0]; const T = nearest(old, 240), D = dodge(old, 130, 2); let x = 0, y = 0; if (T) [x, y] = seek(old, T, 1.7); if (m.r() < 0.25) m.off = m.r.range(-0.22, 0.22); x += m.off || 0; if (D) x = D.x * 0.8, y = D.y; if (old.alarm > 1) x *= 0.45; return { x: clamp(x, 0.62), y: clamp(y, 0.6) }; },
+  // a careful beginner: slow and smooth from side to side, only roughly toward people, sees danger and does little about it
+  gentle(g, m) { m.t = (m.t || 0) + 0.25; const T = nearest(g, 200); let x = Math.sin(m.t * 0.6 + (m.ph ??= m.r() * 6)) * 0.26; if (T) x += clamp(T.l / 60) * 0.3; m.x = (m.x || 0) + (x - (m.x || 0)) * 0.3; return { x: clamp(m.x, 0.5), y: 0 }; },
   // tries thirty lines through the next seven seconds and takes the one with most friends and least stone
   skilled(g, m) {
     const f = g.flight, L = 110, slip = Math.tan(clamp(f.heading, 0.7)), flat = p => ({ a: f.z - p.z, l: p.x - f.x, y: p.y - f.y }); let best = 0, top = -1e9; const D = g.dangers.filter(d => d.x !== undefined && !d.hit).map(d => ({ d, ...flat(d) })).filter(q => q.a > -10 && q.a < 330), P = g.people.filter(p => /float/.test(p.state)).map(flat).filter(q => q.a > 15 && q.a < 330);

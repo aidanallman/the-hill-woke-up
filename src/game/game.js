@@ -63,7 +63,7 @@ export class Game {
   resume() { if (!this.paused) return; this.paused = false; this.ui.set('play'); this.sound.play('tap'); }
   togglePause() { this.paused ? this.resume() : this.pause(); }
 
-  step(dt, skipRender) { this.tick(dt, skipRender); }
+  step(dt, skipRender) { this.tick(Math.max(0, dt), skipRender); }
   tick(dt, skipRender) {
     const { run, rig, ui, ctx, flight: f, dragon } = this; this.t += dt; this.frames++; run.slow = Math.max(0, run.slow - (this.paused ? 0 : dt)); this.pace = (this.pace ?? 1) + ((run.slow > 0 ? 0.42 : 1) - (this.pace ?? 1)) * (1 - Math.exp(-dt / (run.slow > 0 ? 0.05 : 0.16))); const h = this.paused ? 0 : dt * this.pace; this.input.update(dt);
     if (h || !this.frames || dt === 0) {
@@ -88,12 +88,10 @@ export class Game {
   // chalk marks: who just went over, and for the very first one, who is waiting to be fetched
   #chalk() {
     const { run, ui, camera: cam, v } = this, at = p => { v.copy(p).project(cam); const back = v.z > 1; return { x: (v.x * (back ? -9 : 1) + 1) / 2 * ui.w, y: (1 - v.y * (back ? -1 : 1)) / 2 * ui.h }; }, L = run.drifters.list, M = ui.chalk.marks = [], R = p => clamp(5.5 * ui.h / (2 * Math.tan(cam.fov * Math.PI / 360) * Math.max(20, cam.position.distanceTo(p))), 20, 54); if (run.phase !== 'play') { run.pops.length = 0; ui.chalk.wind = null; ui.chalk.dangers = []; return; }
-    for (const d of run.down) { const q = L.find(x => x.id === d.id && x.state !== 'sweep'); if (!q) continue; const m = { ...at(q.pos), r: R(q.pos), id: d.id, name: d.name, t: d.t, a: 1 - smooth(6.8, 8, d.t), n: 1 }, o = M.find(o => Math.hypot(o.x - m.x, o.y - m.y) < (o.r + m.r) * 0.95); // a bunch gets one ring
-      if (o) { const s = 1 / (o.n + 1), x = o.x + (m.x - o.x) * s, y = o.y + (m.y - o.y) * s; o.r = Math.min(92, Math.max(o.r + Math.hypot(o.x - x, o.y - y), m.r + Math.hypot(m.x - x, m.y - y))); o.x = x; o.y = y; o.n++; o.t = Math.max(o.t, m.t); o.a = Math.max(o.a, m.a); } else M.push(m); }
-    for (const m of M) if (m.n > 1) m.name += ' and ' + (m.n - 1) + ' more';
+    for (const d of run.down) { const q = L.find(x => x.id === d.id && x.state !== 'sweep'); if (!q) continue; M.push({ ...at(q.pos), r: R(q.pos), id: d.id, name: d.name, t: d.t, a: 1 - smooth(6.8, 8, d.t) }); } // chalk.js gathers bunches and finds room for the names
     const k = run.course.held[0]; if (k && !run.caught && run.course.log.length < 3 && !run.down.length) M.push({ ...at(k.d.pos), r: R(k.d.pos) * 1.15, id: k.id, name: k.d.name, t: k.t, a: 1 }); if (k && !run.caught && M.length === 1 && M[0].id === k.id) M[0].name = tell.under(k.d.name); ui.chalk.wind = run.course.squall ? { side: run.course.squall.side, t: run.course.squall.t, text: tell.lean(run.course.squall.side) } : null;
     const f = run.flight; ui.chalk.dangers = []; for (const q of run.course.danger) { const p = q.pos, dx = p.x - f.base.x, dz = p.z - f.base.z, a = dx * Math.sin(f.heading) - dz * Math.cos(f.heading), k = smooth(290, 250, a) * smooth(16, 45, a); if (q.hit || k < 0.02) { q.ph = 0; continue; } q.ph = (q.ph || 0) + 0.12 + 0.3 * (1 - clamp(a / 290, 0, 1)); const c = at(p), rad = clamp(q.r * 1.25 * ui.h / (2 * Math.tan(cam.fov * Math.PI / 360) * Math.max(30, cam.position.distanceTo(p))), 30, 120); ui.chalk.dangers.push({ ...c, r: rad, a: k, ph: q.ph }); }
-    for (const p of run.pops.splice(0)) ui.chalk.pop(p.text, p.pos ? at(p.pos) : null, p.big);
+    for (const p of run.pops.splice(0)) ui.chalk.pop(p.text, p.pos ? at(p.pos) : null, p.big, p.color);
   }
   render() { const r = this.renderer; r.info.reset(); r.render(this.scene, this.camera); }
   #ending(dt) {

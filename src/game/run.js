@@ -19,7 +19,7 @@ export class Run {
   }
   reset({ phase = 'title', stage = null, wander = false } = {}) {
     const f = this.flight; this.r = rng(this.seed * 7919 + 13); this.phase = phase; this.t = 0; this.phaseT = 0; this.wander = wander; this.lost = new Map(); this.found = []; this.won = false; this.over = false; this.caught = 0; this.fell = 0; this.bumpT = 0; this.bumps = 0; this.alarm = 0; this.lean = 0; this.asleep = false; this.lostAt = 0; this.gapT = 0; this.row = this.bestRow = this.near = 0; this.rowT = 0; this.slow = 0; this.hits = []; this.pops = []; this.down = []; this.touch = 0; this.touched = false; this.homing = 0; if (this.course) this.course.stop(); this.fall = null; this.fallK = 0; this.lonely = 0; f.wind.set(0, 0, 0);
-    this.village.reset && this.village.reset(); this.drifters.reset && this.drifters.reset(); this.recent = []; this.knocked = 0; this.warned = false; this.teaSaid = false; this.goalSaid = false; this.waves = this.village.volleys.map(w => [...w]); this.flung = new Set(this.waves.flat()); if (phase !== 'title') { for (const w of this.waves) for (const id of w) this.#leave(id); this.waves = []; }
+    this.village.reset && this.village.reset(); this.drifters.reset && this.drifters.reset(); this.recent = []; this.knocked = 0; this.warned = false; this.teaSaid = false; this.goalSaid = false; this.waves = this.village.volleys.map(w => [...w]); this.flung = new Set(this.waves.flat()); this.saidT = -9; if (phase !== 'title') { for (const w of this.waves) for (const id of w) this.#leave(id); this.waves = []; }
     this.aboard = this.#count(); this.start = VILLAGE;
     if (phase === 'title') { f.sleepAt(0, this.#ground(0, 0), 0, 0); this.dragon.wakeAt(0); }
     else { const s = stage ? S(stage).from + (stage === 'meadow' ? 420 : 40) : S('clouds').from + 30, p = route.pathAt(-s, this.a), n = route.pathAt(-s - 30, this.b); if (route.lineX) { p.x = route.lineX(s); n.x = route.lineX(s + 30); } f.place(p.x, p.y, p.z, Math.atan2(n.x - p.x, p.z - n.z)); this.dragon.free(); Object.assign(this.dragon.pose, { sleep: 0, eye: 1, wings: 1, jaw: 0, pupil: 0.35 }); this.dragon.pose.look.x = this.dragon.pose.look.y = 0; }
@@ -29,7 +29,9 @@ export class Run {
   #fling(ids) { this.village.fling(ids); this.sound.play('gasp', { gain: 0.9 }); this.rig.bump(0.5); }
   knock(n, side) { this.hop(4.2); if (this.stage === 'weather') n = Math.min(n, Math.max(1, 5 - this.recent.length)); const L = this.village.knock(n, side); this.knocked += L.length; return L; }
   hop(k) { for (const s of this.village.slide.items) if (/calm|worried|home|daze/.test(s.mode)) { s.vy = k * (0.75 + 0.5 * ((s.id * 0.618) % 1)); s.y = 0.01; if (s.mode !== 'home') { s.mode = 'worried'; s.t = 0; } } }
-  pop(text, pos, big) { this.pops.push({ text, pos: pos ? pos.clone() : null, big }); }
+  pop(text, pos, big, color) { this.pops.push({ text, pos: pos ? pos.clone() : null, big, color }); }
+  // whatever touches stone says so, or nobody knows why the sheep are leaving
+  graze(text = 'Oof') { if (this.t - (this.saidT ?? -9) < 2.4) return; this.saidT = this.t; this.pop(text, null, text === 'Oof', '#ff6a45'); this.emit('bump', this.flight.base); this.rig.bump(0.5); }
   missed() { if (this.rowT <= 0) this.row = 0; }
   #ground(x, z) { return this.world.groundAt ? this.world.groundAt(x, z) : 0; }
   #count() { const n = this.village.aboard; return typeof n === 'number' ? n : VILLAGE; }
@@ -90,12 +92,12 @@ export class Run {
     const f = this.flight, w = this.world, a = this.a;
     let held = false; this.ghost = (this.ghost || 0) - dt; if (w.collide && this.ghost < 0) for (const [x, y, z, r] of [[0, 0, -72, 8], [0, 0, 0, 22], [62, 0, 0, 9], [-62, 0, 0, 9]]) {
       a.set(x, y, z).applyQuaternion(f.quat).add(f.base); const h = w.collide(a, r, this.hit) || this.hit; if (!h.hit) continue;
-      if (h.normal.y < -0.22) { f.base.y -= 30 * dt; if (f._pitch) f._pitch.v -= 3 * dt; if (this.bumpT <= 0) { this.bumpT = 1.5; this.course.stone(h.id ?? 'arch' + Math.round(this.s / 300), 'arch', Math.sign(f.roll) || 1); } continue; } // that was the arch
+      if (h.normal.y < -0.22) { f.base.y -= 30 * dt; if (f._pitch) f._pitch.v -= 3 * dt; if (this.bumpT <= 0) { this.bumpT = 1.5; if (!this.course.stone(h.id ?? 'arch' + Math.round(this.s / 300), 'arch', Math.sign(f.roll) || 1)) this.graze(); } continue; } // that was the arch
       const wing = x !== 0; held = true; if (h.id !== undefined) this.stoneId = h.id; f.base.addScaledVector(h.push, ease(0.06, dt)); const nx = h.normal.x, nz = h.normal.z, l = Math.hypot(nx, nz) || 1, into = Math.min(0, (f.vel.x * nx + f.vel.z * nz) / l); f.base.x -= nx / l * into * dt; f.base.z -= nz / l * into * dt;
-      if (wing) { f.heading += Math.sign(x) * -0.5 * dt; if (this.scrapeT > 0 || this.course.rest > 0) continue; this.scrapeT = 1.6; f.addJolt(-Math.sign(x) * 1.5, 0.8, 0); this.rig.bump(0.35); this.emit('gust', a); continue; } // a wing tip only slides by
+      if (wing) { f.heading += Math.sign(x) * -0.5 * dt; if (this.scrapeT > 0 || this.course.rest > 0) continue; this.scrapeT = 1.6; f.addJolt(-Math.sign(x) * 1.5, 0.8, 0); this.rig.bump(0.35); this.emit('gust', a); this.graze('Scrape'); continue; } // a wing tip only slides by
       // turn along the stone, whichever way leads onward
       const on = route.pathAt(f.base.z - 140, this.b).sub(f.base), sgn = (-nz * on.x + nx * on.z) >= 0 ? 1 : -1, tx = -nz * sgn, tz = nx * sgn; f.heading += wrapA(Math.atan2(tx, -tz) - f.heading) * ease(0.4, dt); f.base.x += tx / l * 9 * dt; f.base.z += tz / l * 9 * dt;
-      if (this.bumpT <= 0) { this.bumpT = 1.5; this.course.stone(h.id ?? 'rock' + Math.round(this.s / 200), 'tower', -Math.sign(nx * Math.cos(f.heading) + nz * Math.sin(f.heading) || 1)); }
+      if (this.bumpT <= 0) { this.bumpT = 1.5; if (!this.course.stone(h.id ?? 'rock' + Math.round(this.s / 200), 'tower', -Math.sign(nx * Math.cos(f.heading) + nz * Math.sin(f.heading) || 1))) this.graze(); }
     }
     // never stuck: after a second against the same stone it is let round the nearer side
     this.wedged = held ? (this.wedged || 0) + dt : Math.max(0, (this.wedged || 0) - dt * 2); if (!this.wedged) this.way = 0; if (this.wedged > 0.8) { if (!this.way) { const c = (w.course || []).find(c => c.id === this.stoneId), d = f.base.x - (c ? c.x : route.pathX(this.s)); this.way = (Math.sign(d) || 1) * (c && c.type === 'arch' && Math.abs(d) < c.r + 18 ? -1 : 1); } f.base.x += this.way * 34 * dt; if (this.wedged > 2.2) { this.ghost = 1.6; this.wedged = 0; } }
@@ -135,7 +137,7 @@ export class Run {
   // the few things worth saying, each once and when it matters
   #teach() {
     if (this.wander) return; if (!this.goalSaid && this.t > 10.4) { this.goalSaid = true; this.ui.note(tell.goal); } if (!this.teaSaid && Math.abs(this.flight.roll) > 0.3 && this.alarm > 0.85 && this.t > 12) { this.teaSaid = true; if (memory.flights < 2) this.ui.chalk.tip(tell.tea); }
-    if (this.aboard > 16) this.warned = false; else if (this.aboard < 14 && !this.warned && this.t > 14) { this.warned = true; this.ui.note(tell.low(this.aboard), 'loud'); for (let i = 0; i < 3; i++) this.sound.play('bell', { when: i * 0.42, gain: 0.9 }); }
+    if (this.aboard > 16) this.warned = false; else if (this.aboard < 14 && !this.warned && this.t > 14) { this.warned = true; this.ui.note(tell.low(this.aboard), 'loud', tell.low); for (let i = 0; i < 3; i++) this.sound.play('bell', { when: i * 0.42, gain: 0.9 }); }
   }
   #lonely() { this.lostAt = this.aboard; this.phase = 'lost'; this.phaseT = 0; this.over = true; this.won = false; this.lonely = 0;  }
   // after losing: back in its old hollow, with whoever is left

@@ -6,7 +6,7 @@
 //   node tools/shot.mjs --url "http://localhost:5210/lab/dragon.html" --at 0.5,2,4 --out shots/dragon
 //   node tools/shot.mjs --url ... --dur 6 --fps 30 --mp4 shots/fly.mp4
 //   flags: --w --h --dpr --mobile  --sheet (tile the --at frames into one image)
-//          --js "expression" run after load   --jsat "2:expr;5:expr" run at sim times  --simfps 60
+//          --js "expression" run after load   --jsat "2:expr;5:expr" run at sim times  --simfps 60   --webp 70 (one still, saved as out.webp)
 import { launch } from './browser.mjs';
 import { mkdirSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -37,7 +37,7 @@ try {
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('wrote', a.mp4);
   } else {
     const at = String(a.at || '1').split(',').map(Number), out = a.out || 'shots/shot'; mkdirSync(dirname(out), { recursive: true }); const files = [];
-    for (const s of at) { await go(s); const f = `${out}-${String(s).padStart(5, '0')}.png`; await page.screenshot({ path: f }); files.push(f); }
+    for (const s of at) { await go(s); const f = a.webp ? `${out}.webp` : `${out}-${String(s).padStart(5, '0')}.png`; await page.screenshot(a.webp ? { path: f, type: 'webp', quality: +a.webp } : { path: f }); files.push(f); }
     if (a.sheet && files.length > 1) { const cols = +(a.cols || Math.ceil(Math.sqrt(files.length))), rows = Math.ceil(files.length / cols); const args = ['-y', '-loglevel', 'error']; files.forEach(f => args.push('-i', f)); const sw = Math.min(w * dpr, Math.floor(1920 / cols));
       args.push('-filter_complex', files.map((_, i) => `[${i}]scale=${sw}:-2[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') + `xstack=inputs=${files.length}:fill=black:layout=` + files.map((_, i) => { const c = i % cols, r = Math.floor(i / cols); return (c ? Array(c).fill('w0').join('+') : '0') + '_' + (r ? Array(r).fill('h0').join('+') : '0'); }).join('|'), '-frames:v', '1', '-update', '1', `${out}-sheet.png`); execFileSync('ffmpeg', args); files.forEach(f => rmSync(f)); console.log('wrote', `${out}-sheet.png`); }
     else console.log('wrote', files.join(' '));
