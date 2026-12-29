@@ -12,6 +12,7 @@ export const VILLAGE = 40, LONELY = 10;
 const S = k => route.BEATS.find(b => b.stage === k), HOME = S('home'), LOOP_FROM = S('clouds').from + 200;
 export const FACE = 2.4; // seconds to face forward again
 const SOFT = 30; // seconds after the leaning lesson in which a lean alone loses nobody
+const NAP = 8; // seconds without a hand before the hill nods off
 const WAVES = [6.9, 7.4, 7.9]; // the hill tears loose, and three times a third of the village goes up with it
 
 export class Run {
@@ -20,7 +21,7 @@ export class Run {
     this.home = null; this.reset();
   }
   reset({ phase = 'title', stage = null, wander = false } = {}) {
-    const f = this.flight; this.r = rng(this.seed * 7919 + 13); this.phase = phase; this.t = 0; this.phaseT = 0; this.wander = wander; this.lost = new Map(); this.found = []; this.won = false; this.over = false; this.caught = 0; this.fell = 0; this.bumpT = 0; this.bumps = 0; this.alarm = 0; this.lean = 0; this.asleep = false; this.lostAt = 0; this.gapT = 0; this.row = this.bestRow = this.near = 0; this.rowT = 0; this.slow = 0; this.hits = []; this.pops = []; this.down = []; this.touch = 0; this.touched = false; this.homing = 0; if (this.course) this.course.stop(); this.fall = null; this.fallK = 0; this.lonely = 0; f.wind.set(0, 0, 0);
+    const f = this.flight; this.r = rng(this.seed * 7919 + 13); this.phase = phase; this.t = 0; this.phaseT = 0; this.wander = wander; this.lost = new Map(); this.found = []; this.won = false; this.over = false; this.caught = 0; this.fell = 0; this.bumpT = 0; this.bumps = 0; this.alarm = 0; this.lean = 0; this.asleep = false; this.nap = this.dozed = this.nods = 0; this.dozing = false; this.lostAt = 0; this.gapT = 0; this.row = this.bestRow = this.near = 0; this.rowT = 0; this.slow = 0; this.hits = []; this.pops = []; this.down = []; this.touch = 0; this.touched = false; this.homing = 0; if (this.course) this.course.stop(); this.fall = null; this.fallK = 0; this.lonely = 0; f.wind.set(0, 0, 0);
     this.village.reset && this.village.reset(); this.drifters.reset && this.drifters.reset(); this.recent = []; this.past = []; this.hitBy = new Set(); this.handed = new Set(); this.grace = 0; this.ducked = false; this.chance = null; this.chanced = false; this.knocked = 0; this.warned = false; this.teaSaid = false; this.goalSaid = false; this.softEnd = 44; this.taught = false; this.bellSaid = false; this.scrapes = 0; this.paidT = -9; this.waves = this.village.volleys.map(w => [...w]); this.flung = new Set(this.waves.flat()); this.saidT = -9; if (phase !== 'title') { for (const w of this.waves) for (const id of w) this.#leave(id); this.waves = []; }
     this.aboard = this.#count(); this.start = VILLAGE;
     if (phase === 'title') { f.sleepAt(0, this.#ground(0, 0), 0, 0); this.dragon.wakeAt(0); }
@@ -50,7 +51,7 @@ export class Run {
   get flying() { return this.phase === 'play' || this.phase === 'waking'; }
 
   update(dt, input) {
-    this.t += dt; this.phaseT += dt; this.still = Math.abs(input.x) > 0.12 ? 0 : (this.still || 0) + dt; const f = this.flight, d = this.dragon, st = this.steer; this.bumpT -= dt; this.rowT -= dt; this.scrapeT = (this.scrapeT || 0) - dt; this.grace -= dt; if (this.t >= this.past.length) { this.past.push(this.aboard); }
+    this.t += dt; this.phaseT += dt; this.still = Math.abs(input.x) > 0.12 ? 0 : (this.still || 0) + dt; this.nap = this.phase === 'play' && Math.hypot(input.x, input.y) < 0.12 ? (this.nap || 0) + dt : 0; const f = this.flight, d = this.dragon, st = this.steer; this.bumpT -= dt; this.rowT -= dt; this.scrapeT = (this.scrapeT || 0) - dt; this.grace -= dt; if (this.t >= this.past.length) { this.past.push(this.aboard); }
     if (this.phase === 'waking') while (this.waves.length && f.scriptTime > WAVES[3 - this.waves.length]) this.#fling(this.waves.shift());
     this.#shape(dt, input);
     if (this.phase === 'play' && !this.wander && this.s > route.HOME_S - 190) this.#settle();
@@ -91,7 +92,18 @@ export class Run {
     const M = this.course, calmHome = 1 - this.homing; ix = ix * (1 - 0.25 * Math.abs(M.ix)) + M.ix * calmHome;
     // weather leans on you
     this.gust.set(0, 0, 0); if (this.world.gustAt) this.world.gustAt(this.world.t, this.gust); this.gust.x += M.wx * calmHome; this.gust.y += M.lift * calmHome; f.wind.lerp(this.gust, ease(0.25, dt)); ix += clamp((this.gust.x - M.wx * calmHome) * 0.03, -0.5, 0.5);
+    ix += this.#doze() * calmHome;
     st.x = clamp(ix, -1, 1); st.y = clamp(iy, -1, 1) * (iy > 0 ? 1 : 0.86);
+  }
+  // nobody steers: after eight seconds the hill nods off. It says so, its head sinks, and it rolls further with every breath until a hand wakes it. Not while they are learning, nor on a last chance
+  #doze() {
+    const k = this.wander || this.chance || this.t < 44 ? 0 : smooth(NAP, NAP + 9, this.nap), was = this.dozed || 0, look = this.dragon.pose.look;
+    if (k > 0.004 && !this.dozing) { this.dozing = true; this.napT = this.nap; this.ui.note(tell.doze, 'loud'); for (let i = 0; i < 2; i++) this.sound.play('bell', { when: i * 0.42, gain: 0.8 }); }
+    if (this.dozing) look.y = -0.7 * k; if (k === 0 && this.dozing) { this.dozing = false; if (was > 0.25 && this.phase === 'play' && !this.chance) this.pop('Awake again!', null, true); }
+    this.dozed = k; if (!this.dozing) { this.nods = 0; return 0; }
+    const a = (this.nap - this.napT) * 0.62, n = Math.floor(a / Math.PI + 0.42), side = Math.sin(a); // every nod tips a few more over the edge than the one before
+    if (n > this.nods) { this.nods = n; if (k > 0.3) { this.knock(Math.min(7, 2 + n), Math.sign(side) || 1); this.pop('Zzz... whoops!', null, false, '#ff6a45'); this.rig.bump(0.3); } }
+    return side * 1.15 * k;
   }
   #floor(s, py) { return s > route.HOME_S - 1050 ? Math.max(this.#ground(this.flight.base.x, -s) + 50, 60) : s < 900 ? Math.min(route.CLOUD_Y + 34, py - 45) : Math.max(route.CLOUD_Y + 18, Math.min(238, (this.world.cloudHeight ? this.world.cloudHeight(this.flight.base.x, -s - 50) : 0) + 20)); } // the village never goes under the cloud
   #home() { return this.home || (this.home = this.world.homeSpot || { pos: V(route.pathX(route.HOME_S), 0, -route.HOME_S), heading: 0 }); }

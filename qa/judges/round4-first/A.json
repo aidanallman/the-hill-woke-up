@@ -1,0 +1,51 @@
+{
+ "panel": "A",
+ "device": "phone",
+ "runs": [
+  {"ending": "Reached the lighthouse with 29 home, one bell (seed 191, played as a beginner)", "notes": "Poked the hill on the hint, dragon woke at once. Leaned and let go casually. Lost most at the low arch around 1:20 (25 down to 19) and in the storm, won them back. Ended 3:09, postcard at 3:12."},
+  {"ending": "Reached the lighthouse with 18 home, one bell, with no touch at all from about 0:43 on (seed 192)", "notes": "Full-lock zigzagging for the first 40 s cost nobody and the count rose 24 to 29. Then lifted the finger and never touched again: count rose to 31 by 0:53, and the run still finished well above the 10 needed."}
+ ],
+ "people": [
+  {"name": "Amara", "age": 9, "stop_scrolling": 9, "beauty": 9, "fun": 8, "clear_without_help": 7, "original": 9, "finished": 9, "would_share": 8, "overall": 8,
+   "best": "The hill opens a giant eye with a sheep in front of it and turns into a dragon carrying a village; named animals come down on little umbrellas.",
+   "worst": "Banners and name tags come and go faster than she can read, and she can't always tell why someone fell off.",
+   "would_quit_at": "never", "says": "Mum, the hill is a DRAGON and I got Lord Fluffington!"},
+  {"name": "Chidi", "age": 41, "stop_scrolling": 7, "beauty": 9, "fun": 5, "clear_without_help": 7, "original": 8, "finished": 9, "would_share": 6, "overall": 7,
+   "best": "The goal is one plain sentence (get ten to the lighthouse) and the finger hint shows how to lean.",
+   "worst": "Yellow rings, dotted lines, arrows, warning triangles, banners and a teacup all ask for attention at once, and it is not clear which ones he has to act on.",
+   "would_quit_at": "1:45, in the storm, when he sees the number recovers by itself and hands the phone back", "says": "Very pretty, but was it me driving or was it driving me?"},
+  {"name": "Rosa", "age": 71, "stop_scrolling": 7, "beauty": 9, "fun": 6, "clear_without_help": 6, "original": 8, "finished": 9, "would_share": 7, "overall": 7,
+   "best": "Nothing punishes a slow or clumsy finger, the losses are told kindly (Doris has become weather), and it ends on a postcard.",
+   "worst": "Short messages over a moving picture: the duck instruction and the name tags are gone or faded before she finishes them, and the little faces on the postcard are too small to tell apart.",
+   "would_quit_at": "never", "says": "I did not understand all of it, but I brought them home and I would send that postcard to my sister."},
+  {"name": "Ji-woo", "age": 16, "stop_scrolling": 8, "beauty": 8, "fun": 4, "clear_without_help": 8, "original": 7, "finished": 8, "would_share": 4, "overall": 5,
+   "best": "The wake-up shot and the big dragon overtaking near the end.",
+   "worst": "There is almost no skill in it: full-lock zigzags lose nobody and putting the phone down still wins. The second run has the same beats in the same order.",
+   "would_quit_at": "1:05, once it is clear that nothing can really go wrong", "says": "I didn't even touch it and it said I brought the hill home."},
+  {"name": "Tom", "age": 34, "stop_scrolling": 8, "beauty": 9, "fun": 7, "clear_without_help": 8, "original": 8, "finished": 9, "would_share": 7, "overall": 7,
+   "best": "One thumb, about three minutes, calm, dry jokes, and a proper ending that fits a break.",
+   "worst": "The 35-home second bell looks like the only reason to go again, and the card does not say what would have got him there.",
+   "would_quit_at": "never on the first flight; unlikely to fly a third", "says": "Lovely three minutes on a night shift, though it mostly flies itself."}
+ ],
+ "live_view": [
+  {"name": "Amara", "fun_to_watch": 8, "understood": 4, "charm": 9, "overall": 7, "worst": "She watches the animals and the snail cart and does not follow what 'AI agents building a game' or 'rebuilt the middle' mean."},
+  {"name": "Chidi", "fun_to_watch": 6, "understood": 7, "charm": 8, "overall": 6, "worst": "The headline and captions explain it, but the row egg, sky, song, flight and so on does not say it is a progress bar, and much of the hill is busy with things that are never explained."},
+  {"name": "Rosa", "fun_to_watch": 7, "understood": 6, "charm": 9, "overall": 7, "worst": "Small name labels and 'thinking about the ride' tags are faint and unreadable against the hill."},
+  {"name": "Ji-woo", "fun_to_watch": 5, "understood": 7, "charm": 7, "overall": 5, "worst": "Apart from the big character at the top, the scene looks nearly the same for long stretches; only the caption changes."},
+  {"name": "Tom", "fun_to_watch": 7, "understood": 7, "charm": 8, "overall": 7, "worst": "The big caption sits across the middle and hides the characters working behind it (Director is covered in several stills)."}
+ ],
+ "top_fixes": [
+  {"what": "Make doing nothing fail, or at least score clearly badly: falling and returning villagers should need the player to steer under them, and nobody should board an untouched dragon by luck of its path.", "where": "whole flight; run 2 from 0:43 to 2:56", "why": "With no touch for over two minutes the count rose to 31 and finished at 18, well past the goal of 10. Once a player notices, the catches stop meaning anything.", "severity": 3},
+  {"what": "Give a sharp lean a visible cost: full-lock swings should spill people, as the tea message promises.", "where": "0:11 to 0:43 (run 2)", "why": "'Lean too far and the tea spills. So do they.' The cup spilled, and the count only went up (24 to 29).", "severity": 2},
+  {"what": "Show fewer things at once: one instruction at a time, hold it longer, and calm the rings, dotted lines, arrows and name tags while a warning is up.", "where": "0:28, 1:19, 1:45 to 2:12", "why": "The older two cannot tell which marker to obey.", "severity": 2},
+  {"what": "Ask something new of the player in the second half, such as catching while dodging or choosing between two groups, and vary the order or contents between flights.", "where": "from about 1:40; second run", "why": "After the arches the verbs are the same, and the second flight repeated the same beats.", "severity": 2},
+  {"what": "On the postcard, say plainly what was lost and what to try next time (for example 17 short of two bells, most fell at the low bridge).", "where": "end card, 3:12", "why": "'The chapel would like a word' gives no hint what to do differently.", "severity": 1},
+  {"what": "Make the faces on the postcard bigger, or show fewer with names.", "where": "end card", "why": "At phone size they are dots, and they are the people the player just saved.", "severity": 1},
+  {"what": "Fix the second-bell count so the banner matches the card.", "where": "2:44", "why": "Banner says 7 more with 29 aboard; the card says two bells at 35.", "severity": 1},
+  {"what": "Live view: label the bottom row as tonight's progress and move the big caption lower or shrink it so it stops covering the workers.", "where": "live view, stills 1 to 8", "why": "The row of icons is unexplained and the caption hides the thing the viewer came to watch.", "severity": 1}
+ ],
+ "bugs": [
+  "Seed 191, 2:44.4 (a4x1/012.jpg): banner reads '7 more ring the second bell at the lighthouse' while the counter reads 29 aboard; the end card says 35 home rings two bells, which is 6 more.",
+  "Both seeds, last 15 s of flight (a4x1/013.jpg from 2:57, a4x2/010.jpg from 2:46): the bird progress marker sits on top of the lighthouse icon at top right, so both are muddled."
+ ]
+}

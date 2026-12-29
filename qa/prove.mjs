@@ -108,13 +108,13 @@ function watcher() {
     const fresh = g.moments.slice(seen); seen = g.moments.length;
     recent.push({ t: g.t, roll: Math.abs(g.flight.roll), pitch: Math.abs(g.flight.pitch), alarm: g.alarm, cling: g.clinging, lean: Math.abs(g.lean) }); while (recent[0].t < g.t - 4) recent.shift();
     for (const m of fresh) if (/^hit /.test(m.type)) recent.hit = { t: m.t, type: m.type.slice(4) };
-    if (g.said?.some(w => /^Scrape!|^Oof!$/.test(w))) { recent.scrape = g.t; while (unseen.length && !unseen.at(-1).silent && g.t - unseen.at(-1).t < 0.6) { unseen.pop(); const l = story.findLast(q => q.cause === 'NO VISIBLE CAUSE'); if (l) l.cause = 'scraped the rock'; } } // a scrape costs one. It counts as a cause only when its word is on the screen, up to 0.6 s after the drop
+    if (g.said?.some(w => /^Scrape!|^Oof!$|^Zzz/.test(w))) { recent.scrape = g.t; while (unseen.length && !unseen.at(-1).silent && g.t - unseen.at(-1).t < 0.6) { unseen.pop(); const l = story.findLast(q => q.cause === 'NO VISIBLE CAUSE'); if (l) l.cause = 'scraped the rock'; } } // a scrape costs one. It counts as a cause only when its word is on the screen, up to 0.6 s after the drop
     if (prev) {
       const fell = g.fell - prev.fell, caught = g.caught - prev.caught, drop = prev.aboard - g.aboard, silent = drop + caught - fell; // left the count without anyone being seen to go over
       const waking = prev.phase === 'waking' || g.phase === 'waking';
       if (fell > 0 || silent > 0) {
         const hit = recent.hit && g.t - recent.hit.t < 3 ? recent.hit : null, hung = recent.some(r => r.cling > 0), lean = Math.max(...recent.map(r => r.alarm)), bank = Math.max(...recent.map(r => r.roll));
-        const cause = waking ? 'the hill tearing loose' : hit ? 'hit ' + hit.type : /landing|settled|card/.test(g.phase) ? 'the landing bump' : hung || lean > 0.8 || bank > 0.35 ? 'slid' : g.t - (recent.scrape ?? -9) < 1.5 ? 'scraped the rock' : null;
+        const cause = waking ? 'the hill tearing loose' : hit ? 'hit ' + hit.type : /landing|settled|card/.test(g.phase) ? 'the landing bump' : hung || lean > 0.8 || bank > 0.35 ? 'slid' : g.t - (recent.scrape ?? -9) < 1.5 ? 'a scrape or a nod, said on screen' : null;
         const n = Math.max(fell, 0) + (waking ? Math.max(silent, 0) : 0);
         if (!cause || silent > 0 && !waking) unseen.push({ t: +g.t.toFixed(1), fell, silent, alarm: +lean.toFixed(2), bank: +bank.toFixed(2), phase: g.phase });
         const last = story.at(-1), label = cause || 'NO VISIBLE CAUSE';

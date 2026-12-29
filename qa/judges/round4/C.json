@@ -1,0 +1,34 @@
+{"panel":"C","device":"phone",
+"runs":[
+{"ending":"Reached the lighthouse with 14 home (seed 221), one bell, 3:24","notes":"Poke, eye opens and the dragon lifts off by 0:11. Learned to lean from the hand picture, then caught with the yellow rings and arrows. Peak 28 aboard, lost most in the rocks and storm, then steered the landing."},
+{"ending":"Hill went back to sleep with 9 aboard, 'Got as far as the tall stones', 1:27 (seed 222); 'Wake it again' restarted straight into flight","notes":"Waited and poked randomly first, then swung the finger hard side to side. Count fell quickly with spilled tea and 'Leaned too far!'. The last-chance catch of Big Norah saved it once."}
+],
+"people":[
+{"name":"Leo","age":7,"stop_scrolling":9,"beauty":9,"fun":7,"clear_without_help":6,"original":8,"finished":8,"would_share":7,"overall":8,"best":"Poking the hill and a giant eye opening behind the sheep.","worst":"Lots of word signs he cannot read, and the sheep and people on the dragon's back are very small.","would_quit_at":"2:05, the storm is dark, the same leaning goes on and the signs mean nothing to him","says":"The hill is a dragon! Again, poke it again!"},
+{"name":"Beatriz","age":36,"stop_scrolling":9,"beauty":8,"fun":6,"clear_without_help":7,"original":8,"finished":8,"would_share":7,"overall":7,"best":"The wake-up sequence and the postcard ending with stamp, faces and washing-line buttons hold one visual idea all the way through.","worst":"In flight the village, sheep, rings, arrows, name tags and banners all compete in the same small patch, and the thin yellow ring gets lost on the orange wing.","would_quit_at":"never, she finishes one flight to see the ending for her son","says":"Somebody really designed this, now calm the middle down so my boy can see where to look."},
+{"name":"Kwame","age":19,"stop_scrolling":8,"beauty":8,"fun":5,"clear_without_help":7,"original":7,"finished":8,"would_share":5,"overall":6,"best":"The launch, the change of places from stone pillars to storm to sea, and the other dragons at sunset.","worst":"It is one move, slide left or right under the ring, for about three minutes, and rocks and geese barely change what the thumb does.","would_quit_at":"1:40, after the second rock it feels like the same catch on repeat","says":"Looks way better than I expected from a browser, but I have seen the whole trick by minute one."},
+{"name":"Ingrid","age":64,"stop_scrolling":7,"beauty":8,"fun":6,"clear_without_help":7,"original":8,"finished":7,"would_share":6,"overall":7,"best":"Named sheep going over the side and then coming back wanting a word.","worst":"She cannot pick out which speck is Hazel, and the numbers change before she has seen who fell.","would_quit_at":"never, she is not leaving Old Mabel up there","says":"I have lost sheep in many ways, but never off a dragon because of the tea."},
+{"name":"Hana","age":23,"stop_scrolling":9,"beauty":8,"fun":7,"clear_without_help":8,"original":9,"finished":8,"would_share":8,"overall":8,"best":"The sheep on the eyelid, the pigs on red parachutes and the lit village coming to rest by the lighthouse.","worst":"The cute passengers are tiny during play, so the thing she would screenshot is mostly the dragon's back.","would_quit_at":"never","says":"I am sending the eye-and-sheep moment to three people right now."}
+],
+"live_view":[
+{"name":"Leo","fun_to_watch":7,"understood":3,"charm":9,"overall":6,"worst":"He sees animals and a snail cart but cannot read any caption, so the story of the night is lost."},
+{"name":"Beatriz","fun_to_watch":6,"understood":7,"charm":8,"overall":7,"worst":"The big caption sits across the middle of a very busy hill, and the small status tags are faint and unreadable on a phone."},
+{"name":"Kwame","fun_to_watch":5,"understood":7,"charm":6,"overall":5,"worst":"Same hill, same layout, one animal at the top at a time; after a few captions he knows the pattern, and it looks little like the 3D game."},
+{"name":"Ingrid","fun_to_watch":6,"understood":6,"charm":8,"overall":6,"worst":"'AI agents' means little to her and lines like the square hole in the storm sound like talk among themselves."},
+{"name":"Hana","fun_to_watch":8,"understood":7,"charm":9,"overall":8,"worst":"The crowd of small characters in the lower half blurs together, so most of their little actions are missed."}
+],
+"top_fixes":[
+{"what":"Vary what the thumb does in the middle: give at least two moments a clearly different action or a big set piece, or cut 40 to 60 seconds of plain catching.","where":"0:45 to 2:20","why":"Catching under the ring is the whole game after the first minute; this is where Kwame and Leo drift away.","severity":3},
+{"what":"Make the passengers and the catch bigger on screen: larger sheep and people, a short zoom or pop with the face of whoever landed or fell.","where":"whole flight","why":"The named characters are the best idea and on a phone they are specks in a cluster of houses.","severity":3},
+{"what":"Thicken the landing ring, give it a dark outline and a fill, and show only one guide at a time (ring, then arrow, then name).","where":"0:13 onward","why":"Ring, arrow, dotted line, name tag, warning triangle and banner overlap; the ring fades into the orange wing.","severity":2},
+{"what":"Replace word-only alerts with picture ones (goose, rock, falling face) or add the icon beside the words.","where":"0:35 geese, 0:55 rock ahead, 2:20 'Careful, only 1 to spare', ending lines","why":"A child who cannot read gets no warning and no reason.","severity":2},
+{"what":"Explain or show the drop at take-off: keep the counter still until the ones jumping off are visibly seen leaving, with a short 'catch them' beat.","where":"0:09 to 0:13","why":"The counter reads 30, then 24 before the player has touched anything, so the first thing seen is a loss with no cause.","severity":2},
+{"what":"Teach up and down the same way left and right are taught.","where":"around 1:30, 'Down a bit for Peggy'","why":"The only lesson shown is sliding sideways.","severity":1},
+{"what":"Fix the straight-edged grey patch in the storm sky and soften the lumpy purple cloud.","where":"2:17","why":"It looks like a missing texture in an otherwise polished scene.","severity":1},
+{"what":"On the live view, move the caption off the busy middle of the hill and drop or enlarge the faint small status tags.","where":"live view, all of it","why":"On a phone the tags cannot be read and the caption covers the workers.","severity":1}
+],
+"bugs":[
+"Seed 221, 2:17.3, picture c5x1/012.jpg: a hard-edged, straight-cornered grey-blue patch in the storm sky at top right, beside a lumpy purple cloud.",
+"Seed 222, 0:09.9 to 0:13.2, picture c5x2/001.jpg: counter shows 30 aboard, then 24 aboard, with no message and no input.",
+"Seed 221, 2:03.6, picture c5x1/011.jpg: a small stray white A-shaped stroke drawn just above the teacup (may be a rain or lightning effect)."
+]}

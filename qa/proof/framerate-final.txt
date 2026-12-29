@@ -1,0 +1,30 @@
+Tue Dec 29 07:59:19 CST 2026
+build dd481a3, Apple M2, real clock, trying hands
+laptop shape 1440x900 at 2x, quality high, sharpness used 1.50 1.40, ended card with 27, load 3.5 to 4.2 on 8 cores
+title        60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  4 s
+waking       60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  9 s
+meadow       60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  9 s
+clouds       60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  34 s
+needles      59.7 fps  slowest 1%   16.8 ms  longest    83 ms  over 25 ms 0.4%  43 s
+weather      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  34 s
+herd         60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  25 s
+home         60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  22 s
+landing      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  10 s
+settled      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  3 s
+all          59.9 fps  slowest 1%   16.8 ms  longest    83 ms  over 25 ms 0.1%  193 s
+ 8:02  up 7 days, 11:32, 1 user, load averages: 4.21 7.29 18.25
+
+Tue Dec 29 08:02:40 CST 2026
+phone shape 390x844 at 3x, quality high, sharpness used 1.50, ended card with 32, load 4.2 to 4.5 on 8 cores
+title        60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  4 s
+waking       60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  9 s
+meadow       60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  9 s
+clouds       60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  34 s
+needles      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  41 s
+weather      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  31 s
+herd         60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  26 s
+home         60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  21 s
+landing      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  10 s
+settled      60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  3 s
+all          60.0 fps  slowest 1%   16.8 ms  longest    17 ms  over 25 ms 0.0%  187 s
+ 8:05  up 7 days, 11:35, 1 user, load averages: 4.52 6.38 15.66

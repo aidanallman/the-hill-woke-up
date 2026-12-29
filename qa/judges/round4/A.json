@@ -1,0 +1,56 @@
+{
+ "panel": "A",
+ "device": "phone",
+ "runs": [
+  {"ending": "Landed at the lighthouse with 17 aboard, one bell of three, card at 3:30 (seed 201)", "notes": "Played carefully. Poked the hill when told, eye and dragon at 0:05-0:10, leaned to catch parachuting villagers and sheep, hit several rocks at 1:11-1:37, dipped to 10 in the storm, recovered on the last stretch. Never felt close to losing until about 2:30."},
+  {"ending": "The hill went back to sleep with 8 still aboard at about 1:40 (seed 202)", "notes": "Tapped through the opening, threw the dragon side to side from 0:10, then held one side, then lifted the finger from about 0:54. Wild swinging early cost nothing (24 rose to 26 by 0:30). Doing nothing lost the run, with a clear last-chance catch and a useful tip on the card."}
+ ],
+ "people": [
+  {"name": "Amara", "age": 9, "stop_scrolling": 9, "beauty": 9, "fun": 7, "clear_without_help": 6, "original": 9, "finished": 8, "would_share": 8, "overall": 8,
+   "best": "The hill opening its eye beside the sheep and standing up as a dragon.",
+   "worst": "The sheep and people on its back are tiny, so when they fall off I only know from the red message and the number.",
+   "would_quit_at": "never on the first ride; might put it down around 2:00 when it is more of the same catching",
+   "says": "The mountain is a dragon and the sheep have umbrellas, Mum, look!"},
+  {"name": "Chidi", "age": 41, "stop_scrolling": 7, "beauty": 8, "fun": 5, "clear_without_help": 6, "original": 8, "finished": 8, "would_share": 5, "overall": 6,
+   "best": "The teacup: I understood balance from it before reading anything.",
+   "worst": "Too much arrives at once: yellow rings, dotted lines, names, arrows, warning triangles and banners, and I could not tell which to obey.",
+   "would_quit_at": "1:15, after hitting rocks several times without knowing how early to move",
+   "says": "A very handsome thing, but while I am reading one notice another two have come."},
+  {"name": "Rosa", "age": 71, "stop_scrolling": 7, "beauty": 9, "fun": 5, "clear_without_help": 5, "original": 8, "finished": 8, "would_share": 6, "overall": 6,
+   "best": "The kind little sentences and the postcard at the end with everyone's faces.",
+   "worst": "The messages leave before I finish reading, and I did not know if 'down a bit' meant my finger or the dragon.",
+   "would_quit_at": "1:20, at the ducking and rocks",
+   "says": "I would show my granddaughter the waking part and then let her do the flying."},
+  {"name": "Ji-woo", "age": 16, "stop_scrolling": 8, "beauty": 8, "fun": 5, "clear_without_help": 7, "original": 8, "finished": 7, "would_share": 5, "overall": 6,
+   "best": "The wake-up is a proper reveal and the storm section finally feels tense.",
+   "worst": "Very forgiving and one verb: slide to the ring, wait, slide again. Flinging it side to side for 20 seconds cost nothing.",
+   "would_quit_at": "1:30, same catch loop in new scenery and no reason to chase the second bell",
+   "says": "Looks way better than it plays; I'd watch the first ten seconds twice and replay it zero times."},
+  {"name": "Tom", "age": 34, "stop_scrolling": 8, "beauty": 9, "fun": 7, "clear_without_help": 7, "original": 9, "finished": 8, "would_share": 7, "overall": 7,
+   "best": "One thumb, a calm sky, and a village I actually wanted to get home.",
+   "worst": "Over three minutes with no obvious stopping point is long for a break, and the last 20 seconds or so is mostly watching.",
+   "would_quit_at": "never, unless the break ends first",
+   "says": "Lovely thing to do with one hand at 4am, and I'd send it to my sister for the dragon."}
+ ],
+ "live_view": [
+  {"name": "Amara", "fun_to_watch": 8, "understood": 6, "charm": 9, "overall": 8, "worst": "The animals down the hill are small and hard to follow; I watch the big one at the top."},
+  {"name": "Chidi", "fun_to_watch": 6, "understood": 7, "charm": 7, "overall": 6, "worst": "I get that animals are workers building a game at night, but not what most of the ones below are doing right now."},
+  {"name": "Rosa", "fun_to_watch": 7, "understood": 7, "charm": 9, "overall": 7, "worst": "The big captions cover the middle of the hill and change while I am still looking at the pictures."},
+  {"name": "Ji-woo", "fun_to_watch": 5, "understood": 7, "charm": 7, "overall": 6, "worst": "Same layout the whole clip: one big animal performs, a caption, and a background that mostly bobs."},
+  {"name": "Tom", "fun_to_watch": 7, "understood": 8, "charm": 9, "overall": 7, "worst": "After the plan gets torn up the other moments are gentle and blur together."}
+ ],
+ "top_fixes": [
+  {"what": "Show one instruction at a time. Choose a single current target (ring, name, hint) and hold back arrows, banners and jokes while a hazard warning is up; keep each line on screen long enough to read.", "where": "0:30-2:40, the whole flight", "why": "Rings, dotted paths, name tags, arrows, triangles and banners stack on the same small screen and slower players cannot tell what to act on.", "severity": 3},
+  {"what": "Make losing and catching a passenger something you see: a larger falling figure with its parachute at the edge of the back, and a bigger landing moment.", "where": "0:55-2:35", "why": "The villagers and sheep on the back are a few pixels each, so the thing the game asks you to care about is read mostly from a counter.", "severity": 3},
+  {"what": "Add a change of play in the middle, such as a distinct set piece or a second thing to do, or shorten the flight by about a minute.", "where": "1:00-2:30", "why": "After the first minute it is the same slide-to-the-ring action over new backgrounds.", "severity": 2},
+  {"what": "Make rock and duck hazards readable earlier, with the safe side shown in the world well before impact.", "where": "1:08-1:37, the tall stones", "why": "I took repeated 'Oof! Rock' hits while following the on-screen catch rings.", "severity": 2},
+  {"what": "Give reckless leaning an early cost, or reward clean flying visibly.", "where": "0:10-0:36", "why": "In run 2, swinging hard side to side with tea pouring still raised the count from 24 to 26.", "severity": 2},
+  {"what": "Explain on the end card how to get from about 17 to 35 and 50, or set the bells where a first player can see the path.", "where": "end card, 3:30", "why": "I started with 24 and never saw more than 26 aboard, so 35 and 50 looked impossible and did not invite a replay.", "severity": 2},
+  {"what": "Shorten or make skippable the landing approach once no more catches are possible.", "where": "3:11-3:30", "why": "About twenty seconds with nothing to do before the postcard.", "severity": 1},
+  {"what": "Live view: give the lower hill one readable event at a time, with a highlight or slow zoom to whoever is working.", "where": "live view, all stills", "why": "The bottom two thirds reads as busy decoration and only the top character is followed.", "severity": 1}
+ ],
+ "bugs": [
+  "Run 1 at 1:58.3 (a5x1/010.jpg): the banner 'Quiet Colin has become weather' and the label 'Down a bit for the Other Misses Peck' both show half faded over the scene and are hard to read.",
+  "Run 2 at 1:39.8 (a5x2/006.jpg): during the fade back to the sleeping hill, the '8 need ten' flag is cut off at the top edge and the teacup at the bottom edge. Possibly the exit animation."
+ ]
+}
