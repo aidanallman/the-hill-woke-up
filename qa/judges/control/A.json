@@ -1,0 +1,156 @@
+{
+ "panel": "A",
+ "device": "phone",
+ "runs": [
+  {
+   "ending": "Seed 11, first flight: lost at 0:29 ('Only 5 left') after two 3-second hard leans. Then 'Wake it again': landed at about 4:45 with 40 aboard, postcard 'Not one spilled'.",
+   "notes": "The second flight kept all 40 with no input for most of its roughly 4.5 minutes; a few short drags and one dive cost nothing. Long stretches with nothing to decide. The postcard picture showed only sky and a flat band, no hill."
+  },
+  {
+   "ending": "Seed 12: everyone gone at about 1:17, 'The hill went back to sleep, Only 0 left'.",
+   "notes": "A short lean at about 0:35 took 40 to 19 at once. A later lean of about 0.12 of the screen width for a few seconds took 18 to 0. The tea cup tilting and spilling is the one readable warning."
+  }
+ ],
+ "people": [
+  {
+   "name": "Amara",
+   "age": 9,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 4,
+   "original": 8,
+   "finished": 6,
+   "would_share": 6,
+   "overall": 5,
+   "best": "A village on the back of a flying dragon, and the little notes like 'Cuthbert is a cloud now'.",
+   "worst": "Everyone fell off almost at once and I did not know what I did.",
+   "would_quit_at": "1:30, after the second time the hill went back to sleep",
+   "says": "It's a dragon with houses on it, but why did they all fall?"
+  },
+  {
+   "name": "Chidi",
+   "age": 41,
+   "stop_scrolling": 6,
+   "beauty": 7,
+   "fun": 3,
+   "clear_without_help": 3,
+   "original": 7,
+   "finished": 5,
+   "would_share": 3,
+   "overall": 4,
+   "best": "The clouds and tall rocks look expensive, and the tea cup is a clever gauge.",
+   "worst": "It never says what the job is; doing nothing won and touching it lost.",
+   "would_quit_at": "0:30, at the first 'went back to sleep'",
+   "says": "I drove it like a bus and lost the passengers, then I left it alone and got a certificate."
+  },
+  {
+   "name": "Rosa",
+   "age": 71,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 4,
+   "original": 8,
+   "finished": 6,
+   "would_share": 5,
+   "overall": 6,
+   "best": "The gentle morning light, the storm turning to gold, and the warm tea line.",
+   "worst": "A small slip of the finger empties the village.",
+   "would_quit_at": "3:00, the grey stretch where nothing happens",
+   "says": "It is very pretty, but my finger is not as steady as it wants."
+  },
+  {
+   "name": "Ji-woo",
+   "age": 16,
+   "stop_scrolling": 6,
+   "beauty": 7,
+   "fun": 3,
+   "clear_without_help": 4,
+   "original": 7,
+   "finished": 4,
+   "would_share": 3,
+   "overall": 4,
+   "best": "Title made of grassy dirt letters that fall off when the hill wakes.",
+   "worst": "No targets, score to chase, or anything to do; minutes of flying straight.",
+   "would_quit_at": "1:40, nothing left to react to",
+   "says": "Looks nice for a trailer, then I'm just watching a green back."
+  },
+  {
+   "name": "Tom",
+   "age": 34,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 6,
+   "would_share": 5,
+   "overall": 6,
+   "best": "One thumb, calm, and the deadpan messages about who went over the side.",
+   "worst": "Five minutes is too long with so little happening, and the failure is sudden when it comes.",
+   "would_quit_at": "2:30, break is better spent elsewhere if nothing changes",
+   "says": "Lovely to half-watch at 3am, but I want something to do with my thumb besides not move it."
+  }
+ ],
+ "live_view": [],
+ "top_fixes": [
+  {
+   "what": "Give the player something to steer toward and steer around, every 8 to 10 seconds, so that doing nothing loses people or misses a reward. Show what was gained.",
+   "where": "Whole flight, seed 11 0:35 to 4:45",
+   "why": "With hands off, all 40 stayed and the run ended 'Not one spilled'. There is no goal and no reason to touch the screen.",
+   "severity": 3
+  },
+  {
+   "what": "Make loss gradual and warned: a small lean drops one or two people, the rest visibly slide and cling, and there is time to level out.",
+   "where": "seed 11 0:23-0:27 (40 to 5), seed 12 0:35-0:38 (40 to 19) and 1:14-1:17 (18 to 0)",
+   "why": "Steering is the only action and it wipes out the village in 2 or 3 seconds, so players learn not to play.",
+   "severity": 3
+  },
+  {
+   "what": "Put the hill and village in the postcard picture.",
+   "where": "End card, seed 11 about 4:58",
+   "why": "The picture is empty sky over a flat band. It is the thing people would save or share, and it looks broken.",
+   "severity": 3
+  },
+  {
+   "what": "Say the goal once at take-off in pictures, for example the townsfolk large enough to see with a count and a destination ahead, plus a cup-level hint.",
+   "where": "0:08-0:15",
+   "why": "The hand only shows dragging. Nobody is told that tilt throws people off or where they are going.",
+   "severity": 2
+  },
+  {
+   "what": "Make the people visible. Show tiny figures waving, sliding and falling over the edge.",
+   "where": "On the hill's back, all flight",
+   "why": "The score is people, but on a phone they read as small white blocks or nothing, so losing them has no weight or humour beyond the text.",
+   "severity": 2
+  },
+  {
+   "what": "Keep the camera out of the cloud sheet and the creature's body; fade or push clouds away near the camera and keep a cloud floor visible while landing.",
+   "where": "0:04-0:05, 0:16-0:19, 1:22, 4:31-4:48",
+   "why": "The screen becomes flat green, a solid white sheet that hides the hill, or a bare flat grey plane, which looks like a rendering fault.",
+   "severity": 2
+  },
+  {
+   "what": "Shorten the flight or fill the empty middle with events.",
+   "where": "seed 11 2:15-4:30",
+   "why": "Over two minutes of near-identical frames of cloud and green back; phone players would leave.",
+   "severity": 2
+  },
+  {
+   "what": "Rewrite the loss line for zero ('Nobody left to ring the bell') and name the cause ('Too steep: they slid off').",
+   "where": "Loss screen, seed 12 1:21",
+   "why": "'Only 0 left' reads as a bug, and the player learns nothing for the next try.",
+   "severity": 1
+  }
+ ],
+ "bugs": [
+  "Flat green fills the screen as the camera passes through the hill just after waking, with title letters floating over it (k1/001, 0:04.3-0:05.4).",
+  "Postcard image area contains only sky and a flat blue-grey band, no hill or village (k1/020 last frame at 4:58.1, k1/021).",
+  "Loss screen reads 'Only 0 left, and nobody to ring the bell' (k2/005, 1:20.7).",
+  "Cloud surface renders as a huge smooth sheet covering the hill and camera (k1/003 0:16-0:19; k1/019 4:31-4:34).",
+  "Near landing the clouds are gone below and replaced by a flat untextured grey-blue plane with a hard horizon, with clouds only overhead (k1/019 4:38, k1/020 4:41-4:54).",
+  "Name banner swings out of its place into the middle of the sky, tilted and clipped (k2/004, 1:05.0).",
+  "Count fell 18 to 0 between 1:14 and 1:17 with only one name shown, while the village still looked unchanged on the back (k2/005)."
+ ]
+}

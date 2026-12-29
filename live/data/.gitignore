@@ -1,0 +1,5 @@
+# these stay on this machine
+sessions.json
+pids.txt
+raw/
+*.tmp

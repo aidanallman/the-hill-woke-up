@@ -1,0 +1,5 @@
+// node tools/serve.mjs <folder> <port>  : a small static server for looking at frozen builds
+import { createServer } from 'node:http'; import { createReadStream, statSync } from 'node:fs'; import { extname, join, normalize } from 'node:path';
+const [dir, port] = process.argv.slice(2), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+createServer((q, r) => { let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, ''); if (p.endsWith('/')) p += 'index.html'; const f = join(dir, p);
+  try { const s = statSync(f); if (!s.isFile()) throw 0; r.writeHead(200, { 'content-type': T[extname(f)] || 'application/octet-stream', 'content-length': s.size, 'cache-control': 'no-cache' }); createReadStream(f).pipe(r); } catch { r.writeHead(404); r.end('not here'); } }).listen(+port, '127.0.0.1');

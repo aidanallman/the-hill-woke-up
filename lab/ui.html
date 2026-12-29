@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Interface lab</title></head>
+<body><canvas id="scene"></canvas><div id="ui"></div><script type="module">
+import { UI } from '../src/ui/ui.js'; import { verdict } from '../src/ui/words.js';
+const q = new URLSearchParams(location.search), sc = document.getElementById('scene'), g = sc.getContext('2d');
+const paint = () => { sc.width = innerWidth; sc.height = innerHeight; const G = g.createLinearGradient(0, 0, 0, sc.height); G.addColorStop(0, '#5b86b4'); G.addColorStop(.35, '#a9c6d2'); G.addColorStop(.62, '#f8d9b2'); G.addColorStop(1, '#7d8f86'); g.fillStyle = G; g.fillRect(0, 0, sc.width, sc.height); g.fillStyle = '#5f7f45'; g.beginPath(); g.ellipse(sc.width / 2, sc.height * .95, sc.width * .4, sc.height * .3, 0, 0, 7); g.fill(); }; paint();
+const ui = new UI(document.getElementById('ui')); window.ui = ui; let t = 0, lean = +(q.get('lean') || 0), roll = 0;
+const mode = q.get('mode') || 'play'; const names = 'Gerald Mabel Dot Winnie Bruce Olive Pip Hector Clementine Agnes'.split(' ');
+if (mode === 'card') { const n = +(q.get('n') || 37), lost = n >= 40 ? [] : names, found = n >= 36 ? ['Kevin the goat', 'Mr Pell the postman'] : []; ui.showCard(sc, { aboard: n, start: 40, lost, found, won: true, verdict: verdict({ aboard: n, start: 40, lost, found, won: true }), place: 'New address, sea view' }); } else ui.set(mode);
+const step = dt => { const was = t; t += dt; const hit = x => was < x && t >= x; if (mode === 'play') { if (hit(.6)) ui.hint(q.get('hand') || 'mouse'); if (hit(1)) { ui.event({ type: 'over', kind: 'sheep', name: 'Gerald' }); ui.count(39); } if (hit(2.2)) { ui.event({ type: 'over', kind: 'villager', name: 'Mrs Pocket' }); ui.count(38); } if (hit(4)) { ui.event({ type: 'caught', kind: 'sheep', name: 'Gerald' }); ui.count(39); } }
+  const L = lean ? lean * Math.min(1, t / 1.2) : Math.sin(t * 1.1) * 1.05; ui.update(dt, { roll: L * .6, rollRate: 0, lean: L, screenTilt: L * .32, level: 0, alarm: Math.abs(L), hillAt: { x: innerWidth / 2, y: innerHeight * .74 } }); };
+window.__step = step; if (!q.has('step')) { let l = performance.now(); const f = n => { step(Math.min(.05, (n - l) / 1000)); l = n; requestAnimationFrame(f); }; requestAnimationFrame(f); } addEventListener('resize', () => { paint(); ui.resize(); });
+</script></body></html>

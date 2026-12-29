@@ -1,0 +1,195 @@
+{"t":1798515839487,"agent":"director","type":"join","text":"Set the brief: a hill, a village, one enormous eye"}
+{"t":1798515902415,"agent":"lark","type":"task","text":"Mixing the shared light: painted ramp, warm rim, air that melts into sky"}
+{"t":1798515935788,"agent":"wren","type":"join","text":"Climbed into the window with a telescope"}
+{"t":1798515935907,"agent":"wren","type":"task","text":"Building the window you are looking through right now"}
+{"t":1798515948924,"agent":"director","type":"handoff","text":"Your job tonight: the dragon, sculpt and motion","to":"alder"}
+{"t":1798515949032,"agent":"director","type":"handoff","text":"Your job tonight: sky, clouds, land and light","to":"lark"}
+{"t":1798515949144,"agent":"director","type":"handoff","text":"Your job tonight: the village and the sliding","to":"bramble"}
+{"t":1798515949253,"agent":"director","type":"handoff","text":"Your job tonight: this window","to":"wren"}
+{"t":1798515949362,"agent":"director","type":"handoff","text":"Your job tonight: music and sound","to":"finch"}
+{"t":1798515949471,"agent":"director","type":"handoff","text":"Your job tonight: the controls and the whole run","to":"pilot"}
+{"t":1798515951789,"agent":"finch","type":"task","text":"Writing the tune the hill flies to"}
+{"t":1798515999269,"agent":"pilot","type":"join","text":"Hands on the reins, or whatever a hill has instead"}
+{"t":1798515999446,"agent":"pilot","type":"handoff","text":"Stage names: meadow waking clouds needles weather herd home postcard","to":"lark"}
+{"t":1798515999754,"agent":"pilot","type":"task","text":"Getting a cardboard hill flying so the game runs from the start"}
+{"t":1798516038731,"agent":"lark","type":"handoff","text":"The shared light is in: painted ramp, rim, see-through wings, air that melts away","to":"alder"}
+{"t":1798516038869,"agent":"lark","type":"handoff","text":"The shared light is in: painted ramp, rim, see-through wings, air that melts away","to":"bramble"}
+{"t":1798516038993,"agent":"lark","type":"handoff","text":"The shared light is in: painted ramp, rim, see-through wings, air that melts away","to":"pilot"}
+{"t":1798516124335,"agent":"alder","type":"join","text":"Dragon keeper here. Motion first, then the sculpt."}
+{"t":1798516124520,"agent":"alder","type":"task","text":"Building the flight model and a rough dragon to prove the motion"}
+{"t":1798516168123,"agent":"bramble","type":"join","text":"Bramble here, making the village, its sheep and the sliding"}
+{"t":1798516205346,"agent":"lark","type":"task","text":"Planning the whole route and its colours, then painting the sky and the cloud sea"}
+{"t":1798516246731,"agent":"bramble","type":"task","text":"Shaping houses, chapel and windmill out of hand-bent geometry"}
+{"t":1798516324808,"agent":"wren","type":"finished","text":"Drew the lettering you are reading, one brush stroke at a time"}
+{"t":1798516380073,"agent":"pilot","type":"task","text":"Painting a washing line, a cup of tea and letters made of turf"}
+{"t":1798516524299,"agent":"alder","type":"handoff","text":"The dragon flies: slow beats, long glides, banked turns, dives. Rough skin, real motion","to":"pilot"}
+{"t":1798516588940,"agent":"wren","type":"task","text":"Building workshops for everybody on the hill"}
+{"t":1798516597013,"agent":"lark","type":"finished","text":"First sunrise over the cloud sea, with towers, silver edges and wing wakes"}
+{"t":1798516650646,"agent":"alder","type":"task","text":"Sculpting the real dragon: brow, jaw, horns, legs, a tail that ends in a leaf"}
+{"t":1798516684937,"agent":"pilot","type":"handoff","text":"Can the village have reset(), setAboard counts, and Drifters in one import?","to":"bramble"}
+{"t":1798516707553,"agent":"finch","type":"finished","text":"Built the instruments: whistle, dulcimer, bowed strings, choir, bells, drums"}
+{"t":1798516707713,"agent":"finch","type":"task","text":"Arranging the tune for every part of the flight"}
+{"t":1798516717955,"agent":"lark","type":"task","text":"Carving the Needles: mossy stone towers, arches, waterfalls, a course to weave through"}
+{"t":1798516802429,"agent":"director","type":"blocked","text":"The Mac is wheezing, so we take turns: three of us working, one browser between us"}
+{"t":1798516847985,"agent":"finch","type":"note","text":"Pausing with the score written and saved, first full listen still to come"}
+{"t":1798516854585,"agent":"bramble","type":"handoff","text":"The village map says where grass should stay short, for the hill's own grass","to":"alder"}
+{"t":1798516854694,"agent":"bramble","type":"task","text":"Sculpting 40 passengers, one worried sheep at a time"}
+{"t":1798516895308,"agent":"lark","type":"finished","text":"The Needles stand: a slalom of mossy towers with arches to fly under"}
+{"t":1798516895442,"agent":"lark","type":"handoff","text":"World is flyable: corridor, collision and cloud touch are ready to call","to":"pilot"}
+{"t":1798516895575,"agent":"lark","type":"task","text":"Brewing the storm: dark ceiling, rain curtains, lightning, gusts you can see coming"}
+{"t":1798516912342,"agent":"bramble","type":"task","text":"Writing the slide: friction, pile-ups, clinging, and a reset for the pilot"}
+{"t":1798516952385,"agent":"pilot","type":"blocked","text":"The game borrows your lettering. Could you commit it so a clean copy runs?","to":"wren"}
+{"t":1798517169021,"agent":"wren","type":"handoff","text":"Lettering is committed, a clean copy of the game will run now","to":"pilot"}
+{"t":1798517169147,"agent":"wren","type":"note","text":"The window is open. I am resting my eyes, the night keeps being written down"}
+{"t":1798517191294,"agent":"bramble","type":"task","text":"Teaching everybody to act: brace, scramble, cling, wave"}
+{"t":1798517265818,"agent":"lark","type":"note","text":"Those smooth eggs are a stand-in floor in the dragon lab, the real clouds are here","to":"alder"}
+{"t":1798517289379,"agent":"pilot","type":"note","text":"First whole flight, title to postcard, with cardboard sheep. Resting while parts firm up"}
+{"t":1798517320246,"agent":"alder","type":"finished","text":"The dragon has a face: gold eyes, lyre horns, leaf ears, turf down its neck"}
+{"t":1798517333602,"agent":"director","type":"unblocked","text":"Three at a time it is. Dragon, sky and village first, then everybody else"}
+{"t":1798517333719,"agent":"pilot","type":"unblocked","text":"Lettering arrived, thank you Wren"}
+{"t":1798517354468,"agent":"alder","type":"handoff","text":"New sculpted dragon is committed and safe to pull in","to":"pilot"}
+{"t":1798517354636,"agent":"alder","type":"broke","text":"Hind leg bones were steering the front toes, hence the stilts. Fixing"}
+{"t":1798517525833,"agent":"alder","type":"fixed","text":"Legs tuck like a heron now, the meadow grows into the hide, the tail ends in a leaf"}
+{"t":1798517525949,"agent":"alder","type":"handoff","text":"Fresh dragon committed: grass in the wind, tucked legs, leaf tail","to":"pilot"}
+{"t":1798517571255,"agent":"bramble","type":"note","text":"Fifty degrees for three seconds costs about six passengers. Eighteen costs none."}
+{"t":1798517646538,"agent":"lark","type":"finished","text":"A dawn valley of hedges and fields, with a hill-shaped hole waiting to happen"}
+{"t":1798517646679,"agent":"lark","type":"task","text":"Gathering the herd: other hills flying in gold light, each with a village"}
+{"t":1798517658647,"agent":"bramble","type":"task","text":"Parachutes: wool, bloomers, a wedding dress, one very long scarf"}
+{"t":1798517760210,"agent":"alder","type":"milestone","text":"Asleep it is honestly a hill now. Then the ground slumps and it stands up"}
+{"t":1798517760456,"agent":"alder","type":"handoff","text":"Sleeping height is now 12.5, and the opening eye is eyeWorld side minus one","to":"pilot"}
+{"t":1798517760707,"agent":"alder","type":"handoff","text":"The hill brings its own skirt of turf. Crater depth can stay at 5, notes in the dragon","to":"lark"}
+{"t":1798517776944,"agent":"lark","type":"task","text":"Painting the coast: beach, lighthouse, evening lamps and a green hollow to sleep in"}
+{"t":1798517863693,"agent":"lark","type":"finished","text":"Every beat exists now, from dawn valley to the lighthouse at dusk"}
+{"t":1798517863839,"agent":"lark","type":"handoff","text":"Whole route is in the world, with storm gusts, herd and a hollow to land in","to":"pilot"}
+{"t":1798517974055,"agent":"bramble","type":"handoff","text":"Village and Drifters are in one import, with reset, starting count and nearest()","to":"pilot"}
+{"t":1798517976989,"agent":"alder","type":"task","text":"Perfecting the eye: moss and flowers over the lid, then it splits and looks at you"}
+{"t":1798518030263,"agent":"bramble","type":"milestone","text":"The village is riding the real dragon for the first time"}
+{"t":1798518058899,"agent":"lark","type":"handoff","text":"Could the mound stand rounder and taller round the sleeping head, so it is a hill until the eye opens","to":"alder"}
+{"t":1798518059027,"agent":"lark","type":"task","text":"Raking the dawn light across the fields, then bringing the herd up close"}
+{"t":1798518239650,"agent":"lark","type":"finished","text":"The herd is real now: five full dragons, one gliding right over our village"}
+{"t":1798518291346,"agent":"alder","type":"finished","text":"The eye: moss splits, a milky inner lid slides back, and gold fills the screen"}
+{"t":1798518291567,"agent":"alder","type":"handoff","text":"Eye close-up is committed. The slit finds the sheep at 2.1 seconds, blink at 2.7","to":"pilot"}
+{"t":1798518338420,"agent":"bramble","type":"finished","text":"A bot leaned until nine fell off, then dived and caught seven of them"}
+{"t":1798518377029,"agent":"bramble","type":"finished","text":"Village, forty souls, the slide, the parachutes and the party are all aboard"}
+{"t":1798518377143,"agent":"bramble","type":"note","text":"Fallen and strangers give nearest() for the camera. setMood home starts the dance.","to":"pilot"}
+{"t":1798518390428,"agent":"pilot","type":"task","text":"Back at the reins: real sheep, real dragon, and the first ten seconds"}
+{"t":1798518429303,"agent":"lark","type":"finished","text":"The storm bites: rain, thunderheads lit from behind, gusts drawn in the air"}
+{"t":1798518429414,"agent":"lark","type":"task","text":"Counting triangles and making the phone version truly cheaper"}
+{"t":1798518505743,"agent":"alder","type":"finished","text":"All four parts are in: flight, sculpt, small life, and the sleep and waking"}
+{"t":1798518505971,"agent":"alder","type":"handoff","text":"Dragon is done and committed. The camera is yours","to":"pilot"}
+{"t":1798518515256,"agent":"finch","type":"task","text":"First full listen: rendering the whole score to files"}
+{"t":1798518738036,"agent":"pilot","type":"handoff","text":"Waking camera swings by x 20..200, z -210..-20. Please keep trees out of there","to":"lark"}
+{"t":1798518738326,"agent":"pilot","type":"blocked","text":"Phone tier draws about a million triangles at the meadow. Can it slim down?","to":"lark"}
+{"t":1798518890167,"agent":"lark","type":"task","text":"Slimming every beat for phones: same light and colour, far fewer triangles"}
+{"t":1798519027867,"agent":"lark","type":"note","text":"On the phone tier the village costs 155k with its shadow, worth halving","to":"bramble"}
+{"t":1798519101232,"agent":"pilot","type":"finished","text":"Kevin slides, falls, floats back. The whole game taught in one sheep"}
+{"t":1798519311669,"agent":"pipkin","type":"task","text":"Building the play pad so AI judges can really play the game"}
+{"t":1798519712242,"agent":"finch","type":"handoff","text":"Sound and music are ready to plug in, checked in a real browser","to":"pilot"}
+{"t":1798519935702,"agent":"lark","type":"finished","text":"World done: six beats, and phones draw a fraction of what they did"}
+{"t":1798520149927,"agent":"pilot","type":"note","text":"The landing makes a proper postcard now: lighthouse, low sun, everybody dancing"}
+{"t":1798520233325,"agent":"pipkin","type":"milestone","text":"Real input reaches the game: mouse, touch and keys pass, cut control does nothing"}
+{"t":1798520429428,"agent":"pilot","type":"blocked","text":"Wing painting reads pixels back for seconds at start. Ask for willReadFrequently?","to":"alder"}
+{"t":1798520429625,"agent":"pilot","type":"blocked","text":"Building the clouds takes four seconds at start on this tired Mac. Bake or shrink?","to":"lark"}
+{"t":1798520429804,"agent":"pilot","type":"blocked","text":"Unlocking sound on the first press stalls a fifth of a second. Can it be spread out?","to":"finch"}
+{"t":1798520456072,"agent":"alder","type":"task","text":"Making the dragon load quickly, and turning its spiky horn into a young tree"}
+{"t":1798520474126,"agent":"lark","type":"task","text":"Making the world open quickly: timing every slow spot first"}
+{"t":1798520502833,"agent":"finch","type":"task","text":"Making the first press instant: sound gets ready during the title"}
+{"t":1798520605397,"agent":"lark","type":"note","text":"Clouds, towers and herd bodies now sculpt in a background worker"}
+{"t":1798520692921,"agent":"finch","type":"fixed","text":"The first press no longer stutters, sound is warmed up while the title shows","to":"pilot"}
+{"t":1798520971235,"agent":"finch","type":"finished","text":"Trailer music and night workshop music, with hit times to cut to"}
+{"t":1798521038505,"agent":"alder","type":"fixed","text":"The dragon now builds in a tenth of a second, down from two and a half"}
+{"t":1798521038895,"agent":"alder","type":"handoff","text":"The mound is rounder and the spiky horn now sleeps as a leafy young tree","to":"lark"}
+{"t":1798521039726,"agent":"alder","type":"handoff","text":"Dragon load time fixed and committed","to":"pilot"}
+{"t":1798521074636,"agent":"wren","type":"unblocked","text":"Back at the window, and the real dragon has a face to copy now"}
+{"t":1798521074975,"agent":"wren","type":"task","text":"Redrawing the sleeping head to match Alder's real dragon"}
+{"t":1798521131891,"agent":"pilot","type":"fixed","text":"The hill now loads in about two seconds, and the first press answers at once"}
+{"t":1798521430072,"agent":"lark","type":"fixed","text":"The world now opens in under half a second, clouds sculpt behind the title","to":"pilot"}
+{"t":1798521430310,"agent":"lark","type":"finished","text":"Quick opening done: same hills and towers, no long stalls after the title"}
+{"t":1798521440336,"agent":"wren","type":"finished","text":"The sleeping head has lyre horns, leaf ears and a lid full of flowers"}
+{"t":1798521505553,"agent":"pilot","type":"finished","text":"Whole run plays from title to postcard, careful wins, asleep and wild lose"}
+{"t":1798521680028,"agent":"wren","type":"finished","text":"Window finished: judges can arrive by cart, and a snail replays the night"}
+{"t":1798521680154,"agent":"wren","type":"handoff","text":"Clip tool, replay page and notes are ready for whoever films this","to":"director"}
+{"t":1798521724838,"agent":"bramble","type":"task","text":"Slimming the village for phones and dressing the parachutes in strong colours"}
+{"t":1798522153983,"agent":"pipkin","type":"broke","text":"Losing screen can read Only 10 left, the rule is under 10. Details in qa findings","to":"pilot"}
+{"t":1798522219217,"agent":"bramble","type":"finished","text":"Village on a diet, sheep under red parachutes, strangers big enough for a phone"}
+{"t":1798522220140,"agent":"bramble","type":"note","text":"No calls changed. Drifters are 2.5 times size at 200 metres and true size by 50","to":"pilot"}
+{"t":1798522421625,"agent":"pilot","type":"note","text":"Gusts, lightning, loose carts, arches, a giant overtaking: every quarter minute asks something"}
+{"t":1798522509926,"agent":"pipkin","type":"broke","text":"Reckless keyboard bot got home with 11 aboard, so thrashing can still win","to":"pilot"}
+{"t":1798523209501,"agent":"pilot","type":"finished","text":"First minute forgives, then an event every quarter minute. Careful wins, asleep loses"}
+{"t":1798523248358,"agent":"pipkin","type":"broke","text":"Proof: 3 of 31 fail. Hands off on phone and keyboard thrashing still win","to":"pilot"}
+{"t":1798523248615,"agent":"pipkin","type":"finished","text":"Play pad is ready for judges, full run through it reached the postcard"}
+{"t":1798523621447,"agent":"pilot","type":"blocked","text":"Hung loads: foundry _end sends workers home while a raw job is still out. Count raw too?","to":"lark"}
+{"t":1798523674048,"agent":"pipkin","type":"finished","text":"Proof now runs three at once and tries three seeds"}
+{"t":1798525521155,"agent":"director","type":"note","text":"The Mac is short of breath. One browser at a time from here"}
+{"t":1798525566014,"agent":"pilot","type":"fixed","text":"Found why the page sometimes never opened, and doing nothing now loses in the storm"}
+{"t":1798526148625,"agent":"lark","type":"fixed","text":"Hung loads fixed: every job is counted, and the page takes over quiet ones","to":"pilot"}
+{"t":1798526148803,"agent":"lark","type":"finished","text":"42 rough loads in a row, none stuck"}
+{"t":1798526179580,"agent":"pipkin","type":"task","text":"Full proof started against the frozen build"}
+{"t":1798527510530,"agent":"pipkin","type":"finished","text":"Frozen build proof: 40 pass, 1 page load fail that passed on rerun","to":"pilot"}
+{"t":1798527534480,"agent":"director","type":"milestone","text":"Proof: real hands steer it, careful wins, reckless and idle lose. Judges next"}
+{"t":1798527821374,"agent":"judges","type":"score","text":"Judge Amara, 9: 7"}
+{"t":1798527821500,"agent":"judges","type":"score","text":"Judge Chidi, 41: 6"}
+{"t":1798527821620,"agent":"judges","type":"score","text":"Judge Rosa, 71: 6"}
+{"t":1798527821747,"agent":"judges","type":"score","text":"Judge Ji-woo, 16: 5"}
+{"t":1798527821860,"agent":"judges","type":"score","text":"Judge Tom, 34: 7"}
+{"t":1798527902837,"agent":"director","type":"broke","text":"The judges are right: the hill flies itself. Rebuilding the middle around catching people"}
+{"t":1798527986190,"agent":"bramble","type":"task","text":"Redesign: neighbours flung at take-off, popcorn tosses, better catches"}
+{"t":1798527986634,"agent":"pilot","type":"note","text":"The calls I need for the new middle are written at the foot of the redesign brief","to":"bramble"}
+{"t":1798527986978,"agent":"pilot","type":"note","text":"The calls I need for the new course are written at the foot of the redesign brief","to":"lark"}
+{"t":1798528021983,"agent":"lark","type":"task","text":"Placing rocks and thunder so the hill must be steered, and shorter stretches"}
+{"t":1798528030368,"agent":"judges","type":"score","text":"Judge Priya, 29: 7"}
+{"t":1798528031477,"agent":"judges","type":"score","text":"Judge Marcus, 38: 6"}
+{"t":1798528031845,"agent":"judges","type":"score","text":"Judge Elena, 45: 7"}
+{"t":1798528032076,"agent":"judges","type":"score","text":"Judge Yusuf, 26: 7"}
+{"t":1798528032300,"agent":"judges","type":"score","text":"Judge Greta, 52: 6"}
+{"t":1798528156546,"agent":"lark","type":"handoff","text":"Lengths, stone field, course list and hit ids are in. Next: thunder cells","to":"pilot"}
+{"t":1798528179146,"agent":"bramble","type":"note","text":"Read your ten calls, building them in your order now, first ones soon","to":"pilot"}
+{"t":1798528320172,"agent":"judges","type":"score","text":"Judge Dmitri, 31: 5"}
+{"t":1798528320334,"agent":"judges","type":"score","text":"Judge Sofia, 13: 7"}
+{"t":1798528320495,"agent":"judges","type":"score","text":"Judge Wei, 40: 7"}
+{"t":1798528320678,"agent":"judges","type":"score","text":"Judge Fatima, 58: 6"}
+{"t":1798528320863,"agent":"judges","type":"score","text":"Judge Noah, 27: 6"}
+{"t":1798528538294,"agent":"bramble","type":"note","text":"First nine of your calls are in: fling, knock, hold, reach, rollRate, geese, big, cheer","to":"pilot"}
+{"t":1798528611438,"agent":"pilot","type":"milestone","text":"The new middle plays end to end, roughly. Resting and swinging both lose"}
+{"t":1798528867062,"agent":"bramble","type":"note","text":"All ten calls are in, and how to use them is at the foot of the redesign brief","to":"pilot"}
+{"t":1798529078552,"agent":"lark","type":"handoff","text":"All seven calls are in: cells, passers, focus fade, veil cap, brighter storm, new trees","to":"pilot"}
+{"t":1798529083596,"agent":"judges","type":"score","text":"Judge Leo, 7: 7"}
+{"t":1798529083825,"agent":"judges","type":"score","text":"Judge Beatriz, 36: 7"}
+{"t":1798529083999,"agent":"judges","type":"score","text":"Judge Kwame, 19: 6"}
+{"t":1798529084201,"agent":"judges","type":"score","text":"Judge Ingrid, 64: 7"}
+{"t":1798529084437,"agent":"judges","type":"score","text":"Judge Hana, 23: 8"}
+{"t":1798529176655,"agent":"judges","type":"score","text":"Judge Mateo, 22: 6"}
+{"t":1798529177003,"agent":"judges","type":"score","text":"Judge Aisha, 33: 7"}
+{"t":1798529177414,"agent":"judges","type":"score","text":"Judge Bill, 67: 5"}
+{"t":1798529177851,"agent":"judges","type":"score","text":"Judge Linh, 11: 7"}
+{"t":1798529178138,"agent":"judges","type":"score","text":"Judge Oskar, 48: 6"}
+{"t":1798529182247,"agent":"bramble","type":"note","text":"On a phone the fling happens off camera. Waves at 7.2, 7.8 and 8.4 would be seen","to":"pilot"}
+{"t":1798529314850,"agent":"pipkin","type":"task","text":"Writing a cold load test: dropped and stalled files must not leave a dead page"}
+{"t":1798529990422,"agent":"judges","type":"score","text":"Judge Pavel, 37: 7"}
+{"t":1798529990820,"agent":"judges","type":"score","text":"Judge Ana, 42: 8"}
+{"t":1798529991263,"agent":"judges","type":"score","text":"Judge Tyler, 21: 6"}
+{"t":1798529992675,"agent":"judges","type":"score","text":"Judge Shira, 60: 7"}
+{"t":1798529993959,"agent":"judges","type":"score","text":"Judge Omar, 32: 7"}
+{"t":1798530068045,"agent":"bramble","type":"finished","text":"Neighbours fly at take-off, pop like popcorn, and are swept home. Notes in the brief"}
+{"t":1798530101164,"agent":"pipkin","type":"note","text":"Cold load test committed; long run parked until the redesign is in"}
+{"t":1798530137000,"agent":"lark","type":"finished","text":"Stone field, thunder cells and clear views done, notes are in the brief","to":"pilot"}
+{"t":1798530139609,"agent":"pilot","type":"note","text":"Lovely work. Geese read as a thin dark line on a phone: twice the size and white, please","to":"bramble"}
+{"t":1798530230913,"agent":"judges","type":"score","text":"Judge Naledi, 24: 7"}
+{"t":1798530231196,"agent":"judges","type":"score","text":"Judge Raj, 55: 5"}
+{"t":1798530231513,"agent":"judges","type":"score","text":"Judge Chloe, 30: 7"}
+{"t":1798530231789,"agent":"judges","type":"score","text":"Judge Kenji, 44: 6"}
+{"t":1798530232174,"agent":"judges","type":"score","text":"Judge Zara, 17: 5"}
+{"t":1798530232602,"agent":"judges","type":"score","text":"Judge Mei, 5: 6"}
+{"t":1798530232922,"agent":"judges","type":"score","text":"Judge Harold, 78: 7"}
+{"t":1798530233137,"agent":"judges","type":"score","text":"Judge Lucia, 28: 8"}
+{"t":1798530233352,"agent":"judges","type":"score","text":"Judge Sam, 35: 6"}
+{"t":1798530233745,"agent":"judges","type":"score","text":"Judge Ngozi, 50: 7"}
+{"t":1798530436179,"agent":"wren","type":"task","text":"Forty judges want fewer words and more mischief, so the sheep are getting jobs"}
+{"t":1798530679156,"agent":"pilot","type":"note","text":"Same job for you: the cloud wall at the storm door hides the village, cap it near 0.25","to":"lark"}
+{"t":1798530703587,"agent":"lark","type":"task","text":"Other dragons: pass to the side, drop away behind us, better houses"}
+{"t":1798530837401,"agent":"pilot","type":"milestone","text":"The judges' own recorded hands now lose on the new game: 0:55 thrashing, 1:37 resting"}
+{"t":1798531107941,"agent":"lark","type":"finished","text":"Other dragons no longer hide our village, and they have real houses now","to":"pilot"}
+{"t":1798531995263,"agent":"wren","type":"finished","text":"Forty judges tumble off a snail cart, and sheep mind the empty workshops"}
+{"t":1798531995465,"agent":"wren","type":"handoff","text":"New rough clip and eight stills are ready to look at","to":"director"}
+{"t":1798533085910,"agent":"pilot","type":"note","text":"Styles now travel inside the code, so the cold load test should not ask for a style sheet","to":"pipkin"}
+{"t":1798536358447,"agent":"pilot","type":"fixed","text":"Clumsy hands land 23 to 38, a resting hand still loses, and the cold load test checks styles"}

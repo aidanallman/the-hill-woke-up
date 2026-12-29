@@ -1,0 +1,33 @@
+{"panel":"C","device":"phone",
+"runs":[
+{"ending":"Seed 31, finished at about 4:50: postcard at the lighthouse coast, 25 aboard, 'Brisk. The chapel would like a word.'","notes":"Mostly passive with some leaning, poking and diving. The wake-up (0:05-0:11) is superb. Held 36 aboard from 1:34 to 2:04 and often flew fine with no input, so steering felt optional for long stretches. Lost 8 between 3:47 and 3:57 while another dragon crowded the screen. Final fireflies and landing are lovely."},
+{"ending":"Seed 32, stopped at about 1:10 with 35 aboard (no ending)","notes":"Hard leaning and diving. The tea cup spills and animals do slide off, so the controls respond. Diving into the cloud sea filled the whole screen with one flat colour (0:19, 1:03)."}
+],
+"people":[
+{"name":"Leo","age":7,"stop_scrolling":8,"beauty":8,"fun":6,"clear_without_help":7,"original":8,"finished":8,"would_share":6,"overall":7,"best":"The hill opens a giant eye and turns into a dragon.","worst":"The flying goes on a long time and he cannot read the funny ribbons.","would_quit_at":"2:30, it gets dark and grey and he has been watching the same back of the dragon","says":"O morro e um dragao! Faz de novo!"},
+{"name":"Beatriz","age":36,"stop_scrolling":8,"beauty":9,"fun":6,"clear_without_help":7,"original":8,"finished":7,"would_share":7,"overall":7,"best":"Consistent art direction: tea cup gauge, washing-line labels, the postcard ending.","worst":"Camera goes into clouds and rock and blanks or muddies the screen; the neighbour dragon's plain cone houses look unfinished beside the village.","would_quit_at":"never, she finishes it once with Leo","says":"Whoever drew the tea cup and the postcard cares; whoever let that cloud swallow the screen should look again."},
+{"name":"Kwame","age":19,"stop_scrolling":8,"beauty":8,"fun":5,"clear_without_help":7,"original":7,"finished":7,"would_share":5,"overall":6,"best":"The wake-up and the first flight.","worst":"Little to chase or beat; nothing clearly shows why he lost people or what he did right.","would_quit_at":"1:50, he has seen what leaning does and nothing new asks more of him","says":"Looks expensive, plays like a long ride."},
+{"name":"Ingrid","age":64,"stop_scrolling":6,"beauty":8,"fun":6,"clear_without_help":6,"original":8,"finished":7,"would_share":6,"overall":7,"best":"'Kevin is back, and unbearable about it.' Also the sheep.","worst":"The sheep are tiny on the phone and she cannot tell which one fell or whether she could have saved it.","would_quit_at":"never, she wants to see where the village ends up","says":"I have lost sheep in worse weather, though none of mine became weather."},
+{"name":"Hana","age":23,"stop_scrolling":9,"beauty":9,"fun":6,"clear_without_help":8,"original":9,"finished":7,"would_share":8,"overall":8,"best":"A sleeping hill that is a dragon carrying a village, then a postcard of it.","worst":"Mid-flight frames look much alike and the village is too small to enjoy its animals.","would_quit_at":"never","says":"I'm sending the eye and the postcard to three group chats."}
+],
+"live_view":[
+{"name":"Leo","fun_to_watch":8,"understood":4,"charm":9,"overall":7,"worst":"Lots of words in bubbles that he cannot read."},
+{"name":"Beatriz","fun_to_watch":7,"understood":7,"charm":9,"overall":7,"worst":"Speech bubbles stack over the animals, their name signs and each other."},
+{"name":"Kwame","fun_to_watch":5,"understood":6,"charm":7,"overall":6,"worst":"Small labels on a phone, and statuses like 'back in a minute' tell him nothing about what is being made."},
+{"name":"Ingrid","fun_to_watch":6,"understood":6,"charm":8,"overall":7,"worst":"Half the workers are forever gone for tea, and the sentences are cut off while she reads."},
+{"name":"Hana","fun_to_watch":8,"understood":7,"charm":10,"overall":8,"worst":"Big text boxes cover the drawings she wants to look at."}
+],
+"top_fixes":[
+{"what":"Stop the camera entering clouds, rock and mist: keep it above the cloud surface and fade or push aside anything between camera and village.","where":"seed 32 0:19 and 1:03; seed 31 2:10, 2:17, 2:24, 3:07-3:11","why":"Whole screen turns flat beige or white, or the village vanishes; reads as a glitch.","severity":3},
+{"what":"Give the middle of the flight things to do and escalate them: frequent rescues or flocks to catch with a visible reward, and real consequences for not steering.","where":"about 1:00-3:00","why":"Count stayed flat for 30s stretches and the view repeats; the likeliest quit point.","severity":3},
+{"what":"Keep neighbouring dragons from filling the frame and hiding the player's village.","where":"seed 31 3:47-3:57, 4:10-4:27","why":"The player cannot see their own village during the finale approach and lost 8 around then with no readable cause.","severity":3},
+{"what":"Show cause and effect on each loss and save: bigger falling animal, a short marker where it went over, a clear catch moment.","where":"any loss, e.g. 1:27, 1:34, 3:54","why":"On a phone the figures are a few pixels; only the ribbon tells you something happened.","severity":2},
+{"what":"Replace the plain cone-roof houses and ball trees on the other dragon with the same detail as the player's village.","where":"seed 31 4:10-4:24","why":"Looks like placeholder art in close-up.","severity":2},
+{"what":"Live view: at most one or two bubbles at once, never over name signs or each other, and fewer idle statuses.","where":"live view stills 4, 5, 6","why":"Bubbles bury the animals and the story is hard to follow.","severity":2}
+],
+"bugs":[
+"Whole screen one flat beige or white with only HUD visible: C2 002.jpg 0:19.2, C2 004.jpg 1:03.5, C1 013.jpg 3:10.7",
+"Cloud or rock covers most of the dragon and village: C1 010.jpg 2:17.4, C1 011.jpg 2:24.1, C1 013.jpg 3:07.4",
+"Neighbouring dragon fills the frame and hides the player's village: C1 016.jpg 4:10.7-4:20.7, C1 017.jpg 4:27.4",
+"Live view: speech bubbles overlap each other, name signs and animals: stills 4, 5, 6 and ten-moments sheet"
+]}

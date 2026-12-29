@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dragon lab</title><link rel="icon" href="data:,"><style>html,body{margin:0;height:100%;overflow:hidden;background:#cbb}canvas{display:block;width:100%;height:100%}#n{position:fixed;left:12px;bottom:10px;font:13px/1.4 ui-sans-serif,system-ui;color:#3a2f2a}</style></head><body><div id="n"></div><script type="module">
+import * as THREE from 'three';
+import { Flight } from '../src/dragon/flight.js';
+import { Dragon } from '../src/dragon/Dragon.js';
+import { look, applyLook, setupRenderer, makeSkyDome, wind } from '../src/shared/look.js';
+import { backHeight } from '../src/shared/back.js';
+import { rng } from '../src/shared/rng.js';
+// ?cam= chase side front top q (three-quarter) low eye head hill   ?auto= cruise turns climb dive slow mix wake settle sleep
+// ?quality= low mid high   ?step (driven by tools/shot.mjs)   ?houses=0  ?note=0
+if (import.meta.hot && location.search.includes('step')) import.meta.hot.on('vite:beforeFullReload', () => { throw new Error('captures hold still'); });
+let cam = new URLSearchParams(location.search).get('cam') || 'chase'; window.__cam = (c, p) => { cam = c; camp = p; }; let camp;
+const Q = new URLSearchParams(location.search), auto = Q.get('auto'), quality = Q.get('quality') || 'high', step = Q.has('step');
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(step ? 1 : Math.min(devicePixelRatio, 2)); setupRenderer(renderer); document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.5, 6000);
+const sky = makeSkyDome(); scene.add(sky);
+const sun = new THREE.DirectionalLight(0xffdfb0, 3.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 500 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.6; scene.add(sun, sun.target);
+let world, village; if (Q.get('world')) { const { World } = await import('../src/world/World.js'); world = new World({ renderer, scene, quality }); await world.ready; scene.remove(sky, sun, sun.target); }
+const r = rng(4), grounded = ['wake', 'settle', 'sleep'].includes(auto) || cam === 'hill';
+if (!world) look.uCloudY.value = grounded ? -200 : -135;
+// something to fly past: a cloud floor and loose puffs, or a meadow
+if (world) {} else if (!grounded) {
+  const puff = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), applyLook(new THREE.MeshStandardMaterial({ color: 0xfff1e6, roughness: 1 })), 900), m = new THREE.Matrix4(), q = new THREE.Quaternion(); for (let i = 0; i < 900; i++) { const s = r.range(18, 60), high = i % 9 === 0; m.compose(new THREE.Vector3(r.range(-900, 900), high ? r.range(-20, 160) : -150 + r.range(-14, 10), r.range(-2600, 400)), q, new THREE.Vector3(high ? s * 0.45 : s * 1.5, high ? s * 0.2 : s * 0.4, high ? s * 0.4 : s * 1.5)); puff.setMatrixAt(i, m); } scene.add(puff);
+} else {
+  const g = new THREE.PlaneGeometry(1600, 1600, 200, 200); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z); p.setY(i, Math.max(0, d - 90) * 0.02 * (1 + Math.sin(x * 0.02) + Math.cos(z * 0.017))); } g.computeVertexNormals(); const f = new THREE.Mesh(g, applyLook(new THREE.MeshStandardMaterial({ color: 0x7b8f45, roughness: 1 }))); f.receiveShadow = true; scene.add(f);
+}
+const flight = new Flight({ y: 60 }), dragon = new Dragon({ quality }); scene.add(dragon.object3d); window.dragon = dragon; window.flight = flight; window.THREE = THREE;
+if (Q.get('village')) { const { Village } = await import('../src/village/Village.js'); village = new Village({ seed: 1, quality }); dragon.back.add(village.object3d); await village.ready; } else if (Q.get('houses') !== '0') { const wall = applyLook(new THREE.MeshStandardMaterial({ color: 0xf0dfc4, roughness: 1 })), roof = applyLook(new THREE.MeshStandardMaterial({ color: 0xb0563a, roughness: 1 })); for (const [x, z, s] of [[-6, -10, 1], [7, -4, 0.9], [-8, 6, 1.1], [5, 12, 1], [0, -18, 0.8], [-2, 18, 0.9], [11, 6, 0.8]]) { const g = new THREE.Group(), w = new THREE.Mesh(new THREE.BoxGeometry(4 * s, 3.6 * s, 5 * s), wall), t = new THREE.Mesh(new THREE.ConeGeometry(4 * s, 3 * s, 4), roof); w.position.y = 1.8 * s; t.position.y = 5 * s; t.rotation.y = Math.PI / 4; for (const m of [w, t]) m.castShadow = m.receiveShadow = true; g.add(w, t); g.position.set(x, backHeight(x, z) - 0.2, z); g.rotation.y = x; dragon.back.add(g); } }
+const AUTO = {
+  cruise: () => ({ x: 0, y: 0 }), turns: t => ({ x: t < 1 ? 0 : t < 5.5 ? -1 : t < 10.5 ? 1 : 0, y: 0 }), climb: t => ({ x: 0, y: t < 0.8 ? 0 : t < 8 ? 0.9 : 0 }),
+  dive: t => ({ x: 0, y: t < 0.8 ? 0 : t < 4.4 ? -1 : t < 6.6 ? 1 : 0 }), slow: t => ({ x: Math.sin(t * 0.5) * 0.18, y: 0.08 * Math.sin(t * 0.31) }),
+  mix: t => ({ x: 0.9 * Math.sin(t * 0.55), y: 0.7 * Math.sin(t * 0.37 + 1) }), wake: () => ({ x: 0, y: 0 }), settle: () => ({ x: 0, y: 0 }), sleep: () => ({ x: 0, y: 0 }) };
+const key = {}, stick = { x: 0, y: 0 }; addEventListener('keydown', e => key[e.key] = 1); addEventListener('keyup', e => key[e.key] = 0); addEventListener('pointermove', e => { if (e.buttons) { stick.x = (e.clientX / innerWidth - 0.5) * 2.4; stick.y = -(e.clientY / innerHeight - 0.5) * 2.4; } }); addEventListener('pointerup', () => stick.x = stick.y = 0);
+const hand = () => ({ x: (key.ArrowRight ? 1 : 0) - (key.ArrowLeft ? 1 : 0) + stick.x, y: (key.ArrowUp ? 1 : 0) - (key.ArrowDown ? 1 : 0) + stick.y, hold: key[' '] });
+if (auto === 'wake' || auto === 'sleep' || (cam === 'hill' && auto !== 'settle')) flight.sleepAt(0, 0, 0, 0); if (auto === 'settle') { flight.place(-60, 90, 150, 0.35); flight.startSettle(0, 0, 0, 0); }
+let time = 0, started = false; const cp = new THREE.Vector3(), ct = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), camHead = { h: flight.heading, r: 0, p: 0 }; const T0 = +(Q.get('t0') || 0);
+function advance(dt) {
+  time += dt; look.uTime.value = time;
+  if (auto === 'wake' && !started) { started = true; flight.startWake(); }
+  flight.update(dt, auto ? AUTO[auto](time) : hand());
+  if (flight.script) { const k = flight.script.kind; if (k === 'sleep') dragon.wakeAt(0); else if (k === 'wake') dragon.wakeAt(flight.scriptTime); else dragon.settleAt(flight.scriptTime); } else if (dragon.perf) dragon.wakeAt(9);
+  dragon.update(dt, flight, {}); place(dt); if (village) { const g = new THREE.Vector3(0, -1, 0).applyQuaternion(flight.quat.clone().invert()); village.update(dt, { tilt: { x: 0, z: 0 }, up: g.negate(), jolt: flight.jolt, airspeed: flight.speed, light: 1 }); }
+  if (world) { world.update(dt, { pos: flight.base, heading: flight.heading, vel: flight.vel, camera }); const t = flight.scriptTime; if (flight.script) world.wake(flight.script.kind === 'sleep' ? 0 : flight.script.kind === 'wake' ? THREE.MathUtils.smoothstep(t, 2.4, 5.6) : 1); }
+}
+function place(dt) {
+  const f = flight, k = 1 - Math.exp(-dt / 0.45); camHead.h += (f.heading - camHead.h) * (dt ? k : 1); camHead.r += (f.roll - camHead.r) * (dt ? k : 1); camHead.p += (f.pitch - camHead.p) * (dt ? k : 1);
+  const at = (x, y, z, h = f.heading) => a.set(x * Math.cos(h) - z * Math.sin(h), y, x * Math.sin(h) + z * Math.cos(h)).add(f.base).clone(); let P, L, fov = 50, up = 0;
+  if (cam === 'chase') { P = at(0, 40 - camHead.p * 34, 92, camHead.h); L = at(0, 6 + camHead.p * 40, -50, camHead.h); fov = 52; up = camHead.r * 0.22; }
+  else if (cam === 'side') { P = at(190, 12, 0); L = at(0, 0, 0); fov = 48; } else if (cam === 'front') { P = at(0, 6, -215); L = at(0, 0, 0); } else if (cam === 'back') { P = at(0, 10, 230); L = at(0, 0, 0); } else if (cam === 'top') { P = at(0, 215, 1); L = at(0, 0, 0); }
+  else if (cam === 'q') { P = at(120, 34, -125); L = at(0, 0, -8); } else if (cam === 'low') { P = at(-100, -58, -110); L = at(0, 0, 0); fov = 52; } else if (cam === 'rq') { P = at(110, 48, 120); L = at(0, 0, -4); } else if (cam === 'world') { P = new THREE.Vector3(60, 70, -250); L = f.base.clone(); }
+  else if (cam === 'head') { dragon.headWorld(b); P = b.clone().add(at(24, 6, -26).sub(f.base)); L = b.clone(); fov = 40; } else if (cam === 'headside') { dragon.headWorld(b); P = b.clone().add(at(42, 3, 0).sub(f.base)); L = b.clone(); fov = 40; }
+  else if (cam === 'eye2') { dragon.eyeWorld(b, -1); P = b.clone().add(new THREE.Vector3(6.2, 0.6, -6.9).multiplyScalar(innerWidth < innerHeight ? 1.25 : 1)); L = b.clone(); fov = 48; } else if (cam === 'eye') { dragon.eyeWorld(b, -1); P = b.clone().add(new THREE.Vector3(9, 1.0, -16)); L = b.clone(); fov = 45; } else if (cam === 'htop') { P = new THREE.Vector3(0, 190, 1); L = new THREE.Vector3(); } else if (cam === 'hback') { P = new THREE.Vector3(-120, 40, 130); L = new THREE.Vector3(0, 8, 0); } else if (cam === 'hill') { P = new THREE.Vector3(95, 26, -150); L = new THREE.Vector3(4, 14 + Math.max(0, f.base.y - 24) * 0.8, -5); fov = 46; }
+  else P = at(0, 40, 90), L = at(0, 5, -40);
+  if (camp || Q.get('camp')) { const n = (camp || Q.get('camp')).split(',').map(Number); P = at(n[0], n[1], n[2]); L = at(n[3] || 0, n[4] || 0, n[5] || 0); fov = n[6] || 45; }
+  camera.position.copy(P); camera.up.set(Math.sin(up) * Math.cos(f.heading), Math.cos(up), Math.sin(up) * Math.sin(f.heading)); if (cam === 'top') camera.up.set(Math.sin(f.heading), 0, -Math.cos(f.heading)); camera.lookAt(L); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  sun.target.position.copy(f.base); sun.position.copy(f.base).addScaledVector(look.uSunDir.value, 250);
+}
+const size = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+await dragon.ready; if (T0) for (let i = 0; i < T0 * 60; i++) advance(1 / 60);
+if (Q.get('sun')) { const n = Q.get('sun').split(',').map(Number); look.uSunDir.value.set(n[0], n[1], n[2]).normalize(); }
+place(0); window.__info = () => renderer.info.render; window.__step = (dt, skip) => { advance(dt); if (!skip) renderer.render(scene, camera); };
+if (Q.get('note') === '1') document.getElementById('n').textContent = `${auto || 'arrows or drag to steer, space beats'} / ${cam}`;
+if (!step) { let last = performance.now(); renderer.setAnimationLoop(n => { const dt = Math.min(0.05, (n - last) / 1000); last = n; advance(dt); renderer.render(scene, camera); }); }
+</script></body></html>

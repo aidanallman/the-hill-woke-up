@@ -1,0 +1,196 @@
+{
+ "panel": "D",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Seed 41: lost at about 3:58, 'The hill went back to sleep, only 9 left, and nobody to ring the bell'",
+   "notes": "Played as the newcomer: clicked the hill, waited, clicked, dragged, tried arrow keys. Intro is superb. Held 35-40 aboard to about 2:15 almost whatever was tried, lost steadily in the storm, then dropped from 20 to 9 in about 14 seconds (3:44-3:58) right after the dragon-flock reveal."
+  },
+  {
+   "ending": "Seed 42: lost at about 2:19, same ending card",
+   "notes": "Steered with the mouse, then left the pointer in the middle. Got up to 41 aboard by 0:49, then slid from 37 to 9 between 1:25 and 2:19. Never reached a different ending. 'Wake it again' restarts correctly. It was never clear which of my actions saved anyone."
+  }
+ ],
+ "people": [
+  {
+   "name": "Dmitri",
+   "age": 31,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 4,
+   "clear_without_help": 3,
+   "original": 8,
+   "finished": 6,
+   "would_share": 4,
+   "overall": 5,
+   "best": "The banking village with sheep sliding about is a good physics hook, and 'aboard' is a clean score to chase.",
+   "worst": "No visible rules: I cannot tell what the teacup measures, what clicking does, or why someone fell. Long quiet stretches, then a collapse I cannot read, so there is nothing to practise.",
+   "would_quit_at": "2:00 on the first run, because waiting and steering looked like they gave the same result",
+   "says": "Gorgeous, but show me what my input did or there is no run to optimise."
+  },
+  {
+   "name": "Sofia",
+   "age": 13,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 7,
+   "clear_without_help": 5,
+   "original": 9,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 7,
+   "best": "The hill opening its eye and standing up as a dragon with the whole village still on its back.",
+   "worst": "Kevin and everyone keeps falling and I don't really know how to get them back.",
+   "would_quit_at": "never on the first run; after the second sad ending, about 2:20",
+   "says": "The village is ON the dragon, I want to walk around in it."
+  },
+  {
+   "name": "Wei",
+   "age": 40,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 5,
+   "clear_without_help": 4,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "Art direction and staging far above the usual AI contest entry: the title grown from turf, the waking, the storm lights, the flock of village-dragons.",
+   "worst": "Interaction is much thinner than the presentation. Between events it plays as a fly-through, and the steering and rescue rules are never taught clearly.",
+   "would_quit_at": "never; would watch one full run, then not replay",
+   "says": "The best looking thing I'd expect tonight, with a game underneath that still needs to make itself felt."
+  },
+  {
+   "name": "Fatima",
+   "age": 58,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 3,
+   "original": 8,
+   "finished": 7,
+   "would_share": 4,
+   "overall": 6,
+   "best": "'Poke the hill' with the little hand: I knew exactly what to do, and something wonderful happened.",
+   "worst": "After that nothing told me what to do, and my people were falling off while I watched.",
+   "would_quit_at": "1:00, not knowing whether I was supposed to be doing anything",
+   "says": "It is a lovely picture book, but I did not know it was my turn."
+  },
+  {
+   "name": "Noah",
+   "age": 27,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 4,
+   "original": 8,
+   "finished": 7,
+   "would_share": 5,
+   "overall": 6,
+   "best": "Every banner is a full sentence with a name, so good and bad news do not depend on colour.",
+   "worst": "Red-umbrella strays and the small hand hint against green turf and orange wings are easy to miss; red bad-news and amber good-news banners look close for me; the teacup gauge has no label. (Colour judgement is estimated, not simulated.)",
+   "would_quit_at": "1:40, when falls keep coming and I cannot work out the cause",
+   "says": "Lovely writing, but the teaching stops after the first click."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Dmitri",
+   "fun_to_watch": 4,
+   "understood": 6,
+   "charm": 6,
+   "overall": 5,
+   "worst": "Nothing to act on, and bubbles hide the workers I am trying to follow."
+  },
+  {
+   "name": "Sofia",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 9,
+   "overall": 7,
+   "worst": "The speech bubbles sit on top of the animals and I can't tell who is talking."
+  },
+  {
+   "name": "Wei",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "File names like flight.js and check.mjs mix with storybook talk, and overlapping bubbles make the order of work hard to follow."
+  },
+  {
+   "name": "Fatima",
+   "fun_to_watch": 6,
+   "understood": 5,
+   "charm": 8,
+   "overall": 6,
+   "worst": "Too much at once: many small labels, and sentences that are still half typed."
+  },
+  {
+   "name": "Noah",
+   "fun_to_watch": 5,
+   "understood": 6,
+   "charm": 7,
+   "overall": 6,
+   "worst": "Small white-on-dark status labels over a busy hill, bubbles covering names and each other, names cut off at the screen edge."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Teach steering and rescue in play: after the first poke, show a move-the-mouse / arrow-key hint, and a clear 'click here' ring on the faller that stays on them until done",
+   "where": "0:17 to 0:50, first faller",
+   "why": "No steering instruction ever appeared, and the hand hint was sometimes far from the floating figure; newcomers watch people fall without knowing it is their job",
+   "severity": 3
+  },
+  {
+   "what": "Show cause and effect for every save and loss: mark the person as they slip, give a visible catch reaction, say why ('tipped too far')",
+   "where": "whole flight",
+   "why": "After two runs I could not tell which inputs saved or lost anyone, which removes mastery and the wish to replay",
+   "severity": 3
+  },
+  {
+   "what": "Soften the collapse and give a warning with time to recover: a tilt/danger cue and a cap on losses per few seconds",
+   "where": "seed 41 3:44-3:58 (20 to 9); seed 42 2:02-2:19 (27 to 9)",
+   "why": "The run ends suddenly, several banners at once, before the player can respond",
+   "severity": 2
+  },
+  {
+   "what": "Explain or label the teacup, or make it visibly react (spill, warning) with a first-time line",
+   "where": "bottom centre, all flight",
+   "why": "It is the only instrument on screen, it sits over the village, and nothing says what it means",
+   "severity": 2
+  },
+  {
+   "what": "Put something to do in the calm stretches: more to chase, dive or thread, with a visible reward",
+   "where": "about 1:30-2:00 on seed 41, 0:19-0:33 on seed 42",
+   "why": "Many frames in a row show only the dragon flying; a bored player leaves here",
+   "severity": 2
+  },
+  {
+   "what": "Give the ending a payoff: who was lost, how far the flight got, what reaching the bell would have meant, and what to try differently",
+   "where": "end card",
+   "why": "Both runs ended on the same still card; 'nobody to ring the bell' refers to a goal that was never introduced",
+   "severity": 2
+  },
+  {
+   "what": "Stop cloud from filling the whole screen or keep it brief and faint over the village",
+   "where": "0:25, 1:05-1:12, 3:31",
+   "why": "The dragon and people vanish and the player cannot see what is being lost",
+   "severity": 1
+  },
+  {
+   "what": "Live view: never let bubbles overlap each other or name tags, show at most two, and keep them next to their speaker",
+   "where": "live view, stills 4-6 and the ten-moments sheet",
+   "why": "It is the main thing that stops a viewer following who did what",
+   "severity": 2
+  }
+ ],
+ "bugs": [
+  "Hand hint pointing at the village while the falling figure it seems to refer to floats well above or to the side (D2/010, 3:12-3:16)",
+  "Whole view washed out to a flat cream or grey cloud with only the counter and teacup visible (D1/003 0:25, D1/014 3:31)",
+  "Dragon almost entirely swallowed by a cloud bank for several seconds (D2/004 1:05-1:08, D1/007 1:11)",
+  "Flat flying green discs that read as unfinished placeholder trees next to the detailed village (D1/010 2:14, D2/006 1:45-1:59)",
+  "End screen interrupts while loss banners are still firing: the scene cuts to the sleeping hill with '9 aboard' and two banners still up (D1/015 3:58, D2/007 2:18)",
+  "Live view: a loss/gain bubble partly covers another bubble and the status labels (still-6; ten-moments frame 7)"
+ ]
+}

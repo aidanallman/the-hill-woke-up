@@ -1,0 +1,36 @@
+{"panel":"A","device":"phone",
+"runs":[
+{"ending":"Landed by the lighthouse at about 4:55; postcard at 5:01 with 32 aboard, 9 over the side, 1 picked up.","notes":"a1, seed 11. Tapped like a beginner first, then steered, leaned hard now and then, often left the finger still. The wake-up is superb. The middle flies itself: the dragon got through needles and storm with little or no input and I could not tell what my steering earned."},
+{"ending":"Not played to the end; stopped at 1:36 with 34 aboard.","notes":"a2, seed 12. Slammed the finger corner to corner for 90 seconds to wreck it. Lost only 6 and got several back. No sense of danger or failure, so little reason to steer well."}
+],
+"people":[
+{"name":"Amara","age":9,"stop_scrolling":9,"beauty":9,"fun":6,"clear_without_help":6,"original":8,"finished":7,"would_share":7,"overall":7,"best":"The eye opening behind the sheep and the hill standing up as a dragon (0:04 to 0:10).","worst":"She does not know how to save a falling sheep, or why they fall, and the grey storm part is dark with nothing for her to do.","would_quit_at":"2:30, the storm is long and grey and the animals are tiny","says":"The hill is a dragon and there is a sheep called Kevin, but I couldn't catch him."},
+{"name":"Chidi","age":41,"stop_scrolling":7,"beauty":9,"fun":4,"clear_without_help":5,"original":8,"finished":7,"would_share":6,"overall":6,"best":"The scenery and the funny washing-line notices with names.","worst":"No stated aim. The number goes down and up and he cannot tell which of those was his doing; the teacup is never explained.","would_quit_at":"1:30, after seeing it flies without him; would hand the phone back to Amara","says":"It is very beautiful, but what exactly am I supposed to be doing?"},
+{"name":"Rosa","age":71,"stop_scrolling":8,"beauty":9,"fun":5,"clear_without_help":5,"original":8,"finished":7,"would_share":6,"overall":6,"best":"The pointing hand that shows how to slide, and the postcard at the end.","worst":"Notices vanish before she finishes them, and the villagers and falling ones are specks of a few millimetres.","would_quit_at":"never, she watches it like a film to the postcard, though she stops steering around 2:00","says":"I mostly watched, and it was lovely, but I never knew if my finger mattered."},
+{"name":"Ji-woo","age":16,"stop_scrolling":7,"beauty":8,"fun":3,"clear_without_help":6,"original":7,"finished":6,"would_share":4,"overall":5,"best":"The transformation shot and the flock of other dragons with their own villages (3:15).","worst":"Five minutes with no skill, no score to beat, no way to fail. Wild steering costs almost nothing.","would_quit_at":"1:10, nothing new to do since 0:15","says":"Sick intro, then it's a screensaver I can wiggle."},
+{"name":"Tom","age":34,"stop_scrolling":8,"beauty":9,"fun":6,"clear_without_help":7,"original":8,"finished":7,"would_share":6,"overall":7,"best":"One thumb, calm, no game over, dry jokes on the banners and a real ending.","worst":"One run is about five minutes, long for a break, and the middle repeats cloud and rock with the same view of the dragon's back.","would_quit_at":"3:00, break nearly over and nothing has changed in the storm","says":"Nice thing to fly at 4am, though I'm not sure I'd do it twice."}
+],
+"live_view":[
+{"name":"Amara","fun_to_watch":8,"understood":4,"charm":9,"overall":8,"worst":"Big speech boxes cover the animals, and the words are too hard for her."},
+{"name":"Chidi","fun_to_watch":6,"understood":6,"charm":7,"overall":6,"worst":"Messages use workshop language (check.mjs, flight.js, score.js) and do not show how far along the game is."},
+{"name":"Rosa","fun_to_watch":7,"understood":6,"charm":9,"overall":7,"worst":"Small name tags and status lines; speech boxes type out slowly and pile on top of each other."},
+{"name":"Ji-woo","fun_to_watch":5,"understood":6,"charm":7,"overall":5,"worst":"Animals mostly stand or shuffle; 'back in a minute' and 'gone for tea' everywhere reads as nothing happening."},
+{"name":"Tom","fun_to_watch":7,"understood":7,"charm":9,"overall":7,"worst":"Up to three bubbles stack over the middle of the hill and hide who is speaking."}
+],
+"top_fixes":[
+{"what":"Give the steering a visible purpose with immediate cause and effect: things to aim for that reward on contact, a clear reaction when you hit or miss, and a loss you can trace to your own lean.","where":"0:15 to 4:15","why":"The dragon gets through with the finger still, and 90 seconds of wild thrashing cost only 6 passengers. This is what makes people quit.","severity":3},
+{"what":"Keep the camera out of clouds and rock: the dragon and village must always stay visible.","where":"3:02 to 3:12 (storm tunnel), also 0:26 on a hard low lean","why":"For several seconds the screen is grey rock or a flat white sheet with the dragon missing or seen from below. It looks broken.","severity":3},
+{"what":"Teach the rescue by doing: make the floating one large and ringed, say in a few words how to get them, and show clearly that it worked.","where":"0:32 to 0:45, first fall","why":"A hand points at a tiny speck; I could not tell whether to tap it or fly to it, or what brought Kevin back.","severity":3},
+{"what":"Cut or enliven the middle: shorten the run to about three minutes, or give each stretch a new thing to do.","where":"1:00 to 3:10","why":"Same back view and same single action for minutes.","severity":2},
+{"what":"Make villagers, sheep and fallen ones readable on a phone: bigger, or a closer camera when something happens, with a marker at the one leaving.","where":"whole flight","why":"The names are the charm, yet Kevin, Marmalade and Duchess are dots; you read that they fell and do not see it.","severity":2},
+{"what":"Say what the teacup is, or make its spilling lead to something.","where":"bottom of screen, 0:11 on","why":"It tilts and spills but nobody is told it means the village is sliding.","severity":2},
+{"what":"Restyle or hide the floating flat-shaded trees and check the near rock blobs.","where":"1:05 to 1:55","why":"Hard-edged green discs on stick trunks look like placeholders beside the finished dragon.","severity":1},
+{"what":"Check that the side named on 'Somebody adrift' banners matches where the parachute appears on screen.","where":"a2 1:05.7, a1 4:08","why":"A player steering the named way would go wrong.","severity":1}
+],
+"bugs":[
+"a1 3:02.1 (picture 014): the dragon is completely out of view, screen filled by grey cloud rock; 3:05 to 3:08 it is half hidden in darkness.",
+"a2 0:26.7 (picture 002): after dragging low, the camera goes under the cloud layer; a flat white sheet fills the top and only the dragon's belly shows.",
+"a2 1:05.7 (picture 004): banner says 'Somebody adrift, on the right' while the only parachute on screen is at the left.",
+"a1 1:27.4 (009) and a2 1:25.9 (005): a huge rock surface covers the top quarter to third of the screen, over the dragon's head.",
+"a1 1:08 to 1:55 (008, 010): flat polygon trees float close to the camera and read as unfinished."
+]}

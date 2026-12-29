@@ -1,0 +1,210 @@
+{
+ "updated": 1798536422945,
+ "note": "Counted from the real transcripts of the helpers, each message and tool call once, over all sessions. leads is one lead agent (the director) per session: counted as an agent, its own tokens and tools are not.",
+ "totals": {
+  "sessions": 1,
+  "agents": 8,
+  "helpers": 7,
+  "leads": 1,
+  "helperRuns": 7,
+  "toolCalls": 1089,
+  "tokens": {
+   "input": 1536,
+   "output": 1802304,
+   "cacheRead": 192844789,
+   "cacheWrite": 10642712
+  },
+  "commits": 110
+ },
+ "perSession": [
+  {
+   "leads": 1,
+   "helpers": 7,
+   "names": [
+    "finch",
+    "lark",
+    "pipkin",
+    "alder",
+    "bramble",
+    "wren",
+    "pilot"
+   ]
+  }
+ ],
+ "agents": {
+  "finch": {
+   "role": "musician",
+   "runs": 1,
+   "first": 1798515943843,
+   "last": 1798520976646,
+   "tokens": {
+    "input": 106,
+    "output": 181607,
+    "cacheRead": 12345104,
+    "cacheWrite": 562715
+   },
+   "toolCalls": 68,
+   "tools": {
+    "Bash": 53,
+    "Read": 15
+   },
+   "looks": 23,
+   "slips": 6,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 83.9
+  },
+  "lark": {
+   "role": "painter",
+   "runs": 1,
+   "first": 1798515895194,
+   "last": 1798531112283,
+   "tokens": {
+    "input": 302,
+    "output": 352991,
+    "cacheRead": 40384301,
+    "cacheWrite": 1981329
+   },
+   "toolCalls": 199,
+   "tools": {
+    "Bash": 142,
+    "Read": 57
+   },
+   "looks": 77,
+   "slips": 12,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 253.6
+  },
+  "pipkin": {
+   "role": "tester",
+   "runs": 1,
+   "first": 1798519258221,
+   "last": 1798530104447,
+   "tokens": {
+    "input": 148,
+    "output": 81378,
+    "cacheRead": 11985095,
+    "cacheWrite": 1662944
+   },
+   "toolCalls": 128,
+   "tools": {
+    "Bash": 106,
+    "Write": 5,
+    "Read": 7,
+    "ToolSearch": 2,
+    "Monitor": 5,
+    "TaskStop": 3
+   },
+   "looks": 10,
+   "slips": 1,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 180.8
+  },
+  "alder": {
+   "role": "sculptor",
+   "runs": 1,
+   "first": 1798515878786,
+   "last": 1798521043925,
+   "tokens": {
+    "input": 120,
+    "output": 209715,
+    "cacheRead": 15026750,
+    "cacheWrite": 797025
+   },
+   "toolCalls": 102,
+   "tools": {
+    "Bash": 53,
+    "Read": 49
+   },
+   "looks": 60,
+   "slips": 4,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 86.1
+  },
+  "bramble": {
+   "role": "carpenter",
+   "runs": 1,
+   "first": 1798515913198,
+   "last": 1798530072099,
+   "tokens": {
+    "input": 238,
+    "output": 325684,
+    "cacheRead": 32096358,
+    "cacheWrite": 1561440
+   },
+   "toolCalls": 169,
+   "tools": {
+    "Bash": 116,
+    "Read": 53
+   },
+   "looks": 62,
+   "slips": 8,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 236
+  },
+  "wren": {
+   "role": "window",
+   "runs": 1,
+   "first": 1798515930005,
+   "last": 1798532016319,
+   "tokens": {
+    "input": 134,
+    "output": 260844,
+    "cacheRead": 16924800,
+    "cacheWrite": 1069004
+   },
+   "toolCalls": 86,
+   "tools": {
+    "Bash": 57,
+    "Read": 29
+   },
+   "looks": 43,
+   "slips": 6,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 268.1
+  },
+  "pilot": {
+   "role": "pilot",
+   "runs": 1,
+   "first": 1798515967299,
+   "last": 1798536366366,
+   "tokens": {
+    "input": 488,
+    "output": 390085,
+    "cacheRead": 64082381,
+    "cacheWrite": 3008255
+   },
+   "toolCalls": 337,
+   "tools": {
+    "Bash": 251,
+    "Read": 83,
+    "other": 2,
+    "ToolSearch": 1
+   },
+   "looks": 101,
+   "slips": 5,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessions": 1,
+   "busyMinutes": 340
+  }
+ }
+}

@@ -1,0 +1,2 @@
+# full state logs of the proof runs: big, rebuilt by prove.mjs
+proof/*.trace.jsonl

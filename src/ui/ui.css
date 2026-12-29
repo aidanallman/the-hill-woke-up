@@ -1,0 +1,17 @@
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#ui { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#ui canvas { display: block; }
+#ui > * { position: absolute; }
+#ui .title, #ui .hint, #ui .chalk { inset: 0; }
+#ui .line { left: 0; top: 0; }
+#ui .tea { left: 50%; bottom: 0; transform: translateX(-50%); }
+#ui .dim { inset: 0; background: #14262e; opacity: 0; }
+#ui .cardhold { left: 0; top: 0; transform-origin: 0 0; will-change: transform; filter: drop-shadow(0 10px 18px rgba(18, 34, 44, .38)); }
+#ui .cardhold canvas { width: 100%; height: 100%; }
+#ui button { appearance: none; background: none; border: 0; padding: 0; margin: 0; pointer-events: auto; cursor: pointer; touch-action: manipulation; position: absolute; outline: none; }
+#ui button[hidden], #ui [hidden] { display: none; }
+#ui .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#ui .fail { inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; font: 600 20px/1.4 "Chalkboard SE", "Comic Neue", sans-serif; color: #16282f; background: #f3d3b4; pointer-events: auto; }
+#ui .veil { inset: 0; background: #f6e6d6; }

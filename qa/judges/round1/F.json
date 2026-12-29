@@ -1,0 +1,197 @@
+{
+ "panel": "F",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Lost at about 3:07, 'The hill went back to sleep', 9 aboard (seed 61)",
+   "notes": "Poke, wake and lift-off are superb. Mouse steers. Rescue calls and clothesline messages are funny. 40 to 30 over two minutes, then the storm took 25 to 9 in about 17 s with only small pointer nudges. Some waits were up to 19 s, longer than the brief's 12 s."
+  },
+  {
+   "ending": "Lost at about 2:56, 9 aboard (seed 62)",
+   "notes": "Arrow keys work too. Flying level held 38 to 40 aboard for nearly two minutes with almost nothing to do. In the storm 32 became 9 in about 25 s while the pointer stayed centred (long waits, so no active counter-steer was tried)."
+  },
+  {
+   "ending": "Restart via 'Wake it again' (same session), lost again, 9 aboard",
+   "notes": "Pointer left centred on purpose or by neglect the whole way. 37 aboard until late in the calm stretch, then heavy rolls emptied the village. Restart is one click and works."
+  }
+ ],
+ "people": [
+  {
+   "name": "Naledi",
+   "age": 24,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 7,
+   "would_share": 8,
+   "overall": 7,
+   "best": "The eye opening beside a sheep, then the camera pulling back to a dragon; the storm with lit windows.",
+   "worst": "Camera swallowed by flat geometry or a solid white sheet, which breaks an otherwise filmic flight.",
+   "would_quit_at": "never, she watches to the end once",
+   "says": "I'd screenshot that eye and the storm village, but the camera walks into walls."
+  },
+  {
+   "name": "Raj",
+   "age": 55,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 4,
+   "original": 7,
+   "finished": 7,
+   "would_share": 5,
+   "overall": 5,
+   "best": "The names: 'That was Duchess. That was the cow.'",
+   "worst": "Nothing says what he is trying to do or how to save people when the storm rolls him.",
+   "would_quit_at": "3:10, after losing at the storm with no idea what he should have done",
+   "says": "Very pretty, and I lost my village without ever learning why."
+  },
+  {
+   "name": "Chloe",
+   "age": 30,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 7,
+   "would_share": 7,
+   "overall": 7,
+   "best": "Teacup as the balance gauge and the washing-line messages: feedback with no dashboard.",
+   "worst": "Long quiet middle where level flight needs no decisions, then messages pile up faster than she can read.",
+   "would_quit_at": "never on the first run; no third attempt",
+   "says": "As a product person I love that the whole interface is a teacup and a clothesline."
+  },
+  {
+   "name": "Kenji",
+   "age": 44,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 5,
+   "would_share": 4,
+   "overall": 6,
+   "best": "Sheep and villagers sliding with the roll, and the wing and body motion.",
+   "worst": "Camera clips into scenery (1:23 and 1:36, run 1).",
+   "would_quit_at": "3:30, after the second identical ending",
+   "says": "Lovely herd physics, but a shipped camera does not go inside the rock."
+  },
+  {
+   "name": "Zara",
+   "age": 17,
+   "stop_scrolling": 6,
+   "beauty": 8,
+   "fun": 4,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 6,
+   "would_share": 3,
+   "overall": 5,
+   "best": "The storm, the one time it felt dangerous.",
+   "worst": "No score, skill move or goal beyond surviving; level flight is free, then it all collapses in seconds.",
+   "would_quit_at": "1:30, bored in the calm stretch",
+   "says": "It looks insane but I'm just holding the mouse in the middle."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Naledi",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 9,
+   "overall": 7,
+   "worst": "The zoomed camera cuts heads and name tags off at the frame edges."
+  },
+  {
+   "name": "Raj",
+   "fun_to_watch": 5,
+   "understood": 6,
+   "charm": 7,
+   "overall": 6,
+   "worst": "Bubbles pile on top of each other and words like check.mjs and browser.mjs mean nothing to him."
+  },
+  {
+   "name": "Chloe",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Most labels say 'back in a minute' or 'gone for tea', so it reads as nobody working."
+  },
+  {
+   "name": "Kenji",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 7,
+   "overall": 6,
+   "worst": "Overlapping bubbles hide characters and each other."
+  },
+  {
+   "name": "Zara",
+   "fun_to_watch": 4,
+   "understood": 5,
+   "charm": 6,
+   "overall": 5,
+   "worst": "Nothing shows what has progressed; it is small animals idling."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Teach the storm: say and show how to counter a roll (lean against it, hand hint, teacup highlight) and ramp losses so a run cannot drop 20+ aboard in under 30 s",
+   "where": "about 2:05 to 3:00",
+   "why": "All three runs ended at exactly 9 in the storm; the drop feels sudden and unexplained",
+   "severity": 3
+  },
+  {
+   "what": "Keep the camera out of rock and cloud geometry (collide or fade occluders)",
+   "where": "run 1, 1:23 and 1:36",
+   "why": "A flat white or olive surface fills most of the screen and looks broken",
+   "severity": 3
+  },
+  {
+   "what": "Give the calm stretch things to do: gates, arches, hazards or rescues that need real steering, with a visible reward",
+   "where": "about 0:30 to 1:55",
+   "why": "Holding the pointer in the middle costs almost nothing, so the best-looking part is also the dullest",
+   "severity": 3
+  },
+  {
+   "what": "State the goal once in plain words: where you are flying, and that fewer than 10 aboard ends the night",
+   "where": "first 15 s of flight",
+   "why": "The player only learns the limit from the ending screen",
+   "severity": 2
+  },
+  {
+   "what": "Stack event messages in one readable place, limit to two, and hold each long enough to read; keep them from tumbling over the village",
+   "where": "storm, and run 1 at 1:49",
+   "why": "The best writing in the game is lost exactly when it is funniest",
+   "severity": 2
+  },
+  {
+   "what": "On the ending screen show what happened (distance reached, rescued, lost, a few names, best so far)",
+   "where": "ending screen",
+   "why": "Nothing to compare or share, so little reason for a second try",
+   "severity": 2
+  },
+  {
+   "what": "Live view: keep bubbles from overlapping or covering faces, keep tags inside the frame, and drop file names",
+   "where": "live view",
+   "why": "Viewers cannot follow who is saying what",
+   "severity": 2
+  },
+  {
+   "what": "Live view: show visible work and progress more than idle labels",
+   "where": "live view",
+   "why": "'Back in a minute' on most characters undercuts 'real agents building a game'",
+   "severity": 2
+  }
+ ],
+ "bugs": [
+  "Run 1 (seed 61), 1:23.6, qa/out/F1/009.jpg: a large flat white sheet covers most of the screen, hiding dragon and village.",
+  "Run 1, 1:36.2, qa/out/F1/010.jpg: a flat olive-green surface fills the top two thirds of the screen, apparently the camera inside scenery.",
+  "Run 1, 1:49.0, qa/out/F1/011.jpg: the 'turnip cart is loose' flag hangs tilted and faded in mid-air away from the line (possibly an intended exit animation)."
+ ]
+}

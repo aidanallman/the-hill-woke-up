@@ -1,0 +1,193 @@
+{
+ "panel": "H",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "The hill went back to sleep, 9 left, about 2:53 (mouse, seed 81)",
+   "notes": "Click woke the hill; mouse steers. Lost a few in the first two chapters, then in the storm the count went from 35 to 9 between 2:21 and 2:52, partly while the pointer was held near the middle without reacting."
+  },
+  {
+   "ending": "The hill went back to sleep, 9 left, about 3:46 (keyboard only, seed 82); Enter restarted it",
+   "notes": "Enter started the game and arrows steered. Occasional short taps kept 40 to 43 aboard from 0:00 to 3:19. After the enormous overtaker at 3:22 the count fell from 43 to 9 in about 23 seconds while no keys were pressed."
+  }
+ ],
+ "people": [
+  {
+   "name": "Pavel",
+   "age": 37,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 7,
+   "would_share": 6,
+   "overall": 7,
+   "best": "The waking: eye opening beside the sheep, then the whole hill tearing out of the ground. Storm lighting with lit windows is strong.",
+   "worst": "Flying has little skill in it for long stretches, and a rock arch fills half the screen as a flat untextured slab (about 1:21 and 1:53, run 2).",
+   "would_quit_at": "2:00, has seen the look and the flight asks little of him",
+   "says": "The waking is studio-grade, the game under it is thinner than the picture."
+  },
+  {
+   "name": "Ana",
+   "age": 42,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "The names and notes on the washing line: 'Mrs Flannel is back, and unbearable about it', 'Kevin has become weather'.",
+   "worst": "The ending says nobody is left to ring the bell, and she never learned there was a bell to ring or why.",
+   "would_quit_at": "never, she watches it to the end once",
+   "says": "It reads like a picture book that someone let me fly."
+  },
+  {
+   "name": "Tyler",
+   "age": 21,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 7,
+   "would_share": 5,
+   "overall": 6,
+   "best": "Losing people in a burst with the funny red notes piling up.",
+   "worst": "Around a minute of cruising where nothing funny or dangerous happens; falls are tiny on screen so the laughs are mostly text.",
+   "would_quit_at": "1:30, cruising with no new joke or threat",
+   "says": "The dragon reveal is a clip, then I'm waiting for somebody to yeet off."
+  },
+  {
+   "name": "Shira",
+   "age": 60,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 7,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 8,
+   "would_share": 6,
+   "overall": 7,
+   "best": "Enter starts it and short arrow taps are enough to fly well, with no rapid pressing.",
+   "worst": "The hints show only a pointing hand and swipe, never arrow keys or Enter, and the last stretch empties the village very fast.",
+   "would_quit_at": "never in the first run; after the sudden loss at 3:46 she might not restart",
+   "says": "I could play it with two small taps at a time, and that is rare for me."
+  },
+  {
+   "name": "Omar",
+   "age": 32,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "One click to a dragon in seven seconds; a very shareable first ten seconds.",
+   "worst": "No visible goal or progress: he can't tell how far there is to go or what winning is.",
+   "would_quit_at": "2:00, unless he knows how long it is",
+   "says": "I'd post the first ten seconds tonight."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Pavel",
+   "fun_to_watch": 5,
+   "understood": 5,
+   "charm": 7,
+   "overall": 6,
+   "worst": "Speech bubbles stack on each other and hide the characters, and many status tags ('gone for tea', 'back in a minute') say nothing about the work."
+  },
+  {
+   "name": "Ana",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 9,
+   "overall": 8,
+   "worst": "Bubbles cover the animals she wants to look at."
+  },
+  {
+   "name": "Tyler",
+   "fun_to_watch": 4,
+   "understood": 5,
+   "charm": 7,
+   "overall": 5,
+   "worst": "Nothing happens that would make chat laugh; it is reading boxes."
+  },
+  {
+   "name": "Shira",
+   "fun_to_watch": 6,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Text types out and moves while she is still reading; small name and status tags."
+  },
+  {
+   "name": "Omar",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "He can't see at a glance how far along the game is; code filenames mixed with tea breaks leave him unsure which part is real."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Show a goal and progress: where the dragon is headed, how far is left, and that someone must ring the bell, with the losing threshold visible as the count drops",
+   "where": "first flight, about 0:12, and along the washing line",
+   "why": "Neither run showed a destination; the ending line about the bell came as a surprise",
+   "severity": 3
+  },
+  {
+   "what": "Soften and telegraph the big collapses: a clear warning, a visible cue for which way to steer, and a pause between losses",
+   "where": "storm (run 1 2:24 to 2:52) and after 'Somebody enormous is overtaking' (run 2 3:22 to 3:46)",
+   "why": "35 to 9 and 43 to 9 in under half a minute turns a gentle flight into an abrupt loss",
+   "severity": 3
+  },
+  {
+   "what": "Put more to do in the middle: things to chase, dodge and lean around every 10 to 15 seconds with a visible result",
+   "where": "about 0:55 to 2:00",
+   "why": "Run 2 sat at 41 to 43 for over two minutes with a few small taps",
+   "severity": 2
+  },
+  {
+   "what": "Keep rocks and arches from filling the camera, or fade them and give them surface detail",
+   "where": "about 1:21 and 1:53, run 2",
+   "why": "A flat dark slab covers up to half the view and hides the village",
+   "severity": 2
+  },
+  {
+   "what": "Show arrow keys and Enter in the hints once a key has been pressed",
+   "where": "0:12 to 0:40",
+   "why": "Keyboard works but only a pointing hand is shown",
+   "severity": 2
+  },
+  {
+   "what": "Bring the falls closer to the eye: a short bigger view or face on the parachute or red note for the named one",
+   "where": "every loss",
+   "why": "The funniest writing is attached to specks",
+   "severity": 2
+  },
+  {
+   "what": "Live view: never let bubbles overlap each other or cover a speaking animal, and hold each one long enough to read",
+   "where": "live view",
+   "why": "Two or three bubbles often pile over the middle of the hill",
+   "severity": 2
+  },
+  {
+   "what": "Live view: keep a small fixed line with the title, clock and how much of the game is built",
+   "where": "live view, whenever the camera has moved off the title",
+   "why": "Most stills lose the explanation of what is being watched",
+   "severity": 1
+  }
+ ],
+ "bugs": [
+  "Run 2 1:20.7 (qa/out/H2/005.jpg): a flat, untextured dark olive rock shape covers the upper left half of the screen over the dragon; again at 1:53.2 (H2/007.jpg)",
+  "Cloud passes blank the whole screen except the counter and teacup: 0:19.5 run 1 (H1/004.jpg), 3:02.3 run 2 (H2/010.jpg)",
+  "Live view: overlapping bubbles, and labels cut off at the screen edge ('Wr', 'gone fo') (still-3.jpg, still-4.jpg)"
+ ]
+}

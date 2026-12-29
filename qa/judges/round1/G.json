@@ -1,0 +1,187 @@
+{
+ "panel": "G",
+ "device": "phone",
+ "runs": [
+  {
+   "ending": "Seed 71: lost at about 3:44, 'The hill went back to sleep. Only 9 left, and nobody to ring the bell'.",
+   "notes": "Random taps first, then active steering and chasing. Poke, eye and take-off are superb. Teacup read as tilt. Count went 40, 39 (Flo), back to 40, then slid to 34 by 2:05 and 32 to 12 in the storm. The big flock of dragons at 3:25 looked like the triumphant finale, then at 3:42 'There goes Biscuit' took it to 9 and the run ended with no warning that 10 was the line."
+  },
+  {
+   "ending": "Seed 72: won at about 4:45, postcard '40 aboard. Everybody is here. Nobody will ever know.'",
+   "notes": "Some steering in the first 75 seconds, then finger left at rest for almost the whole of the last three minutes apart from one tiny nudge. Count went from 34 at 1:20 up to 35 at 2:07, 39 at 3:14 and 40 at 3:55. Not steering scored far better than steering did in seed 71."
+  }
+ ],
+ "people": [
+  {
+   "name": "Mei",
+   "age": 5,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 8,
+   "would_share": 5,
+   "overall": 6,
+   "best": "Poking the hill and the giant eye opening behind the sheep, then the dragon standing up.",
+   "worst": "After take-off there is nothing to poke that answers; the people are dots and the messages are words she cannot read.",
+   "would_quit_at": "1:30, the dragon just flies on and she asks for the sheep again",
+   "says": "The hill has an eye! Make it wake up again."
+  },
+  {
+   "name": "Harold",
+   "age": 78,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "The teacup at the bottom: he understands spilling without reading anything.",
+   "worst": "Villagers and falling people are a few pixels high, and the small banner is the only way to know who fell or why. He never learns that holding still is safe or how many he must keep.",
+   "would_quit_at": "never, though he would let his hand rest for long stretches",
+   "says": "I can see the cup is spilling, but I cannot see who I dropped."
+  },
+  {
+   "name": "Lucia",
+   "age": 28,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "Title made of turf, wake-up camera move, storm-to-gold reveal and the postcard ending.",
+   "worst": "Camera and dragon push through cloud ridges and arches that swallow the whole village; some trees and islands are flat low-poly blobs next to richly textured grass.",
+   "would_quit_at": "never",
+   "says": "The wake-up and that postcard are studio work; the storm clouds eating my dragon are not."
+  },
+  {
+   "name": "Sam",
+   "age": 35,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 4,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 7,
+   "would_share": 4,
+   "overall": 6,
+   "best": "The village riding on the dragon's back as the health bar, with named losses.",
+   "worst": "No real decisions: leaving the finger alone gave a perfect 40, while the run spent chasing rescues ended at 9. Same view and same loop for four minutes.",
+   "would_quit_at": "2:00, once it is clear steering is mostly optional or harmful",
+   "says": "I put the phone down and got a perfect score."
+  },
+  {
+   "name": "Ngozi",
+   "age": 50,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "Every villager and sheep has a name, and the ending card lists who went over and who was picked up.",
+   "worst": "The goal is never stated. 12 looked like survival until three more fell and the game said she had lost.",
+   "would_quit_at": "never on the winning run; after the sudden loss she would not replay",
+   "says": "Tell me at the start how many I must bring home."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Mei",
+   "fun_to_watch": 6,
+   "understood": 2,
+   "charm": 9,
+   "overall": 6,
+   "worst": "Big boxes of words cover the animals she wants to look at."
+  },
+  {
+   "name": "Harold",
+   "fun_to_watch": 5,
+   "understood": 4,
+   "charm": 7,
+   "overall": 5,
+   "worst": "Name tags and status lines are tiny, and two or three bubbles talk at once and overlap."
+  },
+  {
+   "name": "Lucia",
+   "fun_to_watch": 6,
+   "understood": 5,
+   "charm": 8,
+   "overall": 6,
+   "worst": "Bubbles stack over each other and over characters with no hierarchy; labels are cut off at the right edge ('Wre', 'gone fo')."
+  },
+  {
+   "name": "Sam",
+   "fun_to_watch": 4,
+   "understood": 5,
+   "charm": 7,
+   "overall": 5,
+   "worst": "Most animals say 'back in a minute' or 'gone for tea', so it looks like nobody is working and nothing builds to anything."
+  },
+  {
+   "name": "Ngozi",
+   "fun_to_watch": 6,
+   "understood": 6,
+   "charm": 8,
+   "overall": 6,
+   "worst": "File names such as 'hammering check.mjs' and 'painting browser.mjs' mean nothing to her, and the title explaining it is not on screen in most stills."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Make steering matter and make not steering cost something: gusts, obstacles and drifting villagers should need a response, and a good rescue move should not spill more people than it saves.",
+   "where": "whole flight, mostly 1:20 to 4:00",
+   "why": "Seed 72 reached a perfect 40 with almost no input for three minutes; active play in seed 71 ended at 9.",
+   "severity": 3
+  },
+  {
+   "what": "State the goal and the failure line in play: e.g. 'bring home at least 10 to ring the bell', and warn loudly as the count nears it, saying what to do.",
+   "where": "0:15 and again when the count goes red (3:22)",
+   "why": "Red '12' with an underline gave no meaning, and the loss arrived out of a scene that looked like victory.",
+   "severity": 3
+  },
+  {
+   "what": "Stop clouds, ridges and arches from covering the village; fade or lower them when they are between camera and dragon.",
+   "where": "3:05 to 3:19 (seed 71), 2:52 (seed 72), arch at 1:25 (seed 72)",
+   "why": "The player loses sight of the only thing they are protecting, at times the whole screen.",
+   "severity": 2
+  },
+  {
+   "what": "Make falls and rescues big: a short close marker or larger chute on the person, and larger banner text that stays put long enough to read.",
+   "where": "every loss and pickup",
+   "why": "Falling people are a few pixels; the emotional hook of names gets missed, especially by old and young players.",
+   "severity": 2
+  },
+  {
+   "what": "Live view: show one bubble at a time, never over a face or another bubble, keep labels inside the screen, and keep the title line visible.",
+   "where": "live view, all stills",
+   "why": "Overlapping text is the main thing stopping people following who did what.",
+   "severity": 2
+  },
+  {
+   "what": "Give a young or idle player something to tap in flight that answers (tap a sheep, ring the bell, wake the dragon's face).",
+   "where": "0:20 onward",
+   "why": "The opening promises a world that reacts to a poke, then stops answering pokes in any way a 5-year-old notices.",
+   "severity": 2
+  },
+  {
+   "what": "Bring the flat low-poly trees and islands up to the look of the dragon, or keep them farther away.",
+   "where": "1:53 to 1:56 (seed 71), 1:15 (seed 72)",
+   "why": "They fill part of the screen as plain green polygons and break an otherwise rich picture.",
+   "severity": 1
+  }
+ ],
+ "bugs": [
+  "Seed 71, 3:05.7 to 3:19.0 (G1/012 and G1/013): dragon flies into cloud ridges; at 3:15.6 only cloud is visible, village and dragon gone.",
+  "Seed 71, 1:53.0 to 1:56.3 (G1/008 last frame, G1/009 first): large flat green polygon shapes pass close to the camera and cover the lower left of the screen.",
+  "Live view, ten-moments picture and still-4 to still-6: speech bubbles overlap each other and cover characters and name tags; right-edge labels are cut off ('Wre', 'Finch gone fo')."
+ ]
+}

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Dragon load time</title><link rel="icon" href="data:,"><script type="module">
+// How long the dragon takes to build. ?quality=low|mid|high   result in window.__load (milliseconds)
+import { Dragon } from '../src/dragon/Dragon.js'; import { paintTiles, wingTexture } from '../src/dragon/paint.js'; import { Wings } from '../src/dragon/Wing.js'; import { Life } from '../src/dragon/life.js'; import { Eyes } from '../src/dragon/Eye.js'; import { loadBody } from '../src/dragon/load.js';
+const quality = new URLSearchParams(location.search).get('quality') || 'high', T = {}, time = (k, f) => { const t = performance.now(), r = f(); T[k] = +(performance.now() - t).toFixed(1); return r; };
+time('tiles', () => paintTiles()); let t0 = performance.now(), d; time('construct', () => { d = new Dragon({ quality }); }); const load0 = performance.now(); await d.ready; T.readyAfter = +(performance.now() - load0).toFixed(1); T.total = +(performance.now() - t0 + T.tiles).toFixed(1);
+// parts again, one by one (tiles are cached by now, so they read 0)
+const w = time('wings', () => new Wings()); time('wingTexture', () => wingTexture()); const l0 = performance.now(); await loadBody(quality === 'low' ? 'low' : 'high'); T.loadBody = +(performance.now() - l0).toFixed(1); time('eyes', () => new Eyes(d.uniforms, d.hide)); time('life', () => new Life(d)); T.lifeParts = d.life.cost; window.__load = T; document.body.textContent = JSON.stringify(T);
+</script><body></body>

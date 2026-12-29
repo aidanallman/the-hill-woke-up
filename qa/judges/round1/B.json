@@ -1,0 +1,195 @@
+{
+ "panel": "B",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Lost at about 2:35, 9 aboard: 'The hill went back to sleep'",
+   "notes": "Seed 21. Poked the hill, steered with the mouse in wide leans, one click late on, mostly idle in the storm. 40 until 1:00, 36 at 2:12, 9 at 2:32."
+  },
+  {
+   "ending": "Lost at about 2:16, 9 aboard, same end card",
+   "notes": "Seed 22. Tried arrow keys, dive, and clicked a floating villager (Kevin came back). Steered early, then left the mouse centred through the storm, so part of the collapse is mine. 37 at 1:45, 29 at 1:59, 9 at 2:15."
+  }
+ ],
+ "people": [
+  {
+   "name": "Priya",
+   "age": 29,
+   "stop_scrolling": 9,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 6,
+   "would_share": 8,
+   "overall": 7,
+   "best": "The wake-up: poke, a golden eye opens beside a sheep, the hill tears out of the ground with dust.",
+   "worst": "Cloud and rock geometry passes through the dragon and the camera; flat green slab trees look like placeholders next to the dragon.",
+   "would_quit_at": "never; would replay once for the lighting",
+   "says": "That eye shot is better than it has any right to be, then a cliff fills my whole screen."
+  },
+  {
+   "name": "Marcus",
+   "age": 38,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 4,
+   "original": 8,
+   "finished": 6,
+   "would_share": 7,
+   "overall": 6,
+   "best": "A village living on the back of the thing you steer, with a cup of tea as the tilt gauge and named villagers falling off.",
+   "worst": "No readable decision loop: long calm stretches where nothing is asked of me, then the storm takes 27 people in about 20 seconds.",
+   "would_quit_at": "2:20, the storm kills the run faster than I can learn why",
+   "says": "Gorgeous toy, but I can't tell what I did right or wrong."
+  },
+  {
+   "name": "Elena",
+   "age": 45,
+   "stop_scrolling": 9,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 6,
+   "would_share": 8,
+   "overall": 7,
+   "best": "Sunset-orange wing membranes against the cloud sea, and the sleeping valley with its grass-grown title.",
+   "worst": "The village and sheep become crumbs at play distance, and the storm turns dragon, rock and ground into one grey-green mass.",
+   "would_quit_at": "never on a first run",
+   "says": "The first fifteen seconds are a film I would pay to see."
+  },
+  {
+   "name": "Yusuf",
+   "age": 26,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 7,
+   "would_share": 9,
+   "overall": 7,
+   "best": "It looks far beyond what people expect from a browser tab; the clothes-line HUD and event tags are clever.",
+   "worst": "Camera has no collision: at 1:38 half the screen is flat olive, and diving shows only the belly.",
+   "would_quit_at": "never",
+   "says": "I'm posting the wake-up clip, and cutting it before the rock eats the camera."
+  },
+  {
+   "name": "Greta",
+   "age": 52,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 4,
+   "clear_without_help": 3,
+   "original": 7,
+   "finished": 6,
+   "would_share": 5,
+   "overall": 6,
+   "best": "The dry, affectionate captions: 'That was Duchess. That was the cow.'",
+   "worst": "Nobody told me what I was for. The bell, the teacup and the destination are never explained, and the end card names a bell I never saw anyone ring.",
+   "would_quit_at": "2:20, when the captions pile up and I feel merely punished",
+   "says": "A charming first chapter of a story that forgets to tell me the plot."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Priya",
+   "fun_to_watch": 6,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Speech bubbles stack over characters and name tags, hiding the little animals doing the work."
+  },
+  {
+   "name": "Marcus",
+   "fun_to_watch": 5,
+   "understood": 6,
+   "charm": 8,
+   "overall": 6,
+   "worst": "Status lines like 'back in a minute' and 'gone for tea' are on most animals, so it is hard to see what is being built or how far along it is."
+  },
+  {
+   "name": "Elena",
+   "fun_to_watch": 6,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Too many equal-weight lanterns, labels and bubbles; the eye does not know where to go, and names are cut off at the frame edge."
+  },
+  {
+   "name": "Yusuf",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Bubbles type out letter by letter and two or three compete at once, so I catch half-sentences."
+  },
+  {
+   "name": "Greta",
+   "fun_to_watch": 5,
+   "understood": 5,
+   "charm": 8,
+   "overall": 6,
+   "worst": "The bubbles are workshop talk ('hand-bent geometry', file names on labels) and I lose the thread of the night."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Keep the camera out of rock and arches (push it in or up, or fade occluding geometry)",
+   "where": "1:35-1:39, qa/out/B1/008.jpg; lesser at 1:19, B2/005",
+   "why": "A flat olive slab covered most of the screen and hid the village in mid-flight. It reads as broken.",
+   "severity": 3
+  },
+  {
+   "what": "Ramp the storm and show cause: fewer losses per second, a clear warning before each gust, and a visible link between your lean and who slides",
+   "where": "2:13-2:35 run 1, 1:54-2:16 run 2",
+   "why": "Count fell 36 to 9 in about 20 s (run 1); tags piled up faster than they can be read. Both runs ended there.",
+   "severity": 3
+  },
+  {
+   "what": "Say the goal and the two verbs in play: where we are going, hold the tea level, click a parachute to bring someone back",
+   "where": "0:15-0:45",
+   "why": "First 30 s of flight show only '40 aboard' and a teacup. The end card mentions ringing a bell that was never introduced.",
+   "severity": 3
+  },
+  {
+   "what": "Give the calm stretches something to steer for (things to thread, collect or dodge with a reward)",
+   "where": "0:20-0:55",
+   "why": "Nothing changes for the player for about half a minute after the best moment of the game.",
+   "severity": 2
+  },
+  {
+   "what": "Stop cloud banks cutting through the dragon and village; thin them near the player",
+   "where": "1:05 (B1/006), 1:20-1:23 (B1/007), 1:09 (B2/005)",
+   "why": "Looks like solid white meshes intersecting the model and hides the sheep.",
+   "severity": 2
+  },
+  {
+   "what": "Replace or soften the flat green plate trees near the camera",
+   "where": "1:09 (B2/005), 1:54 (B1/009), 2:03 (B2/008)",
+   "why": "They look like unfinished placeholders beside very finished art.",
+   "severity": 2
+  },
+  {
+   "what": "Limit the dive camera so the village stays in view",
+   "where": "0:31 after holding ArrowDown (B2/002)",
+   "why": "The whole frame became the dragon's belly.",
+   "severity": 2
+  },
+  {
+   "what": "Live view: at most one or two bubbles at once, never over a name tag, keep labels inside the frame",
+   "where": "live view stills 4, 5, 6",
+   "why": "Overlaps and half-typed sentences make it hard to follow who did what.",
+   "severity": 2
+  }
+ ],
+ "bugs": [
+  "1:38.5 run 1: camera inside or behind rock, flat olive surface fills the upper two thirds (qa/out/B1/008.jpg, fourth frame).",
+  "0:31.4 run 2: after ArrowDown the view is under the dragon looking at its belly, village not visible; small dark sticks float in front of the belly (qa/out/B2/002.jpg).",
+  "1:05.5 and 1:22.8 run 1, 1:09.4 run 2: cloud meshes cover part of the dragon and village (B1/006, B1/007, B2/005).",
+  "1:06.0 run 2: a semi-transparent tag with unreadable text floats in the sky left of the parachute (B2/005, first frame).",
+  "Live view: bubble text covers other bubbles and name tags (still-6, ten-moments); 'Wren' and 'gone for tea' cut off at the right edge (still-3, still-4)."
+ ]
+}

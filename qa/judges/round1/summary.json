@@ -1,0 +1,57 @@
+{
+ "round": "round1",
+ "judges": 40,
+ "panels": 8,
+ "game": {
+  "stop_scrolling": 8,
+  "beauty": 8.4,
+  "fun": 5.35,
+  "clear_without_help": 5.47,
+  "original": 7.72,
+  "finished": 7,
+  "would_share": 6.15,
+  "overall": 6.5
+ },
+ "median_overall": 7,
+ "lowest": [
+  "Ji-woo 16 (phone) 5: Five minutes with no skill, no score to beat, no way to fail. Wild steering costs almost nothing.",
+  "Dmitri 31 (laptop) 5: No visible rules: I cannot tell what the teacup measures, what clicking does, or why someone fell. Long quiet stretches, then a collapse I cannot read, so there is nothing to practise.",
+  "Bill 67 (phone) 5: I could not tell what I did to lose anybody, or where we were going, or what the teacup wanted.",
+  "Raj 55 (laptop) 5: Nothing says what he is trying to do or how to save people when the storm rolls him.",
+  "Zara 17 (laptop) 5: No score, skill move or goal beyond surviving; level flight is free, then it all collapses in seconds.",
+  "Chidi 41 (phone) 6: No stated aim. The number goes down and up and he cannot tell which of those was his doing; the teacup is never explained."
+ ],
+ "phone": 6.55,
+ "laptop": 6.45,
+ "would_quit": [
+  "Amara: 2:30, the storm is long and grey and the animals are tiny",
+  "Chidi: 1:30, after seeing it flies without him; would hand the phone back to Amara",
+  "Ji-woo: 1:10, nothing new to do since 0:15",
+  "Tom: 3:00, break nearly over and nothing has changed in the storm",
+  "Marcus: 2:20, the storm kills the run faster than I can learn why",
+  "Greta: 2:20, when the captions pile up and I feel merely punished",
+  "Leo: 2:30, it gets dark and grey and he has been watching the same back of the dragon",
+  "Kwame: 1:50, he has seen what leaning does and nothing new asks more of him",
+  "Dmitri: 2:00 on the first run, because waiting and steering looked like they gave the same result",
+  "Fatima: 1:00, not knowing whether I was supposed to be doing anything",
+  "Noah: 1:40, when falls keep coming and I cannot work out the cause",
+  "Mateo: 1:05, the dragon sinks into white cloud and nothing seems to need me",
+  "Bill: 1:40, more of the same and my finger did not seem to matter",
+  "Oskar: after the second run, it ends the same way and I see no score to improve",
+  "Raj: 3:10, after losing at the storm with no idea what he should have done",
+  "Kenji: 3:30, after the second identical ending",
+  "Zara: 1:30, bored in the calm stretch",
+  "Mei: 1:30, the dragon just flies on and she asks for the sheep again",
+  "Sam: 2:00, once it is clear steering is mostly optional or harmful",
+  "Pavel: 2:00, has seen the look and the flight asks little of him",
+  "Tyler: 1:30, cruising with no new joke or threat",
+  "Omar: 2:00, unless he knows how long it is"
+ ],
+ "live_view": {
+  "judges": 40,
+  "fun_to_watch": 5.97,
+  "understood": 5.7,
+  "charm": 7.92,
+  "overall": 6.35
+ }
+}

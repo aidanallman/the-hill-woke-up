@@ -1,0 +1,38 @@
+{
+"panel":"E","device":"phone",
+"runs":[
+{"ending":"Lost at about 3:05: 'The hill went back to sleep. Only 9 left, and nobody to ring the bell'","notes":"Seed 51. Poked the hill, steered by dragging now and then. Stunning wake-up. Count held at 37 to 40 for two minutes, then fell 33 to 9 in about a minute of storm."},
+{"ending":"Lost at about 2:23 with 9 left, same ending; 'Wake it again' restarted straight into flight","notes":"Seed 52. Muted with the bell, threw the finger around for the first 30 s, then mostly hands off. Still reached 41 aboard early with no input, so early play barely asks for anything. Lost about 40 s sooner than the steered run."}
+],
+"people":[
+{"name":"Mateo","age":22,"stop_scrolling":9,"beauty":8,"fun":5,"clear_without_help":6,"original":8,"finished":7,"would_share":7,"overall":6,"best":"Poke a hill, a giant eye opens behind a sheep, and it flies off with the village on its back.","worst":"After the takeoff it is a minute of the same clouds while the number barely moves.","would_quit_at":"1:05, the dragon sinks into white cloud and nothing seems to need me","says":"The first fifteen seconds go straight to my friends, then I'd probably swipe."},
+{"name":"Aisha","age":33,"stop_scrolling":9,"beauty":8,"fun":6,"clear_without_help":6,"original":8,"finished":7,"would_share":7,"overall":7,"best":"The wake-up reveal and the banner writing: 'Kevin is back, and unbearable about it'.","worst":"The end screen gives me nothing to share: no picture of my village, no number to beat.","would_quit_at":"never, finished a run","says":"This has a shareable opening and a shareable voice, and then forgets to ask me to share."},
+{"name":"Bill","age":67,"stop_scrolling":7,"beauty":8,"fun":4,"clear_without_help":4,"original":7,"finished":6,"would_share":4,"overall":5,"best":"The village on the dragon's back, with the windows lit in the storm. Somebody took care over that.","worst":"I could not tell what I did to lose anybody, or where we were going, or what the teacup wanted.","would_quit_at":"1:40, more of the same and my finger did not seem to matter","says":"Handsome picture, but I'm not convinced I was flying the thing."},
+{"name":"Linh","age":11,"stop_scrolling":9,"beauty":9,"fun":7,"clear_without_help":6,"original":8,"finished":7,"would_share":7,"overall":7,"best":"The dragon, the sheep by its eye, and the people floating back on little parachutes.","worst":"Everybody falls off in the storm so fast and I don't know how to save them.","would_quit_at":"never, wants to wake it again to get Kevin back","says":"My brother shouted when the hill opened its eye, and we want Kevin to be safe."},
+{"name":"Oskar","age":48,"stop_scrolling":8,"beauty":8,"fun":5,"clear_without_help":5,"original":8,"finished":7,"would_share":5,"overall":6,"best":"No menus, no ads, one poke and it starts, and replay skips the long opening.","worst":"Very little skill to it: hands off and I still had 41 aboard at one minute.","would_quit_at":"after the second run, it ends the same way and I see no score to improve","says":"Lovely to look at with the kids once or twice, but I'd like to feel that I earned it."}
+],
+"live_view":[
+{"name":"Mateo","fun_to_watch":5,"understood":6,"charm":7,"overall":5,"worst":"Big speech bubbles pile up over the animals, and most labels say 'back in a minute' or 'gone for tea', so it looks like nobody is working."},
+{"name":"Aisha","fun_to_watch":7,"understood":7,"charm":9,"overall":7,"worst":"Once the view zooms, the title and the 'real AI agents' line are gone and names are cut at the edges ('Wre', 'gone fo'); a clip from there explains nothing."},
+{"name":"Bill","fun_to_watch":5,"understood":5,"charm":7,"overall":5,"worst":"Two or three paragraphs talk at once and I can't tell who said which, plus file names like browser.mjs and check.mjs mean nothing to me."},
+{"name":"Linh","fun_to_watch":7,"understood":4,"charm":9,"overall":7,"worst":"The words are hard and they cover the badger and the hedgehog."},
+{"name":"Oskar","fun_to_watch":6,"understood":6,"charm":8,"overall":6,"worst":"No sense of how far the night has got or what was finished, apart from the small clock at the top."}
+],
+"top_fixes":[
+{"what":"Make steering visibly matter: show what is about to cost a villager (a rock, a gust direction, the lean) and give an immediate, readable save or fail tied to the finger.","where":"0:13 to the end","why":"Runs with active dragging and with hands off felt much the same; losses read as random banners.","severity":3},
+{"what":"Keep the dragon visible above the cloud layer, or cut the dive to under a second.","where":"about 1:05 to 1:11, both runs","why":"The hero vanishes for several seconds, leaving white cloud, a teacup and a counter. It looks broken.","severity":3},
+{"what":"Show where we are going and how far is left, for example a small route line on the top string ending at a goal.","where":"HUD, whole flight","why":"No one on the panel knew the aim or how close they were to winning.","severity":2},
+{"what":"Teach the teacup and the villager count once: the first spill should say in a few words that a tipped cup means people slide off.","where":"0:13 to 0:35","why":"The first fall ('Kevin is over the side') arrives with no clear cause.","severity":2},
+{"what":"Put something new to do or see in the first two minutes: things to dodge or collect close ahead.","where":"0:35 to 2:00","why":"Long stretch of the same view with the count barely changing; this is where the scrollers leave.","severity":2},
+{"what":"End screen with a share picture of the village and dragon, how far you got, who was lost and saved, and a best to beat. Add a short landing beat before it.","where":"end, about 2:23 to 3:05","why":"The end cuts to the valley with the HUD still up, then two lines and a button. No reason to show anyone.","severity":2},
+{"what":"Live view: one bubble at a time, smaller, placed clear of characters and labels, and keep the title line pinned while the camera moves.","where":"live view, stills 2 to 6 and the ten-moment sheet","why":"Bubbles cover the animals and each other, and the zoomed view loses the explanation.","severity":2},
+{"what":"Restyle the flat bright-green polygon trees and leaf blobs that pass close to the camera so they match the rest of the world.","where":"about 1:40 to 2:05, and the leaf blobs at 1:05 and 1:18","why":"They look like placeholders next to a very finished dragon.","severity":1}
+],
+"bugs":[
+"Dragon and village disappear into the cloud layer for several seconds: E1 frames 1:07.6 and 1:10.6 (qa/out/E1/008.jpg); again E2 frames 1:05.5 and 1:08.8 (qa/out/E2/004.jpg).",
+"Screen is a blank cream wash with only the teacup and counter at 0:19.3 (E1 004.jpg) and 0:19.6 (E2 002.jpg), just after takeoff while dragging.",
+"Flat low-polygon green shapes fill the lower corner close to the camera: E1 010.jpg 1:38.9, E2 006.jpg 1:44.5 and 1:47.8.",
+"At the loss, the counter, a villager banner and the teacup stay on screen over the sleeping valley: E2 008.jpg 2:23.5.",
+"Live view: speech bubbles overlap each other and hide name signs (still-6.jpg, ten-moments sheet); labels are clipped at the screen edge (still-3.jpg, still-4.jpg)."
+]
+}
