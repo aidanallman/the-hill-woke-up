@@ -1,0 +1,1 @@
+export{s as HEAD_BONE}from"./rig-Ki7cCu9t.js";

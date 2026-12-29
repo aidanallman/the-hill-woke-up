@@ -1,0 +1,1 @@
+function e(e=1){let t=e>>>0,n=()=>{t=t+0x6d2b79f5|0;let e=Math.imul(t^t>>>15,1|t);return(((e=e+Math.imul(e^e>>>7,61|e)^e)^e>>>14)>>>0)/4294967296};return n.range=(e,t)=>e+(t-e)*n(),n.pick=e=>e[Math.floor(n()*e.length)],n.int=(e,t)=>Math.floor(n.range(e,t+1)),n}export{e as t};
