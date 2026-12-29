@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./main-DiUkz4L1.js","./hand-O_U3s6wu.js"])))=>i.map(i=>d[i]);
+import"./modulepreload-polyfill-BnyTyFZV.js";import{t as e}from"./preload-helper-DVGy2Y_0.js";window.HILL_REPLAY=new URL(new URL(`night-CHGXrfRi.json`,import.meta.url).href,``+import.meta.url).href,e(()=>import(`./main-DiUkz4L1.js`),__vite__mapDeps([0,1]),import.meta.url);

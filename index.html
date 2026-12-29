@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <title>The Hill Woke Up</title>
 <meta name="description" content="A village sits on a hill. The hill is a dragon. Fly it without spilling anybody.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Hill Woke Up">
+<meta property="og:description" content="A village sits on a hill. The hill is a dragon. Fly it without spilling anybody.">
+<meta property="og:url" content="https://aidanallman.github.io/the-hill-woke-up/">
+<meta property="og:image" content="https://aidanallman.github.io/the-hill-woke-up/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dragon the size of a hill rises out of a meadow with a village on its back">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5b86b4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hill">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2378a040'/%3E%3Cpath d='M5 34Q32 4 59 32Q32 60 5 34Z' fill='%23efb02c' stroke='%232b3b1d' stroke-width='4'/%3E%3Cellipse cx='32' cy='33' rx='4.500' ry='15' fill='%231a2320'/%3E%3C/svg%3E">
-<style>html,body{background:linear-gradient(#5b86b4,#a9c6d2 38%,#f8d9b2 66%,#8b9c86) fixed;height:100%;margin:0;overflow:hidden}#scene{opacity:0;transition:opacity .7s}body.ready #scene{opacity:1}#door{opacity:0;pointer-events:none;background:0 0;border:0;width:100%;padding:0;animation:.6s .5s forwards door;position:absolute;inset:0}#door[hidden]{display:none}#door svg{width:100%;height:100%;position:absolute;bottom:0;left:0;overflow:visible}#door .b{transform-origin:50% 100%;animation:4.4s ease-in-out infinite sleep}#door .slow,#door .fail{display:none}#door.slow .slow,#door.fail .fail{display:inline}#door.fail{pointer-events:auto;cursor:pointer;z-index:9}#door.fail .slow{display:none}#door .h,#door .w,#door .c{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#16282f;stroke-width:30px}#door .w,#door .c{stroke:#fff6e0;stroke-width:12px}@keyframes door{to{opacity:1}}@keyframes sleep{50%{transform:scaleY(1.025)}}</style>
+<style>html,body{background:linear-gradient(#5b86b4,#a9c6d2 38%,#f8d9b2 66%,#8b9c86) fixed;height:100%;margin:0;overflow:hidden}#scene{opacity:0;transition:opacity .7s}body.ready #scene{opacity:1}#door{opacity:0;pointer-events:none;background:0 0;border:0;width:100%;padding:0;animation:.3s forwards door;position:absolute;inset:0}#door img{object-fit:cover;width:100%;height:100%;position:absolute;top:0;left:0}#door[hidden]{display:none}#door svg{width:100%;height:100%;position:absolute;bottom:0;left:0;overflow:visible}#door .b{transform-origin:50% 100%;animation:4.4s ease-in-out infinite sleep}#door .b,#door .slow,#door .fail{display:none}#door.fail>svg:first-child .b,#door.slow .slow,#door.fail .fail{display:inline}#door.fail{pointer-events:auto;cursor:pointer;z-index:9}#door.fail .slow{display:none}#door .h,#door .w,#door .c{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#16282f;stroke-width:30px}#door .w,#door .c{stroke:#fff6e0;stroke-width:12px}@keyframes door{to{opacity:1}}@keyframes sleep{50%{transform:scaleY(1.025)}}</style>
 <script>/* The watchman. Works with nothing else loaded: hears when a file never came, starts over twice (the second time lighter), and then says so in a picture. */
 (function(w,d){var L=location,q=new URLSearchParams(L.search),n=+q.get('again')||0,lite=q.has('lite'),born=Date.now(),last=born,seen=born,over=0,door=function(){return d.getElementById('door')};
 var net=navigator.connection||{},nav=(performance.getEntriesByType('navigation')||[])[0]||{},far=/2g|3g/.test(net.effectiveType||'')||nav.responseStart-nav.requestStart>350,k=far?5:1;
@@ -28,7 +37,7 @@ return F.call(w,c>1?s+'?r='+c:s,{signal:a.signal}).then(function(r){if(!r.ok)thr
 return (kept[s]=kept[s]||go()).then(function(b){return new Response(b.slice())})};
 H.forget=function(){kept={}}
 })(window,document);</script>
-  <script type="module" crossorigin src="./assets/main-C0gp-_8E.js"></script>
+  <script type="module" crossorigin src="./assets/main-VJSM31jK.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/rng-D3EMo49G.js">
   <link rel="modulepreload" crossorigin href="./assets/hand-O_U3s6wu.js">
@@ -36,7 +45,7 @@ H.forget=function(){kept={}}
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
 </head>
 <body>
-<button id="door" type="button" aria-label="The hill is asleep"><svg viewBox="0 0 390 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<button id="door" type="button" aria-label="The hill is asleep"><picture><source media="(max-aspect-ratio:9/10)" srcset="title-tall.webp"><img src="./title-wide.webp" alt="" fetchpriority="high" onerror="this.parentNode.remove()"></picture><svg viewBox="0 0 390 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <g class="b"><path fill="#5b7b38" d="M-400 560V470C-200 452-60 452 4 424C30 330 92 268 176 262C262 256 312 322 340 392C360 432 460 452 800 462V560Z"/><path fill="#44602c" d="M176 262C262 256 312 322 340 392C360 432 460 452 800 462V560H300C330 440 290 310 176 262Z" opacity=".55"/>
 <g stroke="#16282f" stroke-width="3" stroke-linejoin="round"><path fill="#eef3f1" d="M150 262V238H178V260M186 260V224H200V260M208 262V240H238V268"/><path fill="#b23a2a" d="M144 240L164 222L184 240ZM202 242L223 224L244 242Z"/><path fill="#22466f" d="M183 226L193 200L203 226Z"/></g>
 <path d="M52 420Q86 446 122 420M62 430L56 440M78 436L76 447M97 435L101 446M112 428L120 437" fill="none" stroke="#16282f" stroke-width="5" stroke-linecap="round"/><path d="M20 456Q60 470 110 462" fill="none" stroke="#44602c" stroke-width="4" stroke-linecap="round"/></g>
