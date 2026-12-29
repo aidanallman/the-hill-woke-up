@@ -1,0 +1,187 @@
+{
+ "panel": "H",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Reached the lighthouse with 23 aboard at about 3:50 (seed 181)",
+   "notes": "Woke the hill with the keyboard, flew with arrow keys for the first minute, then the mouse. Long stretches of hands-off waiting still kept 18 to 25 aboard against a target of ten."
+  },
+  {
+   "ending": "Lost: 6 still aboard, 'The hill went back to sleep', at about 0:51 (seed 182)",
+   "notes": "Threw the mouse from edge to edge on purpose. Count fell from 25 to under ten between 0:17 and 0:41, with clear 'Leaned too far!' and 'Too sudden!' stamps."
+  }
+ ],
+ "people": [
+  {
+   "name": "Pavel",
+   "age": 37,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 7,
+   "would_share": 6,
+   "overall": 7,
+   "best": "The wake-up at 0:06 to 0:11: the eye, the neck lifting out of the meadow, dust, then wings with the village still on its back.",
+   "worst": "Up close the sheep are faceted white lumps and the village turns into small clutter in the flight camera; from 0:50 to 2:40 the play barely changes.",
+   "would_quit_at": "2:00, I have seen the loop and only the weather is new",
+   "says": "Art direction is well above jam level, but the game underneath it is one gentle axis."
+  },
+  {
+   "name": "Ana",
+   "age": 42,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 7,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "Every passenger has a name and the notices have a voice: 'Pudding is home. Mostly fluff', 'Mrs Teal says thank you, and is there cake'.",
+   "worst": "The notices go by in a corner while I am watching the middle of the screen, and the postcard only draws my people as tiny round heads.",
+   "would_quit_at": "never",
+   "says": "I would read this as a picture book tonight."
+  },
+  {
+   "name": "Tyler",
+   "age": 21,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 7,
+   "finished": 7,
+   "would_share": 6,
+   "overall": 6,
+   "best": "Chaos run: sheep sliding off, a chimney coming loose, the count plate falling, 'Nobody to spare now!' and a sky full of parachuting sheep.",
+   "worst": "Playing properly is too safe: nothing funny or scary happens for long stretches and the count sits in the twenties.",
+   "would_quit_at": "1:45, chat would be asking for something new to happen",
+   "says": "The dragon waking up is a clip, the middle is a chill stream filler."
+  },
+  {
+   "name": "Shira",
+   "age": 60,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 7,
+   "clear_without_help": 8,
+   "original": 7,
+   "finished": 8,
+   "would_share": 6,
+   "overall": 7,
+   "best": "Arrow keys work from the very first screen and the hint changes to show arrow keys as soon as I use them; short taps are enough and the pace forgives me.",
+   "worst": "Name tags and several of the hints are small white text on bright clouds, and I did not know what the teacup was for.",
+   "would_quit_at": "never",
+   "says": "My hand was not tired and I got them all the way to the lighthouse."
+  },
+  {
+   "name": "Omar",
+   "age": 32,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "A finished arc in under four minutes with a proper ending card, share button and a tip for next time.",
+   "worst": "Little reason to fly again after a comfortable win: 23 against a target of ten leaves nothing to chase.",
+   "would_quit_at": "never on the first run; no second run after winning",
+   "says": "Ships like a real product, it just needs a reason to replay."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Pavel",
+   "fun_to_watch": 5,
+   "understood": 7,
+   "charm": 7,
+   "overall": 6,
+   "worst": "Only the hilltop stage moves in any readable way; the lower two thirds is a dim, tiny, nearly static scene."
+  },
+  {
+   "name": "Ana",
+   "fun_to_watch": 7,
+   "understood": 8,
+   "charm": 9,
+   "overall": 8,
+   "worst": "The little animals lower down are too small and dark to get to know, and names like Alder or Bramble arrive with no job beside them."
+  },
+  {
+   "name": "Tyler",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 7,
+   "overall": 6,
+   "worst": "Same layout every beat: a big animal on top, one line of text, repeat. The torn-up plan is the only drama."
+  },
+  {
+   "name": "Shira",
+   "fun_to_watch": 7,
+   "understood": 8,
+   "charm": 8,
+   "overall": 7,
+   "worst": "The row of eight stage icons and their labels at the bottom is small and faint."
+  },
+  {
+   "name": "Omar",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "I cannot tell what any agent actually did or how long it took beyond one caption; which animal is which agent role is unclear."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Raise the stakes for a careful player: more ways to lose passengers as the lighthouse nears, or a visibly graded goal above ten (for example bring home 20, 30, everyone).",
+   "where": "0:50 to 3:30, seed 181",
+   "why": "The target was beaten by more than double with long hands-off waits; tension never built.",
+   "severity": 3
+  },
+  {
+   "what": "Give the middle stretch a new verb or a set piece the player steers through, not only new weather and obstacle skins.",
+   "where": "0:50 to 2:40",
+   "why": "Lean, catch, dodge is fully seen by the first minute.",
+   "severity": 2
+  },
+  {
+   "what": "Make each catch and each loss read at the spot: a bigger landing moment on the back, and brief zoom or bounce on the passenger.",
+   "where": "every catch, e.g. 0:46, 1:25, 2:31",
+   "why": "People and sheep are a few pixels wide; the corner notice carries most of the news, and some catches happened with no input.",
+   "severity": 2
+  },
+  {
+   "what": "Larger name tags and hints with a solid backing like the notices have, and stop hints overlapping tags.",
+   "where": "0:25 onward",
+   "why": "Small white text is lost on bright cloud.",
+   "severity": 2
+  },
+  {
+   "what": "Show once what the dashed ring, the yellow ring and the teacup mean.",
+   "where": "0:13 to 0:30",
+   "why": "The mouse/arrow teaching is clear; these three are left to guess.",
+   "severity": 1
+  },
+  {
+   "what": "Move the postmark so it does not cover the stamp's caption.",
+   "where": "ending postcard, both runs",
+   "why": "The stamp reads as 'ne hill' on the thing people are asked to share.",
+   "severity": 1
+  },
+  {
+   "what": "Live view: let the lower hill do visible work in step with the caption (light up and enlarge the worker who is named) and say their role beside the name.",
+   "where": "live view, every beat",
+   "why": "The bottom two thirds reads as wallpaper.",
+   "severity": 2
+  }
+ ],
+ "bugs": [
+  "Ending postcard: the postmark covers the start of the stamp caption 'one hill', which reads as 'ne hill' (h3x1 017.jpg 3:51 onward; h3x2 005.jpg).",
+  "Hint 'Lean this far and they slide' is drawn on top of the 'Little Tom' name tag (h3x2 002.jpg, 0:25.6).",
+  "Possibly misleading: 'Last chance! Catch Kevin and the flight goes on' shown at 9 aboard, yet the flight carried on through 8, 7 and 6 for about ten more seconds (h3x2 003.jpg to 004.jpg, 0:41 to 0:51)."
+ ]
+}

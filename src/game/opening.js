@@ -8,7 +8,7 @@ export class Opening {
     this.world = world; this.object3d = new THREE.Group(); const set = village.set, rig = set.rigs.find(r => r.kind === 'sheep'); this.mesh = new FigureMesh(set, village.figGeo, village.mesh.material); this.poser = new Poser(set); this.a = new Actor(rig, {}); this.rig = rig; this.object3d.add(this.mesh); this.env = { down: { x: 0, y: -1, z: 0 }, dance: false, beat: 0, face: 0, asleep: false, t: 0, dt: 0 }; this.object3d.visible = false;
   }
   // eye and out: where the great eye is and which way it looks
-  place(eye, out, portrait) { this.eye = eye.clone(); const n = this.n = out.clone().setY(0).normalize(), side = portrait ? 1.35 : 3.0; this.x0 = eye.x + n.x * 4.0 - n.z * side * -1; this.z0 = eye.z + n.z * 4.0 + n.x * side * -1; this.reset(); this.object3d.visible = true; }
+  place(eye, out, portrait) { this.eye = eye.clone(); const n = this.n = out.clone().setY(0).normalize(), side = portrait ? 1.75 : 3.0; this.k = portrait ? 0.62 : 1; /* on a tall screen the sheep is small and whole, and the eye is everything */ this.x0 = eye.x + n.x * 4.0 - n.z * side * -1; this.z0 = eye.z + n.z * 4.0 + n.x * side * -1; this.reset(); this.object3d.visible = true; }
   reset() { this.t = 0; const a = this.a, s = a.s = { id: this.rig.id, kind: 'sheep', x: this.x0, z: this.z0, y: 0, vx: 0, vz: 0, yaw: 0, sq: 0, sqv: 0, dx: 0, dz: 1, joy: 0, t: 0, roll: 0, mode: 'calm' }; a.reset(); s.yaw = Math.atan2(-(this.n.x * 0.5 - this.n.z), -(this.n.z * 0.5 + this.n.x)); this.yaw0 = s.yaw; this.vy = 0; this.object3d.visible = true; }
   // t: seconds since the poke, below 0 while everybody sleeps
   update(dt, t) {
@@ -18,6 +18,6 @@ export class Opening {
     else if (t < 2.75) { a.look.on = 1; a.look.y = 0.35; if (s.mode === 'calm') { this.vy = 4.2; s.sqv = -4; } s.mode = 'worried'; turn(toEye, 9); }
     else { s.mode = 'skid'; const away = Math.atan2(-(n.x * 0.35 - n.z), -(n.z * 0.35 + n.x)); turn(away, 10); const v = 9 * ss(3.0, 3.7, t); s.vx = -Math.sin(s.yaw) * v; s.vz = -Math.cos(s.yaw) * v; s.x += s.vx * dt; s.z += s.vz * dt; }
     this.vy -= 15 * dt; s.y = Math.max(0, s.y + this.vy * dt); if (!s.y) this.vy = 0; s.sqv += (-s.sq * 260 - s.sqv * 13) * dt; s.sq += s.sqv * dt;
-    this.mesh.show(this.rig.id, true); this.poser.act(a, env); a.r.k = 1.0; this.poser.basis(a, s.x, this.world.groundAt(s.x, s.z) + s.y + a.r.oy, s.z, 0, 1, 0, s.yaw + a.r.ry).write(a, this.mesh); this.mesh.flush();
+    this.mesh.show(this.rig.id, true); this.poser.act(a, env); a.r.k = this.k || 1; this.poser.basis(a, s.x, this.world.groundAt(s.x, s.z) + s.y + a.r.oy, s.z, 0, 1, 0, s.yaw + a.r.ry).write(a, this.mesh); this.mesh.flush();
   }
 }

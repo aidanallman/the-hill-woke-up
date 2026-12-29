@@ -66,14 +66,19 @@ export class Storm {
     look.uFlash.value = fl * rk; this.object3d.visible = s > this.S0 - 900 && s < this.S1 + 200;
   }
 }
-// brief soft white-out when the camera passes through a cloud layer. It also hides the change of scenery.
+// Flying through a cloud layer, in two sheets. The back one stands behind the hill and may go fully white, which also hides the change of scenery.
+// The front one is streaks rushing past the camera, half strength at most and thin over the village, so you always see your sheep.
 export class Veil {
   constructor() {
-    this.u = lookUniforms({ uK: { value: 0 }, uCol: { value: new THREE.Color() }, uCol2: { value: new THREE.Color() }, uVox: cloudU.uVox, uAsp: { value: 1 } });
-    this.object3d = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 u; void main(){ u = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: LOOK_GLSL + `varying vec2 u; uniform float uK, uAsp; uniform vec3 uCol, uCol2; uniform mediump sampler3D uVox; void main(){ vec2 p = u * vec2(uAsp, 1.0); float r = length(p) + 0.12; vec2 d = p / r; float z = log(r) * 0.55 - uTime * 0.75; float n = texture(uVox, vec3(d * 0.42, z * 0.42)).g * 0.62 + texture(uVox, vec3(d * 0.9 + 0.3, z * 0.95)).r * 0.4; float a = smoothstep(1.02 - uK * 1.25, 1.42 - uK * 1.05, n + 0.34 * uK + 0.10 * r); a = max(a, smoothstep(0.75, 1.0, uK)); gl_FragColor = vec4(lookGrade(mix(uCol, uCol2, smoothstep(0.35, 0.95, n))), a);
-        #include <colorspace_fragment>
-      }` })); this.object3d.frustumCulled = false; this.object3d.renderOrder = 60;
+    const G = new THREE.PlaneGeometry(2, 2); this.object3d = new THREE.Group(); this.sheets = [0, 1].map(front => {
+      const u = lookUniforms({ uK: { value: 0 }, uCap: { value: 1 }, uZ: { value: 0 }, uSee: { value: new THREE.Vector3() }, uCol: { value: new THREE.Color() }, uCol2: { value: new THREE.Color() }, uVox: cloudU.uVox, uAsp: { value: 1 } });
+      const m = new THREE.Mesh(G, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: !front, depthWrite: false, vertexShader: 'varying vec2 u; uniform float uZ; void main(){ u = position.xy; gl_Position = vec4(position.xy, uZ, 1.0); }',
+        fragmentShader: LOOK_GLSL + `varying vec2 u; uniform float uK, uAsp, uCap; uniform vec3 uCol, uCol2, uSee; uniform mediump sampler3D uVox; void main(){ vec2 p = u * vec2(uAsp, 1.0); float r = length(p) + 0.12; vec2 d = p / r; float z = log(r) * 0.55 - uTime * 0.75; float n = texture(uVox, vec3(d * 0.42, z * 0.42)).g * 0.62 + texture(uVox, vec3(d * 0.9 + 0.3, z * 0.95)).r * 0.4; float a = smoothstep(1.02 - uK * 1.25, 1.42 - uK * 1.05, n + 0.34 * uK + 0.10 * r); a = max(a, smoothstep(0.75, 1.0, uK)) * uCap; a *= mix(0.15, 1.0, smoothstep(uSee.z * 0.9, uSee.z * 2.4 + 0.001, length(p - uSee.xy))); gl_FragColor = vec4(lookGrade(mix(uCol, uCol2, smoothstep(0.35, 0.95, n))), a);
+          #include <colorspace_fragment>
+        }` })); m.frustumCulled = false; m.renderOrder = front ? 60 : -50; this.object3d.add(m); return { m, u }; });
   }
-  set(k, a, b, asp) { this.u.uK.value = k; this.object3d.visible = k > 0.005; if (k > 0.005) { this.u.uCol.value.copy(a); this.u.uCol2.value.copy(b); this.u.uAsp.value = asp; } }
+  set({ back, cap, front, far, x, y, r, a, b, camera }) {
+    this.object3d.visible = back > 0.005; if (!this.object3d.visible) return; const asp = camera.aspect, e = camera.projectionMatrix.elements;
+    this.sheets.forEach(({ m, u }, f) => { const k = f ? front : back; m.visible = k > 0.005; u.uK.value = k; u.uCap.value = f ? 0.5 : cap; u.uZ.value = f ? 0 : -e[10] + e[14] / far; u.uSee.value.set(x * asp, y, f ? r : 0); u.uCol.value.copy(a); u.uCol2.value.copy(b); u.uAsp.value = asp; });
+  }
 }

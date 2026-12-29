@@ -1,0 +1,195 @@
+{
+ "panel": "D",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Lost at about 3:53, 'The hill went back to sleep. Only 9 left', with the lighthouse coast already in view.",
+   "notes": "Seed 41, mouse. Started by clicking the hill. Steered by moving the mouse, chased parachutes, sometimes leaned hard. Count went 24, 9 at worst, peaked back at 21 around 3:20. Saw clouds, stone pillars and arches, storm, the dragon flock, geese and birds. The progress bird was nearly at the lighthouse when it ended."
+  },
+  {
+   "ending": "Lost at about 2:52, 'Only 9 left', advice 'keep clear of the dark clouds'.",
+   "notes": "Seed 42. Space started it; arrow keys steered early and an arrow-key hint appeared. From about 0:40 gave no steering input (mouse left in the middle) to test the skill floor. Count drifted 22, 13, 16, 10, 9. 'Wake it again' was not successfully exercised (my click did not visibly restart it, possibly my aim or timing)."
+  }
+ ],
+ "people": [
+  {
+   "name": "Dmitri",
+   "age": 31,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 7,
+   "would_share": 4,
+   "overall": 5,
+   "best": "Leaning is one input that does two things, steering the dragon and sliding your own passengers off. That tension is real, and the '3 in a row', '6 in a row' catches hint at something to master.",
+   "worst": "I cannot tell what the mastery is. Losses came from drifting and clumps going over at once, the chain counter pays nothing visible, and the end screen gives no time, count, best or distance.",
+   "would_quit_at": "3:55 first loss, one more try at most; nothing to beat.",
+   "says": "Nice physics toy wearing a gorgeous coat, but where is my score and my split?"
+  },
+  {
+   "name": "Sofia",
+   "age": 13,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 7,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "The hill opening its giant eye next to the sheep and turning into a dragon with the whole village on its back.",
+   "worst": "The white circles with names point at empty grass or empty sky and I didn't know what to do with them. I got almost to the lighthouse and it just went to sleep.",
+   "would_quit_at": "never on the first run; after the second loss at 2:52",
+   "says": "The village is a DRAGON, and the sheep have parachutes, you have to see it."
+  },
+  {
+   "name": "Wei",
+   "age": 40,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 8,
+   "would_share": 6,
+   "overall": 6,
+   "best": "The first twelve seconds and the changing sky (dawn clouds, stone pillars, storm with lit windows, the flock at golden hour). Far above the usual contest entry.",
+   "worst": "The presentation is much deeper than the game. Middle stretches play themselves (16 aboard unchanged from about 2:21 to 2:43 while I barely steered), and the causes of losing people are hard to read.",
+   "would_quit_at": "never; would finish a run to judge it",
+   "says": "Top-tier opening and art for a browser entry, middling game underneath."
+  },
+  {
+   "name": "Fatima",
+   "age": 58,
+   "stop_scrolling": 7,
+   "beauty": 9,
+   "fun": 4,
+   "clear_without_help": 4,
+   "original": 7,
+   "finished": 7,
+   "would_share": 4,
+   "overall": 5,
+   "best": "It is beautiful, the title made of earth and grass, and 'Poke the hill' told me exactly how to begin.",
+   "worst": "After that I did not know what moved the dragon. 'Tip the tea and they slide' means nothing to me, the little circle labels are very small, and banners change before I finish reading.",
+   "would_quit_at": "1:30, when the passengers keep falling and I do not know why",
+   "says": "Very pretty, but I am not sure what I was meant to do with the teacup."
+  },
+  {
+   "name": "Noah",
+   "age": 27,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 6,
+   "would_share": 5,
+   "overall": 5,
+   "best": "The count card top left plus named banners with face icons and words ('are over the side' / 'are aboard') make gains and losses readable without relying on colour.",
+   "worst": "'Oof' and 'Scrape' are red text over green rock and grass, the warning mark is a thin red burst over orange wing and green hill, and thin white name labels vanish into bright cloud.",
+   "would_quit_at": "3:55, after the loss, because the advice line did not tell me what I did wrong",
+   "says": "The signals I most need in a hurry are the ones I can barely pick out."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Dmitri",
+   "fun_to_watch": 4,
+   "understood": 5,
+   "charm": 6,
+   "overall": 4,
+   "worst": "Nothing to act on; after a minute it is small animals shuffling while the lanterns pile up."
+  },
+  {
+   "name": "Sofia",
+   "fun_to_watch": 8,
+   "understood": 6,
+   "charm": 9,
+   "overall": 7,
+   "worst": "Around 2:09 there are so many tiny animals in a line that I can't tell who is who."
+  },
+  {
+   "name": "Wei",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Which real work each animal is doing is mostly invisible: a few name tags, and the same 'Director has a plan' for hours of the night. The sped-up crowding reads as noise, and faded half-transparent animals appear in the half-second strip."
+  },
+  {
+   "name": "Fatima",
+   "fun_to_watch": 6,
+   "understood": 4,
+   "charm": 8,
+   "overall": 6,
+   "worst": "I read 'building a game overnight' but the icons at the bottom and the big number mean little to me, and messages are gone quickly."
+  },
+  {
+   "name": "Noah",
+   "fun_to_watch": 5,
+   "understood": 5,
+   "charm": 7,
+   "overall": 5,
+   "worst": "Lanterns, fireflies, sheep, papers and characters all have the same visual weight, so the eye has nowhere to go; name tags over the green hill are small."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Show the controls in the first seconds of flight: an animated mouse or arrow keys with the dragon visibly leaning, repeated until the player has made one deliberate lean.",
+   "where": "0:14 to 0:24, laptop",
+   "why": "'Tip the tea and they slide' and 'Fly under X' never say what to move. In the mouse run no mouse cue appeared before I guessed it (one-second frames).",
+   "severity": 3
+  },
+  {
+   "what": "Fix the name rings: draw one only around a visible person or parachute; otherwise use an edge arrow. Make the label larger with a dark backing.",
+   "where": "Throughout; clearest at 0:24, 0:25, 2:52, 2:58 of run 1",
+   "why": "Rings sit on bare grass, wing or empty sky and read as a glitch or a target with nothing in it. White text disappears on bright cloud.",
+   "severity": 3
+  },
+  {
+   "what": "Make cause and effect visible when someone goes over: a short slide-to-edge warning on that passenger and a brief arrow or wording for what caused it (lean, bump, wind, dark cloud).",
+   "where": "Every 'over the side' banner, e.g. run 1 1:21 (four at once), 1:55",
+   "why": "Losses arrive as a banner after the fact, so players cannot learn.",
+   "severity": 3
+  },
+  {
+   "what": "Let the last stretch be winnable or forgiving: when under ten near the coast, give a final catch cluster or let the run reach the lighthouse for a partial ending instead of cutting to night.",
+   "where": "Run 1, 3:50 to 3:57, with 9 aboard and the lighthouse in sight",
+   "why": "Four minutes of play end in an abrupt loss just short of the payoff, and a first-timer may never see it.",
+   "severity": 2
+  },
+  {
+   "what": "Give the end screen something to beat: how far you got, most aboard, best catch chain, and a saved personal best.",
+   "where": "'The hill went back to sleep'",
+   "why": "No reason to replay beyond the scenery; the chain counter currently leads nowhere.",
+   "severity": 2
+  },
+  {
+   "what": "Add a decision or event to the quiet middle of the storm and make doing nothing clearly costly there.",
+   "where": "Run 1 about 2:21 to 2:43, count flat at 16",
+   "why": "Long flat stretch where the player watches.",
+   "severity": 2
+  },
+  {
+   "what": "Restyle 'Oof', 'Scrape' and the '!' warning with a pale fill, heavy dark outline and larger size, so they differ by brightness and shape as well as colour.",
+   "where": "1:10, 1:29, 1:55 and dark-cloud warnings",
+   "why": "Red on green and orange is hard to see for red-green colour-blind players.",
+   "severity": 2
+  },
+  {
+   "what": "In the live view, keep one focal event at a time: dim or thin the idle crowd and lanterns and show a plain caption saying what was just made.",
+   "where": "Live view, about 1:05 to 2:09 on its clock",
+   "why": "Charming when sparse (9:56, 10:08), unreadable when full.",
+   "severity": 2
+  }
+ ],
+ "bugs": [
+  "Name rings around empty space or bare hill: run 1 pictures 003 (0:24.4), 004 (0:25.8), 013 (2:52.4, 2:58.8); run 2 picture 003 (0:26.1, ring on a blank screen).",
+  "Screen goes almost completely blank beige with only the HUD: run 2, 0:26.1 (picture 003). At 2:31.1 (picture 010) cloud covers nearly the whole view.",
+  "Scenery passes over or through the dragon and village as see-through shapes: run 1 1:32.4 (picture 009, rock arch) and 2:55.6 (picture 013, translucent cloud or rock over the village).",
+  "A banner is caught squashed to an unreadable thin strip while changing: run 1 3:17.8 (picture 014) and 3:48.2 (picture 016). Possibly only a transition frame.",
+  "Live view strip: the clock holds at 1:05 over several frames then jumps to 1:15, and some animals show as half-transparent doubles. May be the speed-up."
+ ]
+}

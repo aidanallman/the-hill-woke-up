@@ -14,7 +14,7 @@ export class Puffs {
         vec3 q = vec3(vU * 0.36, vB.z); vec2 t = texture(uVox, q).rg; float e = 0.05; vec2 g = vec2(texture(uVox, q + vec3(e, 0.0, 0.0)).r - t.r, texture(uVox, q + vec3(0.0, e, 0.0)).r - t.r) / e; float t2 = texture(uVox, q * 2.6 + 0.3).r;
         float den = (1.0 - d * d) * 1.25 - 0.55 + t.g * 0.55 + t.r * 0.42 + (t2 - 0.5) * 0.28; float a = smoothstep(0.28, 1.0, den) * smoothstep(1.0, 0.72, d);
         vec3 v = cameraPosition - vW; float dist = length(v); v /= dist; vec2 k = vU * 0.75 - g * 0.10; vec3 n = normalize(vR * k.x + vT * k.y + v * (1.0 - 0.45 * d));
-        a *= vB.x * mix(smoothstep(30.0, 130.0, dist), smoothstep(6.0, 40.0, dist), step(0.5, vC.a)) * smoothstep(-3.0, 16.0, vW.y - vB.w) * mix(lookClear(vW, 44.0, 80.0), 1.0, 0.85 * step(0.5, vC.a)); if (a < 0.004) discard;
+        a *= vB.x * mix(smoothstep(30.0, 130.0, dist), smoothstep(6.0, 40.0, dist), step(0.5, vC.a)) * smoothstep(-3.0, 16.0, vW.y - vB.w) * mix(lookClearTo(vW, 44.0, 80.0, 30.0), 1.0, 0.85 * step(0.5, vC.a)); if (a < 0.004) discard;
         vec3 c = cloudShade(vW, n, v, 0.55 + 0.45 * t.r, 1.0 - 0.7 * d); float ts = max(-dot(v, uSunDir), 0.0); c = mix(c, mix(uCloudMid, uCloudLit, 0.35 + 0.65 * ts), 0.55 + 0.25 * ts); if (vC.a > 0.5) { float dl = smoothstep(0.15, 0.85, dot(n, uSunDir) * 0.5 + 0.5 + (t.r - 0.4) * 0.35); vec3 ea = vC.rgb; c = mix(ea * uSkyColor * 0.75, ea * (uSkyColor * 0.5 + uSunColor * 0.95), dl); c += vec3(1.0, 0.82, 0.52) * uSunColor * (0.04 + 0.34 * pow(ts, 3.0)) * smoothstep(0.75, 0.15, a) * 0.5; a *= 1.0; } c = lookAir(c, vW); gl_FragColor = vec4(lookGrade(c), a);
         #include <colorspace_fragment>
       }` }));

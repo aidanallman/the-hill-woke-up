@@ -128,7 +128,7 @@ export class Session {
       const cap = this.shots && this.shots[this.taken] !== undefined ? this.shots[this.taken] : Infinity;
       const n = Math.max(1, Math.min(frames, SAMPLE - (this.frame % SAMPLE), cap - this.frame));
       const shoot = this.frame + n >= cap;
-      const g = await this.page.evaluate((n, dt, shoot) => { for (let i = 0; i < n; i++) window.__step(dt, !(shoot && i === n - 1)); return window.__game; }, n, 1 / FPS, shoot);
+      const g = await this.page.evaluate((n, dt, shoot) => { for (let i = 0; i < n; i++) window.__step(dt, !(shoot && i === n - 1)); const c = window.__dev?.ui?.chalk; return c ? { ...window.__game, said: c.pops.map(p => p.text) } : window.__game; }, n, 1 / FPS, shoot); // said: the words on screen, only with ?dev
       this.frame += n; frames -= n; this.last = g;
       if (this.frame % SAMPLE === 0 || shoot) this.log({ do: this.n, frame: this.frame, t: +(this.frame / FPS).toFixed(3), ...g });
       if (shoot) await this.shoot();

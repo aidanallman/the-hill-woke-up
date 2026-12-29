@@ -1,0 +1,35 @@
+{"panel":"A","device":"phone",
+"runs":[
+{"ending":"Lost at about 3:17: 'The hill went back to sleep, only 9 left, and nobody to ring the bell'","notes":"Seed 11, played as a novice: waited, poked, tapped uselessly in flight, then big long leans. The tea cup spilling taught the sliding. Count fell slowly 25 to 19, then fast in the storm and at the end. The last rider was lost in a near-white screen. The lose screen gave a clear tip (lean less and sooner)."},
+{"ending":"Won at about 3:35: landed by the lighthouse with 13 aboard, postcard shown at 3:40","notes":"Seed 12, played tighter, using the lose screen's tip: short small leans and letting go. It worked well until the last leg (26 aboard at 2:00, 29 at best), then 26 down to 12 among the big dragons and geese. Winning felt earned and the landing is lovely."}
+],
+"people":[
+{"name":"Amara","age":9,"stop_scrolling":9,"beauty":9,"fun":8,"clear_without_help":6,"original":8,"finished":8,"would_share":8,"overall":8,"best":"The hill turns out to be a dragon, and sheep with little red parachutes come down with names like Dumpling","worst":"Sheep fall off and she cannot tell how to get that one back; the ring and arrow point somewhere but the sheep is tiny","would_quit_at":"never","says":"The mountain was a dragon and I want to save Dumpling."},
+{"name":"Chidi","age":41,"stop_scrolling":7,"beauty":8,"fun":6,"clear_without_help":6,"original":8,"finished":8,"would_share":5,"overall":6,"best":"A count of who is aboard and a tea cup that spills: two things he understands at once","worst":"Banners, names, rings, arrows and warnings all arrive together while he is trying to steer","would_quit_at":"2:15, the storm looks the same for a long stretch and he has seen the idea; he stays if his daughter is watching","says":"Very nicely made, like a cartoon film, but I was never sure I was the one doing well."},
+{"name":"Rosa","age":71,"stop_scrolling":7,"beauty":9,"fun":5,"clear_without_help":4,"original":8,"finished":8,"would_share":6,"overall":6,"best":"The village on the dragon's back and the postcard at the end","worst":"Tapping does nothing once flying, the drag hint is brief, and the names beside the rings are very small","would_quit_at":"1:00, after losing several without knowing why","says":"It is beautiful, mija, but where do I put my finger?"},
+{"name":"Ji-woo","age":16,"stop_scrolling":7,"beauty":9,"fun":6,"clear_without_help":7,"original":8,"finished":8,"would_share":6,"overall":6,"best":"Waking the dragon, the overtaking dragons at sunset, and the jokes in the banners","worst":"Three and a half minutes of one gentle input; catching is mostly drifting under things and the streak barely matters","would_quit_at":"1:30, the middle stretch is more of the same clouds and parachutes","says":"Gorgeous, I'd post the dragon waking up, but I wouldn't grind it."},
+{"name":"Tom","age":34,"stop_scrolling":7,"beauty":9,"fun":7,"clear_without_help":7,"original":8,"finished":8,"would_share":7,"overall":8,"best":"One thumb, short, warm and funny, with a proper ending","worst":"Cloud and fog fill the screen just when he needs to see, and no obvious pause for when the call bell goes","would_quit_at":"never","says":"That's the nicest four minutes of a night shift I could ask for, even when the sheep become weather."}
+],
+"live_view":[
+{"name":"Amara","fun_to_watch":8,"understood":4,"charm":9,"overall":8,"worst":"She does not know what the animals are making, and the small ones pile on top of each other"},
+{"name":"Chidi","fun_to_watch":6,"understood":6,"charm":7,"overall":6,"worst":"The title says AI agents build a game, but he cannot tell what any one animal actually did; the 6.2 balloon is the only result he can read"},
+{"name":"Rosa","fun_to_watch":6,"understood":4,"charm":8,"overall":6,"worst":"Small name tags and speech bubbles that appear among lanterns, sheep and papers"},
+{"name":"Ji-woo","fun_to_watch":6,"understood":6,"charm":7,"overall":6,"worst":"Late on it turns into confetti soup: lanterns, sheep and tiny characters with no focal point"},
+{"name":"Tom","fun_to_watch":7,"understood":7,"charm":9,"overall":7,"worst":"Big moments such as 'the judges are right: the hill flies itself' go by in a few seconds with crowding around them"}
+],
+"top_fixes":[
+{"what":"Keep the play area readable: fade or pull back cloud puffs and fog that pass between camera and dragon, and cap the whiteout","where":"0:17.8, 1:09.9 (run 1), 2:00.7 (run 1), 3:17.4 (run 1), 1:50.7 (run 2)","why":"The screen goes nearly blank or the village vanishes; in run 1 a rider was lost during a blank frame","severity":3},
+{"what":"Fix the rectangular hole in the storm cloud/rock walls","where":"about 2:03 to 2:09, run 2, right of the dragon's head","why":"A hard-edged square cut out of the scenery looks broken in an otherwise polished picture","severity":2},
+{"what":"Teach the drag for longer and react to taps: if the player only taps, show the dragging hand again with words such as 'Slide your finger to lean'","where":"0:10 to 0:30","why":"Taps in flight do nothing visible and the hand hint is gone within seconds; Rosa and Chidi are left guessing","severity":2},
+{"what":"Show one catch target at a time, larger, with bigger text, and say what to do ('Fly under to get Dumpling back')","where":"ring labels from 0:29 onward","why":"Small 'Name and 2 more' labels, edge arrows and two or three rings at once are hard to read on a phone","severity":2},
+{"what":"Do not say 'Only 13 left! The bell takes ten. Fetch somebody' as an alarm when three are spare, or say how many are spare","where":"3:16, run 2 (12 to 13 aboard)","why":"'Only 13 left, takes ten' reads as a contradiction","severity":1},
+{"what":"Give the middle stretch a new verb or a clear new event","where":"about 0:45 to 1:45","why":"Same lean, same parachutes, new backdrop; the point where a bored player leaves","severity":2},
+{"what":"Reword or explain '29 still up there' on the postcard","where":"end card, run 2","why":"Next to '13 aboard' it reads as if 29 of the village were lost, with no sense of how many there were","severity":1},
+{"what":"Live view: thin the lanterns, sheep and papers late in the night and give one actor at a time a spotlight with a larger caption","where":"liveview2 stills 4 to 8 and the ten-moment strip","why":"The first still reads beautifully; later ones have no focal point and the work being done cannot be followed","severity":2}
+],
+"bugs":[
+"A large hard-edged rectangle cut out of the storm rock wall, right of the dragon's head; run 2 at 2:09.1 (qa/out/a2x2/008.jpg, second frame); similar rectangular patches upper right at 2:02.9 (007.jpg, last frame)",
+"Screen almost completely blank cream/white with only the HUD: run 1 at 0:17.8 (a2x1/002.jpg) and 3:17.4 while 'Soot is over the side' showed (a2x1/013.jpg)",
+"Opening shot puts the camera right against a sheep and foliage so flat polygons fill the frame: run 1 at 0:04.4 (a2x1/001.jpg)",
+"A falling sheep with parachute passes very close to the camera and covers a large part of the screen: run 2 at 0:43.9 (a2x2/003.jpg)"
+]}

@@ -24,15 +24,17 @@ export class CloudSea {
     for (let r = 0; r < rings; r++) for (let s = 0; s < segs; s++) { const a = r * (segs + 1) + s, b = a + segs + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix);
     const growth = Math.log2(Math.pow(9500 / 6, 1 / rings) - 1), res = Math.log2((q0 === 'low' ? 512 : 1024) / T1), res2 = Math.log2((q0 === 'low' ? 512 : 1024) / T2);
-    this.u = { ...cloudU, uYaw: { value: 0 }, uCover: { value: 1 }, uTop: { value: top }, uEdge: { value: new THREE.Vector2(-1e6, 1e6) }, uWake: { value: null }, uWakeBox: { value: new THREE.Vector4(0, 0, 640, 0) } };
+    this.u = { ...cloudU, uYaw: { value: 0 }, uCover: { value: 1 }, uLane: { value: 0 }, uTop: { value: top }, uEdge: { value: new THREE.Vector2(-1e6, 1e6) }, uWake: { value: null }, uWakeBox: { value: new THREE.Vector4(0, 0, 640, 0) } };
     this.object3d = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.u, alphaToCoverage: true, side: THREE.DoubleSide, ...COVER,
-      vertexShader: /* glsl */`uniform float uYaw, uTop, uStorm; uniform vec2 uDrift; uniform sampler2D uBillow, uWake; uniform vec4 uWakeBox; varying vec3 vW; varying float vR;
+      vertexShader: /* glsl */`uniform float uYaw, uTop, uStorm, uLane; uniform vec4 uHill; uniform vec2 uDrift; uniform sampler2D uBillow, uWake; uniform vec4 uWakeBox; varying vec3 vW; varying float vR;
         #define SEA(t, u, l) textureLod(t, u, l)
         ${HGLSL}
         void main(){ float r = position.x, a = uYaw + position.y; vec2 x = cameraPosition.xz + vec2(sin(a), -cos(a)) * r;
           float l = log2(r) + ${growth.toFixed(3)}; vec4 h = seaTex(uBillow, x, max(vec2(l + ${res.toFixed(3)}, l + ${res2.toFixed(3)}), 0.0));
           float y = uTop + ${F} * h.x * (1.0 + uStorm * ${flip ? '1.6' : '0.9'});
           vec2 wu = (x - uWakeBox.xy) / uWakeBox.z + 0.5; if (all(greaterThan(wu, vec2(0.02))) && all(lessThan(wu, vec2(0.98)))) { vec4 wk = textureLod(uWake, wu, 0.0); y += wk.g * 9.0 - wk.r * 15.0; }
+          // a crest never stands between the camera and the village: the sheet sinks into a trough along that line
+          if (uLane * uHill.w > 0.01 && r < 420.0) { vec2 hl = uHill.xz - cameraPosition.xz; float t = clamp(dot(x - cameraPosition.xz, hl) / max(dot(hl, hl), 1.0), 0.0, 1.0); float off = max(length(x - cameraPosition.xz - hl * t) - 34.0, 0.0), top = mix(cameraPosition.y, uHill.y, t) - 25.0 + off * off * 0.016; float k = clamp(0.5 + (y - top) / 24.0, 0.0, 1.0); y = mix(y, mix(y, top, k) - 12.0 * k * (1.0 - k), uHill.w); }
           ${flip ? 'y += r * 0.012;' : ''} y -= r * r * 0.0000009; vW = vec3(x.x, y, x.y); vR = r; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0); }`,
       fragmentShader: CLOUD_GLSL + /* glsl */`uniform float uCover, uTop; uniform vec2 uDrift, uEdge; uniform sampler2D uWake; uniform vec4 uWakeBox; varying vec3 vW; varying float vR;
         #define SEA(t, u, l) texture2D(t, u)

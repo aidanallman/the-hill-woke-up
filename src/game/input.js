@@ -11,6 +11,7 @@ export class Input {
     this.x = 0; this.y = 0;        // what the dragon reads
     this.mode = 'none';            // mouse | touch | keys | pad
     this.used = 0;                 // seconds of real steering so far, so the pointer hint knows when to go
+    this.done = { l: 0, r: 0, u: 0, d: 0 }; this.idle = 0; this.taps = 0; // seconds of real leaning each way, seconds since the last one, and taps that went nowhere
     this.held = { l: 0, r: 0, u: 0, d: 0 };
     this.kx = 0; this.ky = 0;
     this.aim = { x: 0, y: 0 };     // raw target from pointer
@@ -26,11 +27,11 @@ export class Input {
     }, { passive: true });
     addEventListener('pointerdown', e => {
       if (ui(e)) return;
-      if (e.pointerType === 'touch') { if (!this.touch) { this.mode = 'touch'; this.touch = { id: e.pointerId, ox: e.clientX, oy: e.clientY }; this.aim.x = this.aim.y = 0; } }
-      else { this.mode = 'mouse'; this.inside = true; this.#point(e.clientX, e.clientY); }
+      if (e.pointerType === 'touch') { if (!this.touch) { this.mode = 'touch'; this.touch = { id: e.pointerId, ox: e.clientX, oy: e.clientY, far: 0 }; this.aim.x = this.aim.y = 0; } }
+      else { this.mode = 'mouse'; this.inside = true; this.taps++; this.#point(e.clientX, e.clientY); }
       fire('press', e);
     });
-    const up = e => { if (this.touch && this.touch.id === e.pointerId) { this.touch = null; this.aim.x = this.aim.y = 0; } };
+    const up = e => { if (this.touch && this.touch.id === e.pointerId) { if (this.touch.far < 14) this.taps++; this.touch = null; this.aim.x = this.aim.y = 0; } };
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
     document.addEventListener('pointerleave', () => { this.inside = false; });
     document.addEventListener('mouseleave', () => { this.inside = false; });
@@ -58,7 +59,7 @@ export class Input {
   }
   #drag(px, py) {
     const t = this.touch, R = Math.min(84, innerWidth * 0.2);
-    let dx = px - t.ox, dy = py - t.oy; const d = Math.hypot(dx, dy);
+    let dx = px - t.ox, dy = py - t.oy; const d = Math.hypot(dx, dy); t.far = Math.max(t.far, d);
     // the anchor trails the thumb, so reversing direction answers at once
     if (d > R) { const k = (d - R) / d; t.ox += dx * k; t.oy += dy * k; dx -= dx * k; dy -= dy * k; }
     this.aim.x = clamp(dx / R); this.aim.y = clamp(-dy / R);
@@ -86,7 +87,7 @@ export class Input {
     // light smoothing only: about 40 ms, so the answer is felt right away
     const k = 1 - Math.exp(-dt / 0.04);
     this.x += ((this.mode === 'mouse' ? firm : curve)(ax) - this.x) * k; this.y += (curve(ay) - this.y) * k;
-    if (Math.hypot(this.x, this.y) > 0.25) this.used += dt;
+    if (Math.hypot(this.x, this.y) > 0.25) this.used += dt; this.idle += dt; const D = this.done; if (Math.abs(this.x) > 0.22) { D[this.x < 0 ? 'l' : 'r'] += dt; this.idle = 0; } if (this.y < -0.3) D.d += dt; if (this.y > 0.3) D.u += dt;
     return this;
   }
 }

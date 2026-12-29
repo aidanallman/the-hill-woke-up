@@ -21,7 +21,7 @@ export class Cumulus {
           vec3 c = cloudShade(vW, n2, v, ao, nv);
           // underside melts into the air it sits in
           float foot = smoothstep(-0.08, 0.34, vH + (t0.g - 0.5) * 0.45);
-          float a = smoothstep(0.02, 0.30, nv0 + (t0.r - 0.42) * 0.30 + (b0 - 0.4) * 0.14) * foot * smoothstep(25.0, 90.0, dist) * lookClear(vW, 44.0, 95.0);
+          float a = smoothstep(0.02, 0.30, nv0 + (t0.r - 0.42) * 0.30 + (b0 - 0.4) * 0.14) * foot * smoothstep(25.0, 90.0, dist) * lookClearTo(vW, 44.0, 95.0, 40.0);
           if (a < 0.06) discard;
           c = lookAir(c, vW); gl_FragColor = vec4(lookGrade(c), a);
           #include <colorspace_fragment>

@@ -42,7 +42,7 @@ function archGeo(res) { // spans x from -0.5 to 0.5 (leg centres), opening below
     const span = Math.max(len((y - top) * 1.15, z * 0.9) - (0.085 + 0.05 * k * k + 0.012 * Math.sin(x * 23)), Math.abs(x) - 0.56);
     let d = smin(smin(smax(legL, y - 0.98, 0.06), smax(legR, y - 0.9, 0.06), 0.05), span, 0.13);
     return (d + fbm3(x * 9, y * 9 + 3, z * 9, 3) * 0.05 + 0.010 * Math.sin(y * 62 + vnoise(x * 5, z * 5) * 3)) * 0.85; };
-  return netArrays(sdf, [-0.78, 0, -0.26], [0.78, 1.06, 0.26], res, { ao: [0.02, 0.05, 0.12] });
+  return netArrays(sdf, [-0.78, 0, -0.26], [0.78, 1.06, 0.26], res, { floor: true, ao: [0.02, 0.05, 0.12] });
 }
 function bodyGeo(res) { // real size in metres, same proportions as the hero
   const cap = (x, y, z, ax, ay, az, bx, by, bz, ra, rb) => { const px = x - ax, py = y - ay, pz = z - az, dx = bx - ax, dy = by - ay, dz = bz - az, h = Math.min(1, Math.max(0, (px * dx + py * dy + pz * dz) / (dx * dx + dy * dy + dz * dz))); return len(px - dx * h, py - dy * h, pz - dz * h) - (ra + (rb - ra) * h); };
@@ -56,4 +56,4 @@ function bodyGeo(res) { // real size in metres, same proportions as the hero
 }
 
 const AO = [0.012, 0.03, 0.07];
-export const make = { cloud, arch: archGeo, body: bodyGeo, tower: (i, res) => netArrays(towerSDF(31 + i * 17), [-0.34, 0, -0.34], [0.34, 1.06, 0.34], res, { ao: res < 26 ? [0.02, 0.05, 0.09] : AO }) };
+export const make = { cloud, arch: archGeo, body: bodyGeo, tower: (i, res) => netArrays(towerSDF(31 + i * 17), [-0.34, 0, -0.34], [0.34, 1.06, 0.34], res, { floor: true, ao: res < 26 ? [0.02, 0.05, 0.09] : AO }) };

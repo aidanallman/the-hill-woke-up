@@ -68,5 +68,5 @@ export class Home {
   }
   groundAt(x, z) { return Math.max(SEA, homeHeight(x, z)); }
   // the beam keeps coming back to the hollow, and lingers there
-  update(dt, camera, world, s) { const on = s > HOME_S - 2600; this.object3d.visible = on; if (!on) return; for (const q of this.groves) q.update(camera, world.planes); { this.bt = (this.bt || 0) + dt; const k = Math.sin(this.bt * 0.42); this.bu.uA.value = Math.atan2(-this.light.x, CZ - this.light.z) + k * k * k * 1.9; } this.gulls.userData.u.uClock.value += dt; }
+  update(dt, camera, world, s) { const on = s > Math.max(HOME_S - 2600, BEATS[4].from - 25); this.object3d.visible = on; if (!on) return; for (const q of this.groves) q.update(camera, world.planes); { this.bt = (this.bt || 0) + dt; const k = Math.sin(this.bt * 0.42); this.bu.uA.value = Math.atan2(-this.light.x, CZ - this.light.z) + k * k * k * 1.9; } this.gulls.userData.u.uClock.value += dt; }
 }

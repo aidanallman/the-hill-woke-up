@@ -8,7 +8,7 @@ import * as THREE from 'three';
 export const SPEED = 45;                 // metres a second the beat lengths are measured for
 export const CLOUD_Y = 200;              // top of the cloud sea
 export const FLY_Y = 262;                // comfortable height of the dragon's back above it
-const T = { meadow: 9, clouds: 30, needles: 45, weather: 40, herd: 30, home: 30 };
+const T = { meadow: 9, clouds: 30, needles: 32, weather: 26, herd: 22, home: 24 }; // something new at least every half minute
 export const STAGES = Object.keys(T);
 const from = {}, to = {}; { let s = 0; for (const k of STAGES) { from[k] = s; s += T[k] * SPEED; to[k] = s; } }
 export const BEATS = STAGES.map(k => ({ stage: k, from: from[k], to: to[k], seconds: T[k] }));
@@ -22,11 +22,11 @@ export function pathX(s) { return 30 * Math.sin(s * 0.0021) * smooth(300, 900, s
 // The Needles: what stands across the road, metres into the stretch, and where the clear way is, metres to the side of the road.
 //   split  one tower dead ahead, go round it   gate  a row of towers with one way through   arch  duck under   lone  one more to mind
 export const FIELD = [
-  { type: 'split', at: 230, gap: -140 }, { type: 'gate', at: 510, gap: -62 }, { type: 'lone', at: 655, gap: -30, x: 124 }, { type: 'arch', at: 800, gap: 2 }, { type: 'lone', at: 945, gap: 34, x: -124 },
-  { type: 'gate', at: 1090, gap: 66 }, { type: 'lone', at: 1235, gap: 32, x: -128 }, { type: 'arch', at: 1380, gap: 0 }, { type: 'lone', at: 1525, gap: -30, x: 126 }, { type: 'gate', at: 1670, gap: -58 }];
+  { type: 'split', at: 220, gap: -140 }, { type: 'gate', at: 490, gap: -62 }, { type: 'arch', at: 720, gap: 2 }, { type: 'lone', at: 865, gap: 34, x: -124 },
+  { type: 'gate', at: 1010, gap: 66 }, { type: 'arch', at: 1270, gap: 0 }]; // the second bridge has a waterfall over it
 // a clear line through all of it, for guides, bots and lab cameras. A player finds a better one.
 export function lineX(s) {
-  const u = s - from.needles, K = [[-160, 0], ...FIELD.map(f => [f.at, f.gap]), [2150, 0]]; if (u <= K[0][0] || u >= K[K.length - 1][0]) return pathX(s);
+  const u = s - from.needles, K = [[-160, 0], ...FIELD.map(f => [f.at, f.gap]), [1590, 0]]; if (u <= K[0][0] || u >= K[K.length - 1][0]) return pathX(s);
   let i = 0; while (u > K[i + 1][0]) i++; const k = (u - K[i][0]) / (K[i + 1][0] - K[i][0]); return pathX(s) + K[i][1] + (K[i + 1][1] - K[i][1]) * (0.5 - 0.5 * Math.cos(Math.PI * k));
 }
 export const SLEEP_Y = 16.5;             // the back of the sleeping hill above its ground (see Dragon.js)

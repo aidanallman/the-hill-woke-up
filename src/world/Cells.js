@@ -18,7 +18,7 @@ export class Cells {
         // the heat shows first in the folds, then through the whole of it
         float h = vC.x, vein = smoothstep(0.50 + 0.22 * h, 0.16, t0.r * 0.75 + t2 * 0.25), core = smoothstep(0.75, 0.25, t0.g * 0.55 + t2 * 0.45 - 0.35 * h + 0.15);
         float heat = h * vein * (0.55 + 0.9 * crev) * 1.5 + h * h * core * 0.75; c *= 1.0 - 0.6 * clamp(heat, 0.0, 1.0); c += mix(vec3(0.95, 0.42, 0.06), vec3(1.0, 0.90, 0.58), clamp(heat * 1.1 - 0.15, 0.0, 1.0)) * heat * 1.35; c = mix(c, vec3(1.35, 1.35, 1.25), clamp(vC.y, 0.0, 1.0) * 0.8);
-        float a = smoothstep(0.04, 0.34, nv0 + (t0.r - 0.42) * 0.62 + (t2 - 0.4) * 0.34) * smoothstep(0.0, 0.25, vC.z * 1.5 - 0.35 + (t0.g * 0.6 + t0.r * 0.4 - 0.5) * 0.9) * smoothstep(14.0, 60.0, dist) * lookClear(vW, 26.0, 46.0); if (a < 0.05) discard;
+        float a = smoothstep(0.04, 0.34, nv0 + (t0.r - 0.42) * 0.62 + (t2 - 0.4) * 0.34) * smoothstep(0.0, 0.25, vC.z * 1.5 - 0.35 + (t0.g * 0.6 + t0.r * 0.4 - 0.5) * 0.9) * smoothstep(14.0, 60.0, dist) * lookClearTo(vW, 26.0, 46.0, clamp(0.96 - vC.z, 0.0, 0.5) * 90.0); if (a < 0.05) discard;
         gl_FragColor = vec4(lookGrade(mix(lookAir(c, vW), c, 0.62)), a);
         #include <colorspace_fragment>
       }` }), MAX); this.mesh.frustumCulled = false; this.mesh.count = 0; this.mesh.renderOrder = -3; this.object3d.add(this.mesh);
@@ -26,7 +26,7 @@ export class Cells {
     // the glow round it, so it reads on a small bright screen
     const b = new THREE.PlaneGeometry(2, 2), h = new THREE.InstancedBufferGeometry(); h.index = b.index; h.setAttribute('position', b.attributes.position); this.h = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4); this.k = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2); h.setAttribute('ia', this.h); h.setAttribute('ib', this.k); h.instanceCount = 0;
     this.halo = new THREE.Mesh(h, new THREE.ShaderMaterial({ uniforms: { ...look }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: `attribute vec4 ia; attribute vec2 ib; varying vec2 vU, vK; void main(){ vU = position.xy; vK = ib; vec4 p = viewMatrix * vec4(ia.xyz, 1.0); p.xy += position.xy * ia.w; gl_Position = projectionMatrix * p; }`,
-      fragmentShader: `varying vec2 vU, vK; void main(){ float d = length(vU); float g = pow(max(1.0 - d, 0.0), 2.2); gl_FragColor = vec4(mix(vec3(1.0, 0.62, 0.26), vec3(0.9, 0.96, 1.0), vK.y) * g * (vK.x * vK.x * 0.34 + vK.y * 0.8), 1.0);
+      fragmentShader: `varying vec2 vU, vK; void main(){ float d = length(vU); float g = pow(max(1.0 - d, 0.0), 2.2); gl_FragColor = vec4(mix(vec3(1.0, 0.62, 0.26), vec3(0.9, 0.96, 1.0), vK.y) * g * (vK.x * vK.x * 0.34 + vK.y * 0.42), 1.0);
         #include <colorspace_fragment>
       }` })); this.halo.frustumCulled = false; this.halo.renderOrder = 9; this.object3d.add(this.halo);
     // three forks out of the crack, borrowed from the storm
@@ -44,7 +44,7 @@ export class Cells {
       c.g += (Math.min(1, Math.max(0, c.glow)) - c.g) * (1 - Math.exp(-dt / 0.06)); c.ph += dt * (3.2 + 26 * c.g * c.g); const pulse = 0.5 + 0.5 * Math.sin(c.ph + c.i * 2), idle = 0.10 + 0.14 * pulse * pulse, heat = c.t >= 0 ? Math.exp(-c.t * 5) * 1.4 : Math.max(idle, c.g * (0.55 + 0.6 * pulse * pulse));
       const burst = c.t < 0 ? 0 : Math.exp(-c.t * 8) + 0.6 * smooth(0.12, 0.15, c.t) * Math.exp(-(c.t - 0.15) * 7), left = smooth(0, 0.9, c.born) * c.fade * (c.t < 0 ? 1 : 1 - smooth(0.25, 1.7, c.t)), w = c.r * 0.86 * (0.96 + 0.05 * c.g * pulse) * (c.t > 0 ? 1 + 0.35 * (1 - Math.exp(-c.t * 3)) : 1), h = w * 1.15;
       this.mesh.setMatrixAt(n, this.M.compose(this.P.set(c.pos.x, c.pos.y - h * 0.42, c.pos.z), this.Q.setFromAxisAngle(this.Y, c.i * 1.9 + c.born * 0.05), this.S.set(w, h, w))); this.a.setXYZW(n, heat, burst, left, c.i * 0.37);
-      this.h.setXYZW(n, c.pos.x, c.pos.y, c.pos.z, c.r * (2.1 + 0.5 * pulse * c.g + 3 * burst)); this.k.setXY(n, heat * left, burst); n++; }
+      this.h.setXYZW(n, c.pos.x, c.pos.y, c.pos.z, c.r * (2.1 + 0.5 * pulse * c.g + 1.2 * burst)); this.k.setXY(n, heat * left, burst); n++; }
     this.mesh.count = n; this.halo.geometry.instanceCount = n; this.object3d.visible = n > 0; if (!n) { for (const m of this.forks) m.visible = false; return; } this.mesh.instanceMatrix.needsUpdate = this.a.needsUpdate = this.h.needsUpdate = this.k.needsUpdate = true;
     const f = this.fork, on = f && f.on && f.t >= 0 && f.t < 0.38; this.forks.forEach((m, i) => { m.visible = on && f.t > i * 0.05; if (!m.visible) return; m.material.opacity = Math.min(1, 1.5 * Math.exp(-(f.t - i * 0.05) * 7) + 0.5 * smooth(0.13, 0.15, f.t) * (1 - smooth(0.2, 0.36, f.t))); m.lookAt(cp.x, m.position.y, cp.z); m.rotateZ((i - 1) * 0.75); });
   }

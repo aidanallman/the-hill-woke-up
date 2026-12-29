@@ -12,3 +12,5 @@ Write JSON to the path in your prompt:
 {"panel":"A","device":"phone","runs":[{"ending":"...","notes":"..."}],"people":[{"name":"Amara","age":9,"stop_scrolling":n,"beauty":n,"fun":n,"clear_without_help":n,"original":n,"finished":n,"would_share":n,"overall":n,"best":"...","worst":"...","would_quit_at":"never, or m:ss and why","says":"one sentence in their voice"}],"live_view":[{"name":"Amara","fun_to_watch":n,"understood":n,"charm":n,"overall":n,"worst":"..."}],"top_fixes":[{"what":"...","where":"m:ss or place","why":"...","severity":1-3}],"bugs":["exactly what was seen, when, which picture"]}
 
 top_fixes: at most 8, the biggest first, concrete enough to act on. "Nothing found" is a fine answer where true. Close your pad session at the end.
+
+If any picture shows you a score, a vote or what other judges said, stop, write nothing, and report it.

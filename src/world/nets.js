@@ -1,8 +1,9 @@
 // Surface nets: turn a signed distance function into a smooth mesh, as plain arrays. No three.js in here, the shape worker loads it.
 export const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
 export const smax = (a, b, k) => -smin(-a, -b, k);
-export function netArrays(sdf, min, max, res, { ao = [0.08, 0.2, 0.45], snap = 2 } = {}) {
-  const size = max.map((v, i) => v - min[i]), h = Math.max(...size) / res, n = size.map(v => Math.ceil(v / h) + 1), [nx, ny, nz] = n;
+export function netArrays(sdf, min, max, res, { ao = [0.08, 0.2, 0.45], snap = 2, floor = false } = {}) {
+  // one empty cell all round. No skin is drawn in the outermost layer, so a coarse shape that reached it came out with a square hole in its side. floor: open underneath on purpose
+  const h = Math.max(...max.map((v, i) => v - min[i])) / res; min = min.map((v, i) => floor && i === 1 ? v : v - h); const n = max.map((v, i) => Math.ceil((v - min[i]) / h - 1e-6) + 2), [nx, ny, nz] = n;
   const g = new Float32Array(nx * ny * nz), id = new Int32Array(nx * ny * nz).fill(-1), at = (x, y, z) => (z * ny + y) * nx + x;
   for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) g[at(x, y, z)] = sdf(min[0] + x * h, min[1] + y * h, min[2] + z * h);
   const pos = [], ix = [], C = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];

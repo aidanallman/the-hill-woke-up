@@ -1,0 +1,50 @@
+{
+ "round": "round2",
+ "judges": 25,
+ "panels": 5,
+ "game": {
+  "stop_scrolling": 7.68,
+  "beauty": 8.32,
+  "fun": 5.88,
+  "clear_without_help": 5.52,
+  "original": 7.72,
+  "finished": 7.16,
+  "would_share": 6.4,
+  "overall": 6.48
+ },
+ "median_overall": 6,
+ "lowest": [
+  "Dmitri 31 (laptop) 5: I cannot tell what the mastery is. Losses came from drifting and clumps going over at once, the chain counter pays nothing visible, and the end screen gives no time, count, best or distance.",
+  "Fatima 58 (laptop) 5: After that I did not know what moved the dragon. 'Tip the tea and they slide' means nothing to me, the little circle labels are very small, and banners change before I finish reading.",
+  "Noah 27 (laptop) 5: 'Oof' and 'Scrape' are red text over green rock and grass, the warning mark is a thin red burst over orange wing and green hill, and thin white name labels vanish into bright cloud.",
+  "Chidi 41 (phone) 6: Banners, names, rings, arrows and warnings all arrive together while he is trying to steer",
+  "Rosa 71 (phone) 6: Tapping does nothing once flying, the drag hint is brief, and the names beside the rings are very small",
+  "Ji-woo 16 (phone) 6: Three and a half minutes of one gentle input; catching is mostly drifting under things and the streak barely matters"
+ ],
+ "phone": 6.73,
+ "laptop": 6.1,
+ "would_quit": [
+  "Chidi: 2:15, the storm looks the same for a long stretch and he has seen the idea; he stays if his daughter is watching",
+  "Rosa: 1:00, after losing several without knowing why",
+  "Ji-woo: 1:30, the middle stretch is more of the same clouds and parachutes",
+  "Marcus: 2:00, he has seen the loop and doubts his steering matters",
+  "Greta: 2:30, the storm repeats 'lean left' and she is mostly watching",
+  "Leo: 1:55, when it goes dark and his sheep are gone",
+  "Kwame: 3:27, after losing right next to the lighthouse",
+  "Ingrid: 1:55, at the first sleep screen",
+  "Dmitri: 3:55 first loss, one more try at most; nothing to beat.",
+  "Fatima: 1:30, when the passengers keep falling and I do not know why",
+  "Noah: 3:55, after the loss, because the advice line did not tell me what I did wrong",
+  "Mateo: 1:46, on the second run's losing screen: he was told to duck and never knew he could, so he does not tap Wake it again",
+  "Aisha: 3:37, after the first loss near the lighthouse",
+  "Bill: 1:46, second run lost at the arches with advice he could not follow",
+  "Oskar: 3:37, after losing by one passenger"
+ ],
+ "live_view": {
+  "judges": 25,
+  "fun_to_watch": 6.44,
+  "understood": 5.6,
+  "charm": 7.72,
+  "overall": 6.36
+ }
+}

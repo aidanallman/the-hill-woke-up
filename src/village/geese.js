@@ -7,7 +7,7 @@ import { rng } from '../shared/rng.js';
 
 const SIZE = 3.7, GAP = 8.2;   // ten metres from tip to tip: this is a goose that means it
 function goose(detail) {
-  const c = new Clay({ detail, seed: 12 }), W = '#8d6f5c', G = '#5d463d', O = '#ff8a1f', K = '#241a18', N = '#2c2120';
+  const c = new Clay({ detail, seed: 12 }), W = '#a98a72', G = '#6f554a', O = '#ff8a1f', K = '#241a18', N = '#2c2120';
   c.surf(9, 7, (u, v, o) => { const a = u * Math.PI * 2, t = v * Math.PI, z = -Math.cos(t), s = Math.sin(t); o[0] = Math.cos(a) * s * 0.3; o[1] = Math.sin(a) * s * 0.27 + (z > 0.4 ? (z - 0.4) * 0.22 : 0); o[2] = z * 0.72; }, { f: (x, y, z) => z > 0.45 ? '#fff6e6' : y > 0.05 ? G : W, k: 0.05 }, { wrapU: true, flip: true });
   c.tube([[0, 0.06, -0.5], [0, 0.16, -0.85], [0, 0.3, -1.12]], [0.17, 0.1], N, { seg: 7 });
   c.at([0, 0.36, -1.2], () => c.ball(0.15, 0.14, 0.19, N, { seg: 8, rings: 6 })); c.at([0, 0.33, -1.42], () => c.ball(0.08, 0.06, 0.15, O, { seg: 7, rings: 4 }));
@@ -20,7 +20,7 @@ export class Geese {
   constructor(max = 28, quality = 'high') {
     const src = goose(quality === 'low' ? 0.45 : 0.7), g = new THREE.InstancedBufferGeometry(); g.setIndex(src.index); for (const k in src.attributes) g.setAttribute(k, src.attributes[k]); this.max = max; this.P = new Float32Array(max * 4); this.Q = new Float32Array(max * 4);
     g.setAttribute('gP', new THREE.InstancedBufferAttribute(this.P, 4).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('gQ', new THREE.InstancedBufferAttribute(this.Q, 4).setUsage(THREE.DynamicDrawUsage)); // place and size, then turn, tip, roll, wing
-    const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); applyLook(m, { rim: 0.5 }); const rot = `vec3 gTurn(vec3 p) { float c = cos(gQ.z), s = sin(gQ.z); p.xy = vec2(p.x * c - p.y * s, p.x * s + p.y * c); c = cos(gQ.y); s = sin(gQ.y); p.yz = vec2(p.y * c - p.z * s, p.y * s + p.z * c); c = cos(gQ.x); s = sin(gQ.x); p.xz = vec2(p.x * c - p.z * s, p.x * s + p.z * c); return p; }`;
+    const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); applyLook(m, { rim: 1.9 }); const rot = `vec3 gTurn(vec3 p) { float c = cos(gQ.z), s = sin(gQ.z); p.xy = vec2(p.x * c - p.y * s, p.x * s + p.y * c); c = cos(gQ.y); s = sin(gQ.y); p.yz = vec2(p.y * c - p.z * s, p.y * s + p.z * c); c = cos(gQ.x); s = sin(gQ.x); p.xz = vec2(p.x * c - p.z * s, p.x * s + p.z * c); return p; }`;
     patched(m, 'geese', s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 gP, gQ;\n' + rot).replace('#include <beginnormal_vertex>', 'vec3 objectNormal = gTurn(normal);').replace('#include <begin_vertex>', 'vec3 gp = position; float gw = max(0.0, abs(gp.x) - 0.2); float gf = sin(gQ.w - gw * 1.1) * 0.95 + 0.12; if (gw > 0.0 && gp.z > -0.6) { gp.y += gw * gf; gp.x -= sign(gp.x) * gw * abs(gf) * 0.32; } vec3 transformed = gP.xyz + gTurn(gp * gP.w);'); });
     this.object3d = new THREE.Mesh(g, m); this.object3d.frustumCulled = false; this.object3d.visible = false; this.tris = src.index.count / 3; this.reset(1);
   }

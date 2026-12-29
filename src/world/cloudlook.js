@@ -25,7 +25,8 @@ vec3 cloudShade(vec3 w, vec3 n, vec3 v, float ao, float nv){
   float s = pow(1.0 - nv, 2.6) * (0.16 + 1.7 * pow(toSun, 2.5)) * smoothstep(-0.9, 0.2, ndl) * mix(0.4, 1.0, ao);
   c = mix(c, cS * 1.18, clamp(s, 0.0, 1.0));
   if (uFlash > 0.001) { vec3 tf = uFlashPos - w; float d = length(tf); tf /= d; float face = max(dot(n, tf), 0.0), back = max(-dot(v, tf), 0.0);
-    c *= 1.0 - 0.35 * uFlash * exp(-d / 700.0) * back; c += uFlashColor * uFlash * (exp(-d / 240.0) * (0.10 + 1.1 * face) + exp(-d / 900.0) * (0.10 * face + 0.75 * back * back * pow(1.0 - nv, 2.0))) * mix(0.4, 1.0, ao); }
+    c *= 1.0 - 0.35 * uFlash * exp(-d / 700.0) * back; vec3 li = uFlashColor * uFlash * (exp(-d / 240.0) * (0.10 + 1.1 * face) + exp(-d / 900.0) * (0.10 * face + 0.75 * back * back * pow(1.0 - nv, 2.0))) * mix(0.4, 1.0, ao);
+    c += li / (1.0 + 1.9 * max(li.g, li.b)); } // a strike close by lights the cloud up to a point, it never burns the picture out
   return c;
 }
 `;

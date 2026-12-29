@@ -1,0 +1,44 @@
+{
+ "round": "round3",
+ "judges": 20,
+ "panels": 4,
+ "game": {
+  "stop_scrolling": 7.7,
+  "beauty": 8.4,
+  "fun": 6.1,
+  "clear_without_help": 6.65,
+  "original": 7.7,
+  "finished": 7.75,
+  "would_share": 6.35,
+  "overall": 6.95
+ },
+ "median_overall": 7,
+ "lowest": [
+  "Bill 67 (phone) 6: Name tags, rings, dashed ovals, pop-ups and banners all at once, some of it small white print; he could not tell what the dashed oval was for.",
+  "Raj 55 (laptop) 6: I never found out what the teacup is, what the dashed ovals are for, or which floating thing I ought to go after.",
+  "Zara 17 (laptop) 6: Too soft if you are careful: lazy steering won with 21 against a target of 10, and nothing on the card gives me a number worth beating beyond catches in a row and near misses.",
+  "Harold 78 (phone) 6: Small name tags and a small postcard, several things talking at once, and a slow hand that either arrives late or leans too far.",
+  "Sam 35 (phone) 6: One verb for nearly four minutes, the same route beats on both seeds, and little sign of builds, choices or a score to chase.",
+  "Tyler 21 (laptop) 6: Playing properly is too safe: nothing funny or scary happens for long stretches and the count sits in the twenties."
+ ],
+ "phone": 6.9,
+ "laptop": 7,
+ "would_quit": [
+  "Mateo: 1:30, he has seen the lean-and-catch loop and the next new sight is slow to arrive",
+  "Bill: 2:10 in the storm, too much on the screen and the job has not changed",
+  "Oskar: 2:00, the middle is long for something played between chores",
+  "Zara: 1:40, when it is clear the run is not in danger",
+  "Mei: 1:00, when her first flight ends with the sheep gone and a page of words",
+  "Harold: 2:15, in the storm, with warnings, labels and lightning together on a dark screen",
+  "Sam: 2:30, after the storm repeats the same lean-and-catch with more noise",
+  "Pavel: 2:00, I have seen the loop and only the weather is new",
+  "Tyler: 1:45, chat would be asking for something new to happen"
+ ],
+ "live_view": {
+  "judges": 20,
+  "fun_to_watch": 6.45,
+  "understood": 6.9,
+  "charm": 7.9,
+  "overall": 6.65
+ }
+}

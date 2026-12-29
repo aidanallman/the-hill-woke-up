@@ -14,7 +14,7 @@ const idle = { roll: 0, rollRate: 0, lean: 0, screenTilt: 0, level: 0, alarm: 0,
 let raf = 0, last = 0; const early1 = n => { if (game) return; const dt = Math.min(0.05, (n - last) / 1000 || 0); last = n; ui.update(dt, idle); raf = requestAnimationFrame(early1); }; if (!stepping) raf = requestAnimationFrame(early1);
 
 const share = async () => {
-  const r = game.result, url = location.href.split(/[?#]/)[0], text = 'The hill woke up with the village still on it. ' + (r.aboard > r.start ? `We left with ${r.start} and got to the sea with ${r.aboard}.` : `${r.aboard} of ${r.start} made it to the sea.`);
+  const r = game.result, url = location.href.split(/[?#]/)[0], text = 'The hill woke up with the village still on it. ' + (!r.won ? `I got ${r.aboard} of them ${Math.round(r.way * 100)}% of the way to the sea.` : r.aboard > r.start ? `We left with ${r.start} and got to the sea with ${r.aboard}.` : `${r.aboard} of ${r.start} made it to the sea.`);
   const cv = ui.card.cv, blob = await new Promise(ok => cv.toBlob(ok, 'image/png')), file = blob && new File([blob], 'the-hill-woke-up.png', { type: 'image/png' });
   if (navigator.share) { try { await navigator.share(file && navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], text, url, title: 'The Hill Woke Up' } : { text, url, title: 'The Hill Woke Up' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text + ' ' + url); } catch { const t = document.createElement('textarea'); t.value = text + ' ' + url; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } ui.b.share.say(WORDS.copied); setTimeout(() => ui.b.share.say(WORDS.share), 2200);

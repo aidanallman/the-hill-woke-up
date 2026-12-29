@@ -4,8 +4,11 @@ import { rng } from '../shared/rng.js';
 export class Tea {
   constructor(cv) { this.cv = cv; this.t = 0; this.a = 0; this.v = 0; this.w2 = 0; this.w2v = 0; this.show = 0; this.want = 0; this.drops = []; this.puddle = 0; this.r = rng(12); this.sp = 0; }
   jolt(k = 1) { this.v += (this.r() - 0.5) * 6 * k; this.w2v += 5 * k; this.pop = 0.35 * k; }
+  // Which way the cup steps aside: out of the way of a landing patch, or of the rescue picture. avoid: { x, half, y } on the page, or { side }
+  #aside(dt, avoid, portrait, bottom) { const w = innerWidth, k = portrait ? 0.78 : clamp(innerHeight / 980, 0.6, 0.94), half = 88 * k, far = w / 2 - half - 6; let to = null; if (avoid && avoid.side) to = avoid.side * far; else if (avoid && avoid.y > innerHeight - bottom - 128 * k && Math.abs(avoid.x - w / 2) < half + avoid.half + 10) { const d = this.asideT > 0 && this.to ? Math.sign(this.to) : avoid.x < w / 2 ? 1 : -1; to = clamp(avoid.x + d * (avoid.half + half + 14) - w / 2, -far, far); } if (to !== null) { this.to = to; this.asideT = 0.9; } else if ((this.asideT = (this.asideT || 0) - dt) <= 0) this.to = 0; this.x = (this.x || 0) + ((this.to || 0) - (this.x || 0)) * (1 - Math.exp(-dt / 0.14)); this.cv.style.transform = `translateX(calc(-50% + ${this.x.toFixed(1)}px))`; }
   // lean: signed, 1 means the tea is at the rim. tilt: cup rotation on screen in radians. alarm 0..1
-  update(dt, { lean = 0, tilt = 0, level = 0, alarm = 0, portrait, reduced, bottom = 0 }) {
+  update(dt, { lean = 0, tilt = 0, level = 0, alarm = 0, portrait, reduced, bottom = 0, avoid = null }) {
+    this.#aside(dt, avoid, portrait, bottom);
     this.t += dt; this.show += (this.want - this.show) * (1 - Math.exp(-dt * 4.5));
     this.v += ((lean - this.a) * 95 - this.v * 6.2) * dt; this.a = clamp(this.a + this.v * dt, -1.8, 1.8);
     this.w2v += (-this.w2 * 190 - this.w2v * 3 + this.v * 2.2 * Math.sin(this.t * 9)) * dt; this.w2 = clamp(this.w2 + this.w2v * dt, -1, 1); this.pop = Math.max(0, (this.pop || 0) - dt);

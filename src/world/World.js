@@ -64,7 +64,7 @@ export class World {
     this.meadow = new Meadow(o); this.sky = new Sky(); this.sea = new CloudSea({ renderer, quality }); this.needles = new Needles(o); this.cumulus = new Cumulus(o); this.puffs = new Puffs({ quality }); this.herd = new Herd(o); this.storm = new Storm({ quality }); this.cells = new Cells({ ...o, storm: this.storm }); this.home = new Home(o); this.homeSpot = this.home.spot; f.close();
     this.object3d.add(this.sky.object3d, this.sea.object3d, this.cumulus.object3d, this.puffs.object3d, this.needles.object3d, this.meadow.object3d, this.herd.object3d, this.home.object3d);
     this.full = Promise.all([this.meadow.ready, this.needles.ready, f.done]).then(() => this.herd.family(whole ? null : { renderer, scene })).then(() => this); this.ready = whole ? this.full : Promise.all([this.meadow.ready, this.needles.seenFar]).then(() => this);
-    this.sea.u.uEdge.value.set(-1e6, route.HOME_S - 860);
+    this.sea.u.uLane.value = 1; this.sea.u.uEdge.value.set(-1e6, route.HOME_S - 860);
     this.veil = new Veil(); this.roof = new CloudSea({ renderer, quality, flip: true, top: CLOUD_Y + 330 }); this.roof.u.uEdge.value.set(this.storm.S0 - 380, this.storm.S1 + 240); this.stormClouds = this.storm.clouds(K); cloudU.uStZ.value.set(this.storm.S0, this.storm.S1); this.object3d.add(this.cells.object3d, this.storm.object3d, this.veil.object3d, this.roof.object3d);
     this.lantern = new THREE.PointLight('#ffab52', 0, 95, 1.6); this.object3d.add(this.lantern); // the glow of forty windows and lamps on the turf, the neck and the wings
     this.puffs.mist = this.meadow.mist;
@@ -82,12 +82,12 @@ export class World {
   groundAt(x, z) { return -z > route.HOME_S - 2600 ? this.home.groundAt(x, z) : this.meadow.groundAt(x, z); }
   gustAt(t = this.t, out = this.storm.gust) { const e = this.storm.env(t), k = e.push * e.g.k * (this.storm.rk || 0) * 17; return out.set(e.g.side * k, e.g.up * k, 0); }
   gustWarn(t = this.t) { return this.storm.env(t).warn * (this.storm.rk || 0); }
-  veils(s, c, camera) { // where the camera is inside cloud
-    const bell = (x, a, b) => Math.max(0, 1 - ((x - a) / b) ** 2) ** 0.8, S = this.storm; let k = 0;
-    if (s < 900) k = Math.max(k, bell(c.y, CLOUD_Y - 6, 7) * 1.25);
-    k = Math.max(k, bell(-c.z, S.S0 + 190, 80) * 0.5, bell(-c.z, S.S1, 14) * 1.25);
-    if (s > 900) k = Math.min(k, 0.6); // after the first climb nobody is ever flown blind
-    this.veil.set(Math.min(1, k), (this.vc ||= new THREE.Color()).copy(mood.cloudMid).lerp(mood.cloudLit, 0.55), mood.cloudLit, camera.aspect); this.whiteout = Math.min(1, k);
+  // Where the camera is inside cloud. The white closes in behind the hill, and in front of it only thin streaks pass, never thick over the village.
+  veils(s, c, camera) {
+    const bell = (x, a, b) => Math.max(0, 1 - ((x - a) / b) ** 2) ** 0.8, S = this.storm, climb = s < 900 ? Math.min(1, bell(c.y, CLOUD_Y - 6, 9) * 1.25) : 0, pass = Math.max(bell(-c.z, S.S0 + 190, 80), bell(-c.z, S.S1, 30)) * 0.5, h = look.uHill.value;
+    const v = this.v.set(h.x, h.y - 2, h.z), d = v.distanceTo(c), at = v.project(camera); // where the village is in the picture, and how big
+    this.veil.set({ back: Math.max(climb, pass), cap: climb > 0 ? 1 : 0.5, front: Math.max(climb * 0.55, pass), far: d + 110, x: at.x, y: at.y, r: h.w > 0.01 ? 27 / (d * Math.tan(camera.fov * Math.PI / 360)) : 0, a: (this.vc ||= new THREE.Color()).copy(mood.cloudMid).lerp(mood.cloudLit, 0.55), b: mood.cloudLit, camera }); this.whiteout = Math.max(climb, pass);
+    this.sea.u.uCover.value = s < 900 ? smooth(CLOUD_Y - 7, CLOUD_Y + 2, c.y) : 1;
   }
   collide(p, r = 0, out = this.hitOut ||= { hit: false, dist: Infinity, push: new THREE.Vector3(), normal: new THREE.Vector3() }) {
     out.dist = Infinity; out.id = null; out.normal.set(0, 1, 0); const s = -p.z; if (s > this.needles.S0 - 400 && s < this.needles.S1 + 600) this.needles.collide(p, r, out);
@@ -125,7 +125,7 @@ export class World {
     cloudU.uDrift.value.x += look.uWind.value.x * dt * 0.4; cloudU.uDrift.value.y += look.uWind.value.z * dt * 0.4; look.uCloudY.value = CLOUD_Y;
     // below the cloud layer at the start there is a valley, above it the sheet. The change happens inside the white.
     this.below = s < 900 && c.y < CLOUD_Y - 6; cloudU.uBelow.value = this.below ? 1 : 0; if (this.below) { look.uCloudY.value = 0; look.uCloudHaze.value.set(0.0021, 8); } this.puffs.mistK = this.below ? 1 : 0;
-    if (s > route.BEATS[5].from) { const k = smooth(route.HOME_S - 1350, route.HOME_S - 750, s); look.uCloudY.value = CLOUD_Y * (1 - k); }
+    if (s > route.HOME_S - 1350) { const k = smooth(route.HOME_S - 1350, route.HOME_S - 750, s); look.uCloudY.value = CLOUD_Y * (1 - k); }
     this.sea.object3d.visible = !this.below && c.y > CLOUD_Y - 60 + 0 * s; this.cumulus.object3d.visible = !this.below; this.meadow.update(dt, camera, this, s); this.herd.update(dt, camera, this, s); this.home.update(dt, camera, this, s);
     this.sky.u.uBank.value = this.below ? 0 : 1; this.sky.update(dt, mood); this.sea.update(dt, camera, p);
     cloudU.uStorm.value = W.weather || 0; this.storm.update(dt, camera, this, W.weather || 0, s); this.flash = look.uFlash.value; this.cells.update(dt, camera, this.events);

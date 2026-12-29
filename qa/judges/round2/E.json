@@ -1,0 +1,197 @@
+{
+ "panel": "E",
+ "device": "phone",
+ "runs": [
+  {
+   "ending": "Lost at about 3:35, 9 aboard (10 needed), over the coast near the lighthouse: 'The hill went back to sleep'",
+   "notes": "Seed 51. Superb wake-up, then drag to lean and fetch parachuters. Cloud sea, rock pillars, storm and the overtaking dragons keep changing the picture. Count went 24 down to 9. Losses were often hard to tie to anything I did."
+  },
+  {
+   "ending": "Lost at about 1:43 at the arches, 9 aboard: 'Next time, duck before the arch'",
+   "notes": "Seed 52. Went from 14 to 9 in about ten seconds. No instruction or cue in either run showed how to duck; only lean cues appeared. Restart is quick and skips the intro."
+  }
+ ],
+ "people": [
+  {
+   "name": "Mateo",
+   "age": 22,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 7,
+   "would_share": 7,
+   "overall": 7,
+   "best": "The hill opening its eye next to a sheep and standing up as a dragon (0:04 to 0:10).",
+   "worst": "The first two seconds are a quiet postcard; then in flight the dragon mostly carries on by itself and the sheep are tiny.",
+   "would_quit_at": "1:46, on the second run's losing screen: he was told to duck and never knew he could, so he does not tap Wake it again",
+   "says": "Bro the mountain is a dragon, ok, but what am I actually doing?"
+  },
+  {
+   "name": "Aisha",
+   "age": 33,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 7,
+   "would_share": 8,
+   "overall": 7,
+   "best": "The waking-up intro, and banners like 'Dumpling has become weather' that people would screenshot.",
+   "worst": "The climax of a lost run is a small grey-night text card. There is nothing to send anyone: no picture of my village, who I saved or how far I got.",
+   "would_quit_at": "3:37, after the first loss near the lighthouse",
+   "says": "I would post the first ten seconds, but the game gives me nothing to post at the end."
+  },
+  {
+   "name": "Bill",
+   "age": 67,
+   "stop_scrolling": 6,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 6,
+   "would_share": 5,
+   "overall": 6,
+   "best": "The country below, the rock pillars and the storm with lit windows; it is handsome work.",
+   "worst": "Rings, arrows, banners and names all talk at once, the sheep are specks, and the end told me to duck when nobody had shown me how.",
+   "would_quit_at": "1:46, second run lost at the arches with advice he could not follow",
+   "says": "Pretty as a calendar, but it never told me which way is down."
+  },
+  {
+   "name": "Linh",
+   "age": 11,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 8,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "A friendly dragon carrying a village of sheep, and the parachutes she and her brother can point at and fetch.",
+   "worst": "The names and messages are in English and go by fast; her brother cannot tell why the number went down.",
+   "would_quit_at": "never on the first run; after the second loss at 1:46 she passes the phone to her brother",
+   "says": "Catch the sheep! No, the other sheep, that one is Dumpling!"
+  },
+  {
+   "name": "Oskar",
+   "age": 48,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 7,
+   "would_share": 6,
+   "overall": 6,
+   "best": "No ads, no menu, flying within about ten seconds, and Wake it again goes straight back into the air.",
+   "worst": "A three and a half minute flight ends with 9 aboard when 10 were needed, close to the lighthouse, and it all starts over.",
+   "would_quit_at": "3:37, after losing by one passenger",
+   "says": "Good with the kids for two goes, but teach me the ducking before you punish me for it."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Mateo",
+   "fun_to_watch": 5,
+   "understood": 5,
+   "charm": 7,
+   "overall": 5,
+   "worst": "A still-looking crowd of tiny things; by 1:05 lanterns, sheep, papers and animals pile up and there is no one place to look."
+  },
+  {
+   "name": "Aisha",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "The story (judges said no, new plan, score up) is the hook, but it is carried by one small bubble and a balloon and gets buried under confetti paper and lanterns."
+  },
+  {
+   "name": "Bill",
+   "fun_to_watch": 5,
+   "understood": 4,
+   "charm": 6,
+   "overall": 5,
+   "worst": "Says real AI agents are building a game but shows animals standing by a bell and an easel; he cannot see what any of them made, and doubts it."
+  },
+  {
+   "name": "Linh",
+   "fun_to_watch": 8,
+   "understood": 4,
+   "charm": 9,
+   "overall": 7,
+   "worst": "She likes the animals and the sleeping dragon but cannot follow who is doing what; name tags are small and few."
+  },
+  {
+   "name": "Oskar",
+   "fun_to_watch": 6,
+   "understood": 5,
+   "charm": 8,
+   "overall": 6,
+   "worst": "The bottom half fills into a crowd of dozens of small animals at 2:09 that reads as noise on a phone."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Teach duck and climb in play, the way lean is taught: a hand showing the drag and a big 'Duck' cue while the first arch is still far, with a forgiving first arch.",
+   "where": "about 1:10 to 1:45, first arches",
+   "why": "Run 2 ended with advice about a move that had never been shown. Feels unfair and is the most likely quit point.",
+   "severity": 3
+  },
+  {
+   "what": "Make every loss show its cause: hold on the obstacle and the sheep flying off for a beat, with a red pulse on the number. Never pair a big drop with a cheerful yellow banner.",
+   "where": "whole flight; e.g. 1:03 where 24 becomes 17 under 'Pop Nettle and 1 more are aboard'",
+   "why": "The player cannot learn or feel in charge if the count just changes.",
+   "severity": 3
+  },
+  {
+   "what": "Cut the overlay clutter: one banner and at most one ring label at a time, bigger text, no rings on empty grass.",
+   "where": "whole flight, worst 1:00 to 1:45",
+   "why": "Circles, arrows, names, 'and 3 more', 'Oof' and banners compete with the village, which is already tiny on a phone.",
+   "severity": 2
+  },
+  {
+   "what": "Soften a near miss at the end: let fewer than ten limp to the lighthouse for a partial ending, or give one last rescue wave before the hill gives up.",
+   "where": "3:20 to 3:35",
+   "why": "Losing by one after three and a half minutes, close to the goal, and starting from zero drives people away.",
+   "severity": 2
+  },
+  {
+   "what": "Give the ending a shareable picture: the village on the dragon, names saved, distance to the lighthouse.",
+   "where": "end card",
+   "why": "The current card is three lines of text over a dim hill; nobody will send it.",
+   "severity": 2
+  },
+  {
+   "what": "Keep the camera out of scenery and cloud: fade or push obstacles aside before they cover the dragon.",
+   "where": "seed 51 at 1:20, 1:40, 2:44; seed 52 at 0:17, 1:40; restart at 2:02",
+   "why": "See-through grid surfaces and full-screen whiteouts look unfinished and hide what you are steering.",
+   "severity": 2
+  },
+  {
+   "what": "Live view: give the current event one large focal moment with a big caption, and dim or thin lanterns, papers and sheep around it.",
+   "where": "live view, 1:05 to 2:09",
+   "why": "It is charming but reads as busy wallpaper; the story of the night is easy to miss.",
+   "severity": 2
+  },
+  {
+   "what": "Put the first eye-opening beat inside the first two seconds, or have the hill visibly breathe or snore on the title.",
+   "where": "0:00 to 0:03",
+   "why": "The best hook in the game waits behind a calm landscape and a tap.",
+   "severity": 1
+  }
+ ],
+ "bugs": [
+  "Seed 51 at 1:20.9 and 1:40.1 (008.jpg, 009.jpg), seed 52 at 1:40.4 (e2x2 006.jpg): a see-through grid-patterned surface covers part of the screen as the camera passes scenery.",
+  "Seed 51 at 2:44.1 (013.jpg) and seed 52 at 0:17.1 (e2x2 002.jpg): the screen washes out to a cream cloud and the dragon is barely or not visible.",
+  "Seed 51 at 1:03.1 (007.jpg): count drops from 24 to 17 while the banner reads 'Pop Nettle and 1 more are aboard'.",
+  "Banner drawn squashed with very small text: seed 51 at 3:10.5 'Mister Tubbs is home' (014.jpg); seed 52 at 0:23.8 and 0:26.0 'The Misses Peck has moved in', and 1:20.9 'There goes the Other Misses Peck'.",
+  "Seed 51 at 1:36.9 (009.jpg) and seed 52 at 1:11.2 (e2x2 005.jpg): a name label's ring circles bare grass or wing with nobody in it.",
+  "Seed 52 at 1:37.2 (e2x2 006.jpg): 'Close!' and 'Oof' are printed on top of each other.",
+  "Seed 51 end card (015.jpg): the tip is about going round rocks, though the last losses seen were over open coast with geese warnings and no rocks in view."
+ ]
+}

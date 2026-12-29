@@ -1,11 +1,11 @@
 // The Needles: tall limestone towers with moss and leaning pines, arches to fly under, water falling into cloud.
 // Laid out as a slalom round the corridor in route.js. Everything solid is also in `solids` for collide().
 import * as THREE from 'three';
-import { applyLook, lookUniforms, LOOK_GLSL } from '../shared/look.js';
+import { applyLook, look, lookUniforms, LOOK_GLSL } from '../shared/look.js';
 import { rng } from '../shared/rng.js';
 import { stub } from './foundry.js';
 import { vnoise } from './noise.js';
-import { cloudU, COVER } from './cloudlook.js';
+import { cloudU } from './cloudlook.js';
 import { BEATS, CLOUD_Y, FIELD, pathX, pathY } from './route.js';
 const BASE_Y = 70;
 
@@ -22,7 +22,7 @@ export const ROCK_COLOR = /* glsl */`
 export const rockUniforms = (a = '#d8ccab', b = '#b9ae92', c = '#7f8778', m1 = '#7fa04a', m2 = '#4f8049') => ({ uBrush: cloudU.uBrush, uCloudMid: cloudU.uCloudMid, uCloudLit: cloudU.uCloudLit, uFoot: { value: 1 }, uBelow: cloudU.uBelow, uRockA: { value: new THREE.Color(a) }, uRockB: { value: new THREE.Color(b) }, uRockC: { value: new THREE.Color(c) }, uMossA: { value: new THREE.Color(m1) }, uMossB: { value: new THREE.Color(m2) } });
 export const ROCK_PARS = 'varying float vAo; uniform sampler2D uBrush; uniform vec3 uRockA, uRockB, uRockC, uMossA, uMossB, uCloudMid, uCloudLit; uniform float uFoot, uBelow;';
 export function rockMaterial(...cols) { return rockWith({}, cols); }
-function rockWith(extra, cols = []) { return applyLook(new THREE.MeshLambertMaterial({ color: '#ffffff', ...(extra.clear ? { alphaToCoverage: true, ...COVER } : {}) }), { ...extra, rim: 0.8, wrap: 0.25, uniforms: rockUniforms(...cols), vertexPars: 'attribute float ao; varying float vAo;', vertex: 'vAo = ao;', fragmentPars: ROCK_PARS, color: ROCK_COLOR,
+function rockWith(extra, cols = []) { return applyLook(new THREE.MeshLambertMaterial({ color: '#ffffff', ...(extra.clear ? { transparent: true } : {}) }), { ...extra, rim: 0.8, wrap: 0.25, uniforms: rockUniforms(...cols), vertexPars: 'attribute float ao; varying float vAo;', vertex: 'vAo = ao;', fragmentPars: ROCK_PARS, color: ROCK_COLOR,
   shade: `{ float ft = texture2D(uBrush, lookW.xz * 0.006 + uTime * 0.004).r; outgoingLight = mix(outgoingLight, mix(mix(uCloudMid, uCloudLit, 0.5), lookSky(-lookV), uBelow), smoothstep(${CLOUD_Y + 26}.0, ${CLOUD_Y - 34}.0, lookW.y + (ft - 0.5) * 60.0) * uFoot); }` }); }
 
 // an old pine leaning off a cliff: a trunk that has been fighting the wind, boughs, and pads made of needle sprays with light in their tips
@@ -52,13 +52,14 @@ export function waterfallMaterial() { // ribbon that always turns to the camera,
       #include <colorspace_fragment>
     }` });
 }
-export function ribbons(list, mat = waterfallMaterial()) { const b = new THREE.PlaneGeometry(2, 1, 1, 14), g = new THREE.InstancedBufferGeometry(); g.index = b.index; g.setAttribute('position', b.attributes.position); g.setAttribute('uv', b.attributes.uv); g.setAttribute('ia', new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap(w => [w.x, w.y, w.z, w.len])), 4)); g.setAttribute('ib', new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap(w => [w.w, w.out, w.dx, w.dz])), 4)); g.instanceCount = list.length; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 8; return m; }
+export function ribbons(list, mat = waterfallMaterial()) { const b = new THREE.PlaneGeometry(2, 1, 1, 14), g = new THREE.InstancedBufferGeometry(); g.index = b.index; g.setAttribute('position', b.attributes.position); g.setAttribute('uv', b.attributes.uv); g.setAttribute('ia', new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap(w => [w.x, w.y, w.z, w.len])), 4)); g.setAttribute('ib', new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap(w => [w.w, w.out, w.dx, w.dz])), 4)); g.instanceCount = list.length; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 12; return m; }
 
 // [middle x, middle z, half width] of each shape's stone at flying height, as shares of the tower's width
 const FAT = [[0.004, 0.023, 0.147], [-0.015, -0.015, 0.151], [0.045, 0.026, 0.183], [-0.038, 0.03, 0.166], [0.028, -0.025, 0.112]];
 export class Needles {
   constructor({ quality, foundry }) {
-    this.object3d = new THREE.Group(); this.solids = []; const g = this.object3d, r = rng(2024), RES = { low: [38, 22], mid: [54, 28], high: [84, 38] }[quality], mat = rockMaterial(), near = rockWith({ clear: [24, 44] }); // stone close by melts where it would hide the hill
+    this.object3d = new THREE.Group(); this.solids = []; const g = this.object3d, r = rng(2024), RES = { low: [38, 22], mid: [54, 28], high: [84, 38] }[quality], mat = rockMaterial(), soft = rockWith({ clear: [24, 44] }), // stone close by melts where it would hide the hill, a true smooth fade
+      depth = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }); // laid down first, so a fading rock shows only its own front
     const B = BEATS[2], S0 = B.from, S1 = B.to, KN = 5; this.S0 = S0; this.S1 = S1; this.pn = ({ low: 230, mid: 300, high: 420 }[quality]) ** 2; this.pf = ({ low: 620, mid: 850, high: 1600 }[quality]) ** 2; this.near = { low: 230, mid: 300, high: 520 }[quality];
     const none = stub(), vf = Array(KN).fill(none), VF = { low: 13, mid: 16, high: 22 }[quality];
     // for collisions: middle and reach of every shape at 24 heights. For planting: places flat enough to stand on
@@ -79,24 +80,24 @@ export class Needles {
     // nobody may stand in each other. Those that make the course were planted first, so they stay
     this.towers = T.filter((t, i) => t.set || !T.slice(0, i).some(o => Math.hypot(o.x - t.x, o.z - t.z) < (o.w + t.w) * 0.15)); T.forEach((t, i) => { t.id ||= 'r' + i; });
     this.T0 = this.towers.length; const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(); this.tmp = { M, Q, Y, P, S };
-    this.hi = vf.map(geo => this._inst(geo, near, this.towers.length)); this.lo = vf.map(geo => this._inst(geo, mat, this.towers.length)); this.vf = vf.map(geo => this._inst(geo, mat, this.towers.length)); this.all = [...this.hi, ...this.lo, ...this.vf]; this.midD = { low: 520, mid: 680, high: 1150 }[quality]; g.add(...this.all);
+    this.hi = vf.map(geo => this._inst(geo, mat, this.towers.length)); this.melt = vf.map(geo => this._melting(geo, soft, depth, 12)); this.lo = vf.map(geo => this._inst(geo, mat, this.towers.length)); this.vf = vf.map(geo => this._inst(geo, mat, this.towers.length)); this.all = [...this.hi, ...this.lo, ...this.vf, ...this.melt.flat()]; this.midD = { low: 520, mid: 680, high: 1150 }[quality]; g.add(...this.all);
     // arches: the course goes under
-    this.arches = []; const ag = none; this.archMesh = this._inst(ag, near, 2); this.archMesh.count = 2; g.add(this.archMesh);
+    this.arches = []; const ag = none; this.archMesh = this._inst(ag, mat, 2); this.archMesh.count = 2; this.archMelt = this._melting(ag, soft, depth, 2); this.archAt = []; g.add(this.archMesh, ...this.archMelt);
     // the lintel hangs a little above the road's own height, so the hill has to duck
-    FIELD.filter(f => f.type === 'arch').forEach((f, i) => { const s = S0 + f.at, W = i ? 405 : 385, H = (pathY(s) + 8 - BASE_Y) / 0.775, dx = (pathX(s + 20) - pathX(s - 20)) / 40, yaw = -Math.atan(dx), x = pathX(s) + f.gap; this.archMesh.setMatrixAt(i, M.compose(P.set(x, BASE_Y, -s), Q.setFromAxisAngle(Y, yaw), S.set(W, H, W * 0.8))); const c = Math.cos(yaw), sn = Math.sin(yaw), w = (u, y) => new THREE.Vector3(x + u * W * c, BASE_Y + y * H, -s - u * W * sn);
+    FIELD.filter(f => f.type === 'arch').forEach((f, i) => { const s = S0 + f.at, W = i ? 405 : 385, H = (pathY(s) + 8 - BASE_Y) / 0.775, dx = (pathX(s + 20) - pathX(s - 20)) / 40, yaw = -Math.atan(dx), x = pathX(s) + f.gap; this.archAt[i] = M.compose(P.set(x, BASE_Y, -s), Q.setFromAxisAngle(Y, yaw), S.set(W, H, W * 0.8)).clone(); this.archMesh.setMatrixAt(i, M); const c = Math.cos(yaw), sn = Math.sin(yaw), w = (u, y) => new THREE.Vector3(x + u * W * c, BASE_Y + y * H, -s - u * W * sn);
       const R = W * 0.12, id = 'arch' + i; this.arches.push({ s, x, H, id, half: W * 0.42, under: BASE_Y + H * 0.775 }); for (const q of [{ a: w(-0.53, 0), b: w(-0.51, 0.9), r: R }, { a: w(0.54, 0), b: w(0.52, 0.82), r: R }, { a: w(-0.5, 0.78), b: w(0, 0.86), r: H * 0.085 }, { a: w(0, 0.86), b: w(0.5, 0.78), r: H * 0.085 }]) this.solids.push({ ...q, id });
       this.towers = this.towers.filter(t => t.set || Math.hypot(t.x - (x - 0.53 * W * c), t.z + s) > 75 + t.w * 0.17 && Math.hypot(t.x - (x + 0.54 * W * c), t.z + s) > 75 + t.w * 0.17); });
     this.course = [...this.towers.filter(t => t.set).map(t => ({ id: t.id, type: 'tower', s: t.s, x: t.cx, r: t.half })), ...this.arches.map(a => ({ id: a.id, type: 'arch', s: a.s, x: a.x, r: a.half, under: a.under }))].sort((a, b) => a.s - b.s);
     this.archMesh.instanceMatrix.needsUpdate = true;
     // pines
-    const pm = applyLook(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), { rim: 1, wrap: 0.4, trans: 0.25, sway: 0.03 }), SP = { low: [170, 40], mid: [270, 60], high: [520, 120] }[quality], pg = [3, 8].map(k => cliffPine(k, SP[1], 1)), cm = applyLook(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, alphaToCoverage: true, ...COVER }), { rim: 0.8, wrap: 0.55, trans: 0.55, sway: 0.03, clear: [24, 44] }); this.pc = ({ low: 90, mid: 140, high: 240 }[quality]) ** 2;
-    this.pines = pg.map((geo, k) => { const near = this._inst(geo, pm, 400), far = this._inst(cliffPine(k ? 8 : 3, 0, 2), pm, 900); const close = this._inst(cliffPine(k ? 8 : 3, SP[0]), cm, 60); close.castShadow = quality === 'high'; g.add(near, far, close); return { near, far, close, list: [] }; });
+    const pm = applyLook(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), { rim: 1, wrap: 0.4, trans: 0.25, sway: 0.03 }), SP = { low: [170, 40], mid: [270, 60], high: [520, 120] }[quality], pg = [3, 8].map(k => cliffPine(k, SP[1], 1)), cm = applyLook(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: true, forceSinglePass: true }), { rim: 0.8, wrap: 0.55, trans: 0.55, sway: 0.03, clear: [24, 44] }); this.pc = ({ low: 90, mid: 140, high: 240 }[quality]) ** 2;
+    this.pines = pg.map((geo, k) => { const near = this._inst(geo, pm, 400), far = this._inst(cliffPine(k ? 8 : 3, 0, 2), pm, 900); const close = this._inst(cliffPine(k ? 8 : 3, SP[0]), cm, 60); close.castShadow = quality === 'high'; close.renderOrder = 11; g.add(near, far, close); return { near, far, close, list: [] }; });
     // water
-    const water = this.arches.map(a => ({ x: a.x - 60, y: BASE_Y + a.H * 0.83, z: -a.s + 26, len: 90, w: 5, out: 3, dx: 0, dz: 1 })); this.falls = water; this.water = ribbons(water); g.add(this.water);
+    const water = this.arches.flatMap((a, i) => (i ? [-104, -70, -36, -4, 30, 64, 98] : [-60]).map((o, j) => ({ x: a.x + o, y: BASE_Y + a.H * (0.84 - Math.abs(o) * 0.00035), z: -a.s + 26 + (j % 2) * 5, len: i ? 120 : 90, w: i ? 17 + (j % 3) * 3 : 5, out: 3, dx: 0, dz: 1 }))); /* the second bridge pours right across the way */ this.falls = water; this.water = ribbons(water); g.add(this.water);
     // the far ones first, the title sees them on the horizon and they do for bumping into. Then the fine ones: trees and water stand on the real ledges
-    this.towers.forEach(t => { t.prof = Array(24).fill(null); }); this.seenFar = Promise.all(vf.map((_, i) => new Promise(ok => foundry.fine(q => { for (const L of [this.vf, this.lo, this.hi]) if (L[i].geometry === none) L[i].geometry = q; const p = profOf(q); if (!this.planted) for (const t of this.towers) if (t.k === i) t.prof = p; ok(); }, 'tower', i, VF))));
-    const inOrder = [...this.towers], fine = []; this.ready = new Promise(ok => { for (let i = 0; i < KN; i++) foundry.fine(q => { this.hi[i].geometry = q; fine[i] = q; if (fine.filter(Boolean).length === KN) { this._plant(inOrder, fine.map(profOf), fine.map(spotsOf), water, r, quality); ok(); } }, 'tower', i, RES[0]); });
-    for (let i = 0; i < KN; i++) foundry.fine(q => { this.lo[i].geometry = q; }, 'tower', i, RES[1]); foundry.fine(q => { this.archMesh.geometry = q; }, 'arch', RES[0] * 0.8 | 0);
+    this.towers.forEach(t => { t.prof = Array(24).fill(null); }); this.seenFar = Promise.all(vf.map((_, i) => new Promise(ok => foundry.fine(q => { for (const m of [this.vf[i], this.lo[i], this.hi[i], ...this.melt[i]]) if (m.geometry === none) m.geometry = q; const p = profOf(q); if (!this.planted) for (const t of this.towers) if (t.k === i) t.prof = p; ok(); }, 'tower', i, VF))));
+    const inOrder = [...this.towers], fine = []; this.ready = new Promise(ok => { for (let i = 0; i < KN; i++) foundry.fine(q => { this.hi[i].geometry = this.melt[i][0].geometry = this.melt[i][1].geometry = q; fine[i] = q; if (fine.filter(Boolean).length === KN) { this._plant(inOrder, fine.map(profOf), fine.map(spotsOf), water, r, quality); ok(); } }, 'tower', i, RES[0]); });
+    for (let i = 0; i < KN; i++) foundry.fine(q => { this.lo[i].geometry = q; }, 'tower', i, RES[1]); foundry.fine(q => { this.archMesh.geometry = this.archMelt[0].geometry = this.archMelt[1].geometry = q; }, 'arch', RES[0] * 0.8 | 0);
     this.towers.sort((a, b) => b.z - a.z);
   }
   _plant(towers, prof, spots, water, r, quality) {
@@ -108,12 +109,18 @@ export class Needles {
     for (const t of towers) t.prof = prof[t.k]; this.planted = true;
   }
   _inst(geo, mat, n) { const m = new THREE.InstancedMesh(geo, mat, n); m.count = 0; m.frustumCulled = false; return m; }
+  // two meshes that share their places: the first only marks depth, the second paints the stone with a see-through edge
+  _melting(geo, soft, depth, n) { const a = this._inst(geo, depth, n), b = this._inst(geo, soft, n); b.instanceMatrix = a.instanceMatrix; a.renderOrder = 9; b.renderOrder = 10; a.visible = b.visible = false; return [a, b]; }
+  // could any of it stand between the camera and the hill, or right at the lens? Same lane as lookClear in look.js, a little generous
+  _between(c, x, z, r) { const h = look.uHill.value; if (h.w < 0.01) return false; const dx = h.x - c.x, dz = h.z - c.z, u = Math.min(1, Math.max(0, ((x - c.x) * dx + (z - c.z) * dz) / Math.max(1, dx * dx + dz * dz))); return Math.hypot(c.x + dx * u - x, c.z + dz * u - z) < 90 + r; }
   seen(x, y, z, r) { const P = this.planes; for (let j = 0; j < 4; j++) { const f = P[j]; if (f.normal.x * x + f.normal.y * y + f.normal.z * z + f.constant < -r) return false; } return true; }
   update(camera, s, planes) {
     this.planes = planes;
     const on = s > this.S0 - 3600 && s < this.S1 + 500; this.object3d.visible = on; if (!on) return; const c = camera.position, { M, Q, Y, P, S } = this.tmp, e = camera.matrixWorld.elements, fx = -e[8], fz = -e[10];
-    for (const m of this.all) m.count = 0;
-    for (const t of this.towers) { const dx = t.x - c.x, dz = t.z - c.z, d = Math.hypot(dx, dz); if (dx * fx + dz * fz < -t.w * 0.3 - 30) continue; if (!this.seen(t.x, BASE_Y + t.H / 2, t.z, t.H * 0.62)) continue; if (d > 3400 + (t.near ? 600 : 0)) continue; const m = (d < this.near ? this.hi : d < this.midD ? this.lo : this.vf)[t.k]; m.setMatrixAt(m.count++, M.compose(P.set(t.x, BASE_Y, t.z), Q.setFromAxisAngle(Y, t.r), S.set(t.w, t.H, t.w))); }
+    for (const m of this.all) m.count = 0; const first = this.planted && (this.tried = (this.tried || 0) + 1) < 4; // the fade is met once while everybody still sleeps, so it never stutters later
+    for (const t of this.towers) { const dx = t.x - c.x, dz = t.z - c.z, d = Math.hypot(dx, dz); if (dx * fx + dz * fz < -t.w * 0.3 - 30) continue; if (!this.seen(t.x, BASE_Y + t.H / 2, t.z, t.H * 0.62)) continue; if (d > 3400 + (t.near ? 600 : 0)) continue; M.compose(P.set(t.x, BASE_Y, t.z), Q.setFromAxisAngle(Y, t.r), S.set(t.w, t.H, t.w)); const [pre, soft] = this.melt[t.k]; if (pre.count < 12 && (d < this.near && this._between(c, t.x, t.z, t.w * 0.35) || first && !pre.count)) { pre.setMatrixAt(pre.count++, M); soft.count = pre.count; continue; }
+      const m = (d < this.near ? this.hi : d < this.midD ? this.lo : this.vf)[t.k]; m.setMatrixAt(m.count++, M); }
+    { const m = this.archMesh, [pre, soft] = this.archMelt; m.count = pre.count = 0; this.arches.forEach((a, i) => { const h = look.uHill.value, q = first || h.w > 0.01 && -a.s < c.z + 130 && -a.s > h.z - 130 ? pre : m; q.setMatrixAt(q.count++, this.archAt[i]); }); soft.count = pre.count; for (const q of [m, pre, soft]) { q.visible = q.count > 0; q.instanceMatrix.needsUpdate = true; } }
     for (const q of this.pines) { q.near.count = q.far.count = q.close.count = 0; for (const o of q.list) { const dx = o.x - c.x, dz = o.z - c.z; if (dx * fx + dz * fz < 0) continue; const d = dx * dx + dz * dz; if (!this.seen(o.x, o.y, o.z, 14)) continue; const m = d < this.pc && q.close.count < 60 ? q.close : d < this.pn ? q.near : d < this.pf ? q.far : null; if (m && m.count < m.instanceMatrix.count) m.setMatrixAt(m.count++, o.m); } q.near.instanceMatrix.needsUpdate = q.far.instanceMatrix.needsUpdate = q.close.instanceMatrix.needsUpdate = true; }
     for (const m of this.all) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; }
   }

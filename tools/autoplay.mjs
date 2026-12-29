@@ -21,6 +21,7 @@ for (const name of who.length ? who : Object.keys(BRAINS)) for (const seed of St
     await page.mouse.move(w / 2, h * 0.47); let g = await step(); await page.mouse.down(); await page.mouse.up();
     while (n++ < 1400) {
       if (g.phase === 'play') { const q = BRAINS[name](g, m); await page.mouse.move(Math.round(w / 2 + across(q.x) * R), Math.round(h * 0.47 - hand(q.y) * h * 0.36)); }
+      if (a.then && g.t >= +a.when && !m.did) { m.did = 1; await page.evaluate(a.then); }
       g = await step(); const something = nearest(g, 330) || g.dangers.some(d => d.x === undefined || rel(g.flight, d).a > 0 && rel(g.flight, d).a < 330); if (g.phase === 'play' && g.t > 12) { idle = something ? 0 : idle + 0.25; if (idle > worst) { worst = idle; worstAt = g.t; } } if (at45 === null && g.t >= 45) at45 = g.aboard; if (at60 === null && g.t >= 60) at60 = g.aboard; if (a.short && g.t > 62) break;
       if (g.stage !== last) { rows.push(`${g.stage} t${g.t.toFixed(0)} aboard ${g.aboard} fell ${g.fell} caught ${g.caught} hits ${g.hits.length}`); last = g.stage; }
       if (g.over && (g.phase === 'card' || g.phase === 'lost')) break;

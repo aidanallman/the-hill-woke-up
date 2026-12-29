@@ -121,9 +121,10 @@ function head(ctx, k, p, H) {
   if (k.specs || k.specs2) { ctx.strokeStyle = k.specs2 ? '#d9b25a' : '#4a3a2c'; ctx.lineWidth = 2; const r = k.squint ? 8 : 8.6; ell(ctx, ex[0], ey + 1, r, r); ctx.stroke(); ell(ctx, ex[1], ey + 1, r * .9, r); ctx.stroke(); line(ctx, [[ex[0] + r, ey], [ex[1] - r * .9, ey]], 2, ctx.strokeStyle); ctx.fillStyle = 'rgba(220,240,255,.16)'; ell(ctx, ex[0], ey + 1, r, r); ctx.fill(); }
   if (k.ears !== 'none' && k.ears) ear(lerp(k.ears === 'goat' ? -10 : -9, -15, T), 1);
   if (k.goggles) { line(ctx, [[-25, -14], [24, -18]], 5, '#4a3328'); for (const x of [ex[0] - 1, ex[1]]) { ctx.fillStyle = '#c9a14e'; ell(ctx, x, -18, 9, 8); ctx.fill(); ctx.fillStyle = '#9fd0d8'; ell(ctx, x, -18, 6, 5.4); ctx.fill(); dot(ctx, x + 2, -20, 1.6, '#fff'); } }
-  hat(ctx, k.hat, R);
+  hat(ctx, p.boater ? 'boater' : k.hat, R, p.boater);
 }
-function hat(ctx, h, R) { switch (h) {
+function hat(ctx, h, R, band) { switch (h) {
+  case 'boater': ctx.save(); ctx.translate(1, -22); ctx.rotate(-.1); ctx.fillStyle = lit(ctx, '#ecd08a', 0, -24, 0, 2); ctx.beginPath(); ctx.roundRect(-17, -22, 34, 22, 4); ctx.fill(); ctx.fillStyle = band; ctx.fillRect(-17, -9, 34, 8); ctx.fillStyle = '#f3dfa6'; ell(ctx, 0, 0, 30, 5.5); ctx.fill(); ctx.restore(); break;
   case 'beret': ctx.fillStyle = lit(ctx, '#8b2f3a', 0, -48, 0, -20); blob(ctx, [[-22, -21], [-28, -32], [-8, -42], [16, -36], [18, -24], [0, -23]]); ctx.fill(); line(ctx, [[-6, -39], [-8, -45]], 3, '#8b2f3a'); break;
   case 'cap': ctx.fillStyle = lit(ctx, '#2f4a6b', 0, -42, 0, -14); blob(ctx, [[-22, -15], [-22, -36], [0, -40], [19, -34], [20, -16]]); ctx.fill(); ctx.fillStyle = '#1f3049'; blob(ctx, [[8, -19], [34, -18], [32, -13], [10, -13]]); ctx.fill(); dot(ctx, 10, -26, 4, '#f0cf7a'); break;
   case 'helmet': ctx.fillStyle = lit(ctx, '#d6503a', 0, -46, 0, -24); ctx.beginPath(); ctx.ellipse(6, -26, 22, 17, 0, Math.PI, TAU); ctx.fill(); line(ctx, [[-18, -26], [30, -26]], 5, '#f3e3c0'); break; } }

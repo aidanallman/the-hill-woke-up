@@ -1,0 +1,197 @@
+{
+ "panel": "B",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Lost at about 3:39: 'The hill went back to sleep, only 9 left'. Seed 21, mouse steering.",
+   "notes": "Opening (poke, eye, take-off) is superb by 0:13. Losses and returns happen often, but I could seldom tell which of my moves caused them. Flying mostly near centre with occasional chasing went from 30 to 9. Warning 'Only 10 left' came about 13 seconds before the end."
+  },
+  {
+   "ending": "Lost at about 3:25, again with 9 left. Seed 22, arrow keys early, then gentle mouse.",
+   "notes": "Held 21 to 25 aboard almost to 2:40 with very little input, then fell 23 to 9 in the last 40 seconds. Canyon stretch had many Scrape/Oof hits. Both runs ended on the same number after the closing bird rush."
+  }
+ ],
+ "people": [
+  {
+   "name": "Priya",
+   "age": 29,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 6,
+   "would_share": 7,
+   "overall": 7,
+   "best": "The hill's eye opening beside the sheep, and the village riding the dragon with lit windows in the storm.",
+   "worst": "Canyon cliffs and rock bridges are smooth blobs with flat green patches, far below the dragon and village. Clouds cut across the camera as hard white sheets or big blotches.",
+   "would_quit_at": "never, she would finish one flight to see every biome",
+   "says": "The dragon is gorgeous, then you hit the canyon and it looks like a different, cheaper project."
+  },
+  {
+   "name": "Marcus",
+   "age": 38,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 6,
+   "would_share": 6,
+   "overall": 6,
+   "best": "Named sheep and villagers falling off with their own one-line notices; losing 'Quiet Colin' to the weather is great writing.",
+   "worst": "Weak link between input and outcome. Catching mostly seemed to happen or not on its own, and the count stayed near 24 for two and a half minutes with little input, then collapsed in the last 40 seconds.",
+   "would_quit_at": "2:00, he has seen the loop and doubts his steering matters",
+   "says": "Wonderful premise, but I spent three minutes not quite knowing what I was good or bad at."
+  },
+  {
+   "name": "Elena",
+   "age": 45,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 7,
+   "would_share": 8,
+   "overall": 7,
+   "best": "The take-off and the convoy of other dragon villages over the evening sea; the grass-lettered title with birds landing on it.",
+   "worst": "Late on, parachutes, ring markers, name labels, arrows and red warning ticks pile on top of the dragon and bury the composition.",
+   "would_quit_at": "never",
+   "says": "The first fifteen seconds are a real film; please let the rest of the picture breathe the same way."
+  },
+  {
+   "name": "Yusuf",
+   "age": 26,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 7,
+   "would_share": 8,
+   "overall": 7,
+   "best": "Poke the hill and a dragon stands up. That is the clip he would post.",
+   "worst": "The ending is a dim copy of the opening with a line of text and a button; nothing to show off or compare, and no record of who made it home.",
+   "would_quit_at": "never on the first run, unlikely to play a third",
+   "says": "That wake-up shot is going straight on my feed; the end screen gives me nothing to post."
+  },
+  {
+   "name": "Greta",
+   "age": 52,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 6,
+   "would_share": 6,
+   "overall": 6,
+   "best": "Its dry voice: 'Geese. They will not move', 'There goes Dot's chimney, still smoking'.",
+   "worst": "The notices that carry the wit are small, brief and tucked in a corner while the eye is elsewhere. Defeat arrives abruptly and the closing advice differs run to run without feeling tied to what she did.",
+   "would_quit_at": "2:30, the storm repeats 'lean left' and she is mostly watching",
+   "says": "A lovely storybook that has not yet decided what it wants me to do in it."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Priya",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "By 1 am lanterns, sheep, paper and characters overlap into noise; small labels get lost."
+  },
+  {
+   "name": "Marcus",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Lots of bustle, but it is hard to tell which animal is doing what unless it has a label."
+  },
+  {
+   "name": "Elena",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "No single focal point; the crowd of forty judges is a dense band of near-identical heads over the dragon."
+  },
+  {
+   "name": "Yusuf",
+   "fun_to_watch": 8,
+   "understood": 8,
+   "charm": 8,
+   "overall": 8,
+   "worst": "Small name tags are unreadable on a phone-sized post."
+  },
+  {
+   "name": "Greta",
+   "fun_to_watch": 6,
+   "understood": 6,
+   "charm": 7,
+   "overall": 6,
+   "worst": "The bubble and score balloon tell the story; the rest is pretty movement she cannot follow, with the clock jumping from 10:26 to 12:58."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Make steering's effect obvious: a catch should be something the player visibly aims and lands (a marker or shadow showing where the dragon will pass under the parachute, a clear 'caught' moment), and a loss should show the move that caused it.",
+   "where": "0:15 to 2:40, both runs",
+   "why": "I could rarely tell whether I had caught or lost anyone by my own doing, which is what makes the middle feel like watching.",
+   "severity": 3
+  },
+  {
+   "what": "Rebalance the last minute so a near-miss is recoverable and the loss does not arrive in one rush; give clear warning before 10, with time to fetch somebody.",
+   "where": "3:10 to 3:39",
+   "why": "Run 2 had 23 aboard at 2:40 and lost at 3:25; both runs finished on 9 after the same closing bird attack.",
+   "severity": 2
+  },
+  {
+   "what": "Rework the canyon rock: more shape and texture, no flat green decals, and keep the camera out of rock bridges.",
+   "where": "1:00 to 1:45",
+   "why": "It is the weakest-looking stretch beside very strong dragon, village and sky art.",
+   "severity": 2
+  },
+  {
+   "what": "Tame clouds in front of the camera: softer and smaller, never a full blank frame or a hard-edged white sheet.",
+   "where": "0:22, 0:32 to 0:35, 2:00 to 2:05",
+   "why": "They hide the village and read as a rendering fault.",
+   "severity": 2
+  },
+  {
+   "what": "Thin the overlays: fewer simultaneous rings, name labels, arrows and warning ticks; keep them off the village.",
+   "where": "3:00 to 3:30",
+   "why": "The busiest, prettiest moment is the hardest to read.",
+   "severity": 2
+  },
+  {
+   "what": "Give the ending a picture worth sharing: who made it home, who is now weather, how far the flight got (lighthouse in view), shown on the screen with the retry button.",
+   "where": "end screen, 3:39",
+   "why": "Losing gives a dim field and two lines; no reason to show anyone.",
+   "severity": 2
+  },
+  {
+   "what": "Make the notices bigger and keep them up a little longer.",
+   "where": "top left banners throughout",
+   "why": "The writing is one of the best things here and is easy to miss on a laptop.",
+   "severity": 1
+  },
+  {
+   "what": "Live view: thin lanterns and paper after 1 am and give one clear focus at a time.",
+   "where": "live view, stills 4 to 8",
+   "why": "The crowding hides who is doing what.",
+   "severity": 1
+  }
+ ],
+ "bugs": [
+  "Seed 21, 0:22.6: whole frame is a blank cream wash with only HUD and teacup (pad picture b2x1/003).",
+  "Seed 21, 0:35.4: a pale see-through cloud dome sits over the whole village (b2x1/005).",
+  "Seed 22, 0:32.4: a flat white sheet with hard edges covers most of the frame and the dragon's head (b2x2/002).",
+  "Seed 22, 1:35.9: camera passes into a rock bridge that shows a fine hatched pattern and hides the dragon's head (b2x2/005).",
+  "Seed 22, 1:46.0: a yellow notice 'Dumpling is back in time for grass' is squashed to a thin unreadable strip (b2x2/006); may be caught mid-animation.",
+  "Seed 22, 1:22.4: the 'aboard' count card is not visible while the red 'Mister Socks let go' notice is up; name rings float on the face of the rock (b2x2/005).",
+  "Seed 21 2:05.5 and seed 22 1:59.5: large blotchy grey-green patches cover the middle of the screen (b2x1/011, b2x2/006)."
+ ]
+}

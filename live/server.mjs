@@ -13,8 +13,9 @@ export function tidy(o) {
   if (o.type) return TYPES.has(o.type) ? { t: o.t, agent, type: o.type, text: cleanText(o.text), to: o.to ? cleanName(o.to) : undefined } : undefined;
   if (KINDS.has(o.kind)) return { t: o.t, agent, kind: o.kind, file: repoFile(o.file), text: o.kind === 'commit' ? cleanText(o.text, 72) : undefined, role: o.role && cleanName(o.role) };
 }
-export function readAll() {
-  const all = []; for (const f of ['events.jsonl', 'activity.jsonl']) { const p = join(DATA, f); if (existsSync(p)) for (const l of readFileSync(p, 'utf8').split('\n')) { try { const e = tidy(JSON.parse(l)); if (e) all.push(e); } catch {} } }
+// log: another events file, for rehearsals
+export function readAll(log) {
+  const all = []; for (const f of ['events.jsonl', 'activity.jsonl']) { const p = log && f === 'events.jsonl' ? log : join(DATA, f); if (existsSync(p)) for (const l of readFileSync(p, 'utf8').split('\n')) { try { const e = tidy(JSON.parse(l)); if (e) all.push(e); } catch {} } }
   return all.sort((a, b) => a.t - b.t);
 }
 if (process.argv[1] && import.meta.url.endsWith('server.mjs') && process.argv[1].endsWith('server.mjs')) {

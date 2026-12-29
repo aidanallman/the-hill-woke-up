@@ -26,7 +26,7 @@ const WING = /* glsl */`attribute vec3 wg; varying float vMem;
     float beat = sin(t - u * 1.5); float up = (0.18 + 0.52 * gl * beat) * span * (0.55 + 0.45 * u) - 9.0 * u * u * max(-beat, 0.0); float fold = 0.16 * gl * max(cos(t - u * 1.2), 0.0); span *= 1.0 - fold * smoothstep(0.4, 1.0, u);
     return vec3(s * (12.0 + span), -4.0 + up - 5.0 * sin(3.14159 * v) * (1.0 - u) * 0.6 + sin(t - 2.2 - u) * 3.5 * v * v, lead + ch * v); }`;
 // who crosses our line, how far into the stretch, and which way they are going
-const CROSS = { 0: { u: 385, side: -1 }, 3: { u: 830, side: 1 }, 4: { u: 1170, side: -1 } };
+const CROSS = { 0: { u: 380, side: -1 }, 3: { u: 850, side: 1 } };
 export class Herd {
   constructor({ quality, foundry }) {
     const g = this.object3d = new THREE.Group(), B = BEATS[4]; this.S0 = B.from; this.S1 = B.to; const r = rng(314), lo = quality === 'low'; this.hidden = new Set();
@@ -49,7 +49,7 @@ export class Herd {
     const inst = (geo, mat, buf) => { geo.setAttribute('iv', buf); const m = new THREE.InstancedMesh(geo, mat, n); m.count = 0; m.frustumCulled = false; g.add(m); return m; };
     const LO = { low: 26, mid: 32, high: 46 }[quality], bg = [stub(), stub()], wg = [wingGeo(lo), wingGeo(true)]; this.body = bg.map((q, i) => inst(q, bm, this.iv[i])); this.wing = wg.map((q, i) => inst(q, wm, this.iv[i])); this.vill = [0, 1, 2].map(k => { const iv = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); const m = inst(vill(k), vm, iv); m.userData.iv = iv; return m; });
     // --- family: the real dragon, light version
-    this.kin = []; this.passers = []; const KN = { low: 4, mid: 4, high: 5 }[quality]; this.family = warm => this._family(KN, vill, quality, warm).catch(e => console.warn('herd family stays simple', e.message));
+    this.kin = []; this.passers = []; const KN = 4; this.family = warm => this._family(KN, vill, quality, warm).catch(e => console.warn('herd family stays simple', e.message));
     this.tail = quality === 'low' ? 700 : 1500; [LO, { low: 44, mid: 64, high: 130 }[quality]].forEach((res, j) => foundry.fine(q => { q.setAttribute('iv', this.iv[1 - j]); this.body[1 - j].geometry = q; }, 'body', res));
     this.nearD = { low: 260, mid: 420, high: 700 }[quality]; this.slots = F.map((f, i) => { f.i = i; return { pos: new THREE.Vector3(), heading: 0, roll: 0, scale: f.k, phase: f.ph, f, d: 1e9 }; }); this.tmp = [new THREE.Quaternion(), new THREE.Euler(0, 0, 0, 'YXZ'), new THREE.Vector3()]; this.sm = 0;
   }
@@ -76,9 +76,9 @@ export class Herd {
       if (X) { cross = (u - X.u) / 45; if (cross < -8.2) { q.aimed = false; q.pass.said = 0; }
         if (cross < 3.5) { const v = world.vel, go = Math.max(0, X.u - u), at = pathX(S0 + X.u), tx = at + Math.max(-150, Math.min(150, world.pos.x + v.x / Math.max(20, -v.z) * go - at)), ty = world.pos.y; if (!q.aimed) { q.cx = tx; q.cy = ty; q.aimed = true; } else if (cross < -5.2) { const e = 1 - Math.exp(-dt / 0.9); q.cx += (tx - q.cx) * e; q.cy += (ty - q.cy) * e; } }
         // the body that counts stays level. What we see folds its wings as it goes by and drops, so it never flies between the camera and our village
-        q.at.set(q.cx + X.side * 300 * Math.tanh(cross * 17 / 300), q.cy + 2 + w2 * 2, -(S0 + X.u) - 14 * cross); o.copy(q.at); o.y -= 95 * smooth(-1.1, 0.75, cross); on = cross < 5; }
-      else if (i === 1) { const x = smooth(260, 900, u); o.set(me.x + (300 - x * 432) + w * 11, me.y + 10 + 26 * Math.sin(Math.PI * x) + w2 * 6, world.pos.z - 150 + 92 * x + Math.sin(T * 0.31) * 14); call = 1; } // starts by its mother, crosses over to have a look at us, then keeps up
-      else if (i === 2) { const a = (u - 117) / 900; on = a > -0.35 && a < 3.2; const z = 330 - a * 700; o.set(me.x - 156 + w * 5, me.y + 80 + Math.max(0, -z - 200) * 0.06, world.pos.z + z); } // overtakes high on the left, never over our heads
+        q.at.set(q.cx + X.side * 300 * Math.tanh(cross * 17 / 300), q.cy + 2 + w2 * 2, -(S0 + X.u) - 14 * cross); o.copy(q.at); o.y -= 100 * smooth(-1.6, 0.35, cross); { const off = o.x - world.pos.x; if (!q.out || cross < -1.7) q.out = Math.sign(off) || X.side; o.x += q.out * 46 * smooth(-1.5, -0.3, cross); } on = cross < 5; }
+      else if (i === 1) { const x = smooth(260, 900, u); o.set(Math.max(me.x + 300 - x * 150 + w * 11, world.pos.x + 132), me.y + 10 + w2 * 6, world.pos.z - 150 + 92 * x + Math.sin(T * 0.31) * 14); call = 1; } // starts by its mother, comes closer to have a look at us, then keeps up. Its wing stays clear of ours
+      else if (i === 2) { const a = (u - 117) / 900; on = a > -0.35 && a < 3.2; const z = 330 - a * 700; o.set(Math.min(me.x - 205 + w * 5, world.pos.x - 200), me.y + 72 + Math.max(0, -z - 200) * 0.06, world.pos.z + z); } // overtakes high on the left, never over our heads
       if (X && on && cross > -7 && cross < 2.5) { q.pv.set(X.side * 17, 0, -14); this.passers.push(q.pass); }
       const ahead = o.z < c.z + 190 && (i === 2 || world.seen(o, 115 * k)); q.d.object3d.visible = on && ahead && u > -60; if (!q.d.object3d.visible) { q.first = true; continue; }
       if (q.first) { fl.base.copy(o); q.first = false; fl.vel.set(0, 0, -44); } const inv = dt > 0 ? 1 / dt : 0; const vx = (o.x - fl.base.x) * inv, vy = (o.y - fl.base.y) * inv, vz = (o.z - fl.base.z) * inv, e = 1 - Math.exp(-dt / 0.8); if (dt > 0) { fl.vel.x += (vx - fl.vel.x) * e; fl.vel.y += (vy - fl.vel.y) * e; fl.vel.z += (Math.min(vz, X ? -8 : -20) - fl.vel.z) * e; }

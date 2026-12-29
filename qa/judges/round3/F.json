@@ -1,0 +1,194 @@
+{
+ "panel": "F",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Won at about 3:50: 21 made it home, 23 still floating, landed by the lighthouse (seed 161)",
+   "notes": "Mouse, moved every 2 to 5 s with little aiming. Still reached double the target of 10. 'Leaned too far' at 0:28 from a single quarter-screen move. Biggest losses: storm at about 2:20 and the big neighbour dragons 2:40 to 3:10."
+  },
+  {
+   "ending": "Lost at about 0:54: 7 still aboard, 'The hill went back to sleep' (seed 162)",
+   "notes": "Arrow keys, hard left and right on purpose. 24 down to 10 by 0:33, last-chance catch of Big Norah missed, then the card. 'Too sudden' and 'Leaned too far' said why."
+  }
+ ],
+ "people": [
+  {
+   "name": "Naledi",
+   "age": 24,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 7,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "The hill opening its eye and standing up as a dragon (0:07 to 0:11), and the camera settling on the village at the lighthouse (3:35 to 3:50).",
+   "worst": "In play the camera looks down from behind into a crowd of parachutes, tags, rings and banners, and the framing that made the opening is gone; at 2:55 a neighbour's wing and roofs fill the shot.",
+   "would_quit_at": "never",
+   "says": "That eye with the sheep in front of it is a real shot, and then you let labels walk all over your light."
+  },
+  {
+   "name": "Raj",
+   "age": 55,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 8,
+   "would_share": 5,
+   "overall": 6,
+   "best": "'Poke the hill' with a hand, and banners in plain words saying who fell off and who came back.",
+   "worst": "I never found out what the teacup is, what the dashed ovals are for, or which floating thing I ought to go after.",
+   "would_quit_at": "never, but one flight would do; attention dips at 2:45 among the big dragons",
+   "says": "I got twenty-one home and I'm not entirely sure what I did right."
+  },
+  {
+   "name": "Chloe",
+   "age": 30,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 7,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 8,
+   "best": "The writing: 'Quiet Colin has become weather', 'Hazel is back, and unbearable about it', and the postcard at the end.",
+   "worst": "Several messages compete at once (banner, burst, floating hint, name tags), and the tutorial drawing card at 0:28 to 0:31 sits over the middle of the play.",
+   "would_quit_at": "never",
+   "says": "It has a voice, a proper one, but it talks over itself. (I could not hear it, so sound is not scored.)"
+  },
+  {
+   "name": "Kenji",
+   "age": 44,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 6,
+   "original": 7,
+   "finished": 7,
+   "would_share": 6,
+   "overall": 7,
+   "best": "One input does everything, and the storm with lit windows and rain reads as a real change of weather.",
+   "worst": "Readability of the catch: the landing ring can sit behind the teacup (0:46.9), and the hazards fill the screen without showing how far to lean (big neighbours 2:42 to 3:09). Geese read as flat dark shapes.",
+   "would_quit_at": "never",
+   "says": "Good craft, but I want to see the landing point and the danger clearly before you punish me for them."
+  },
+  {
+   "name": "Zara",
+   "age": 17,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 7,
+   "original": 7,
+   "finished": 8,
+   "would_share": 5,
+   "overall": 6,
+   "best": "'3 in a row', near misses and the last-chance catch when you are about to lose.",
+   "worst": "Too soft if you are careful: lazy steering won with 21 against a target of 10, and nothing on the card gives me a number worth beating beyond catches in a row and near misses.",
+   "would_quit_at": "1:40, when it is clear the run is not in danger",
+   "says": "Cute, but where is the hard mode?"
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Naledi",
+   "fun_to_watch": 7,
+   "understood": 7,
+   "charm": 9,
+   "overall": 7,
+   "worst": "Everything below the top stage is dim, tiny and busy, so the eye gets one shot repeated: animal left, object right, caption in the middle."
+  },
+  {
+   "name": "Raj",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 7,
+   "overall": 6,
+   "worst": "I understand they are making a game, but not which animal does what job; the clock leaps from 10:22 to 11:48 to 1:03."
+  },
+  {
+   "name": "Chloe",
+   "fun_to_watch": 7,
+   "understood": 8,
+   "charm": 8,
+   "overall": 7,
+   "worst": "The snail cart holds for about three seconds of the strip with very little changing."
+  },
+  {
+   "name": "Kenji",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 8,
+   "overall": 6,
+   "worst": "Characters seem to be in two places at once: badger, bird and hedgehog ride the judges' cart while look-alikes stay at their posts below."
+  },
+  {
+   "name": "Zara",
+   "fun_to_watch": 5,
+   "understood": 7,
+   "charm": 7,
+   "overall": 6,
+   "worst": "It is a slideshow of announcements; nothing to guess or wait for except the torn plan."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Calm the screen in play: one message at a time, fade name tags except the one or two you can reach now, and keep the big tutorial drawing card off the dragon.",
+   "where": "0:28 to 0:31, 1:40, 2:55 to 3:09",
+   "why": "Banner, burst, hint, several tags, rings and parachutes compete; new players cannot tell what to chase.",
+   "severity": 3
+  },
+  {
+   "what": "Explain the teacup and the ovals once, in words, the first time they matter (for example 'the tea spills when you lean too hard', 'they land here').",
+   "where": "0:15 to 0:45",
+   "why": "The teacup is on screen the whole flight and was never explained.",
+   "severity": 2
+  },
+  {
+   "what": "Keep the neighbour dragons out of the landing area (higher, further off or see-through) and show which way to move before the bump.",
+   "where": "2:42 to 3:09",
+   "why": "'Oof! Big neighbour' hit three times in about 25 s while wings and roofs covered our hill and people went over.",
+   "severity": 2
+  },
+  {
+   "what": "Give careful and skilled players something to chase: a higher star target, best-score line or a harder second flight.",
+   "where": "end card and whole flight",
+   "why": "Barely aimed steering won with more than twice the target.",
+   "severity": 2
+  },
+  {
+   "what": "Never let the teacup cover a landing ring; move or shrink the cup when a ring is under it.",
+   "where": "0:46.9, bottom centre",
+   "why": "It hides the exact spot the player is steering to.",
+   "severity": 2
+  },
+  {
+   "what": "Soften the first 'too far' line or show a lean limit before the first loss.",
+   "where": "0:26 to 0:28",
+   "why": "The tutorial says 'Now the other way' and the obvious mouse move to the left throws a sheep off seconds later.",
+   "severity": 1
+  },
+  {
+   "what": "Give the geese a lighter rim or clearer head and body.",
+   "where": "0:42 to 0:46, run 1",
+   "why": "They read as dark crosses or cut-outs against the clouds.",
+   "severity": 1
+  },
+  {
+   "what": "Live view: brighten whoever is working below, vary the stage shot, and light the 'ready' icon when the caption says the game is out.",
+   "where": "live view, whole clip and still 8",
+   "why": "The team at work is the interesting part and it sits in the dark.",
+   "severity": 1
+  }
+ ],
+ "bugs": [
+  "Run 2 at 0:36.6: the counter at top left is cut off by the screen edge, reading 'eed ten' (qa/out/f3x2/003.jpg).",
+  "Run 1 at 0:46.9: the yellow landing ring is partly hidden behind the teacup (qa/out/f3x1/005.jpg).",
+  "Run 2 end card: pressed Share; the button underlined but no confirmation appeared in the following 9 s of pictures (qa/out/f3x2/005.jpg). May be the test browser.",
+  "Live view still 8: caption says 'The hill is out in the world: anyone can play it' while the 'ready' step at the bottom is still unlit."
+ ]
+}

@@ -1,0 +1,996 @@
+{
+ "version": 2,
+ "url": "http://localhost:5219/",
+ "started": "2026-12-29T12:09:52.867Z",
+ "rows": {
+  "a-touch-right": {
+   "group": "a",
+   "name": "phone touch, turn right: input reaches the game and the hill answers",
+   "result": "PASS",
+   "measured": "after 0.3 s stick x +0.992, bank +0.040 rad (cut -0.003); after 1.5 s moved +16.403 m sideways (cut +4.681 m); 19 events sent"
+  },
+  "a-touch-left": {
+   "group": "a",
+   "name": "phone touch, turn left: input reaches the game and the hill answers",
+   "result": "PASS",
+   "measured": "after 0.3 s stick x -0.992, bank -0.046 rad (cut -0.003); after 1.5 s moved -7.696 m sideways (cut +4.681 m); 19 events sent"
+  },
+  "a-touch-cut": {
+   "group": "a",
+   "name": "phone touch: with input cut nothing steers",
+   "result": "PASS",
+   "measured": "right: 0 sent, 19 withheld, stick x 0, bank -0.003, moved +4.681 m; left: 0 sent, 19 withheld, stick x 0, bank -0.003, moved +4.681 m"
+  },
+  "a-touch-wake": {
+   "group": "a",
+   "name": "phone touch: a press wakes the hill, and only if it arrives",
+   "result": "PASS",
+   "measured": "phase \"waking\" after the press, \"title\" with it withheld"
+  },
+  "a-mouse-right": {
+   "group": "a",
+   "name": "laptop mouse, turn right: input reaches the game and the hill answers",
+   "result": "PASS",
+   "measured": "after 0.3 s stick x +0.997, bank +0.060 rad (cut -0.002); after 1.5 s moved +16.919 m sideways (cut +4.419 m); 12 events sent"
+  },
+  "a-mouse-left": {
+   "group": "a",
+   "name": "laptop mouse, turn left: input reaches the game and the hill answers",
+   "result": "PASS",
+   "measured": "after 0.3 s stick x -0.997, bank -0.065 rad (cut -0.002); after 1.5 s moved -8.740 m sideways (cut +4.419 m); 12 events sent"
+  },
+  "a-mouse-cut": {
+   "group": "a",
+   "name": "laptop mouse: with input cut nothing steers",
+   "result": "PASS",
+   "measured": "right: 0 sent, 12 withheld, stick x 0, bank -0.002, moved +4.419 m; left: 0 sent, 12 withheld, stick x 0, bank -0.002, moved +4.419 m"
+  },
+  "a-mouse-wake": {
+   "group": "a",
+   "name": "laptop mouse: a press wakes the hill, and only if it arrives",
+   "result": "PASS",
+   "measured": "phase \"waking\" after the press, \"title\" with it withheld"
+  },
+  "a-keys-right": {
+   "group": "a",
+   "name": "laptop keys, turn right: input reaches the game and the hill answers",
+   "result": "PASS",
+   "measured": "after 0.3 s stick x +0.347, bank +0.094 rad (cut -0.001); after 1.5 s moved +18.208 m sideways (cut +4.922 m); 4 events sent"
+  },
+  "a-keys-left": {
+   "group": "a",
+   "name": "laptop keys, turn left: input reaches the game and the hill answers",
+   "result": "PASS",
+   "measured": "after 0.3 s stick x -0.347, bank -0.099 rad (cut -0.001); after 1.5 s moved -9.208 m sideways (cut +4.922 m); 4 events sent"
+  },
+  "a-keys-cut": {
+   "group": "a",
+   "name": "laptop keys: with input cut nothing steers",
+   "result": "PASS",
+   "measured": "right: 0 sent, 4 withheld, stick x 0, bank -0.001, moved +4.922 m; left: 0 sent, 4 withheld, stick x 0, bank -0.001, moved +4.922 m"
+  },
+  "a-keys-wake": {
+   "group": "a",
+   "name": "laptop keys: a press wakes the hill, and only if it arrives",
+   "result": "PASS",
+   "measured": "phase \"waking\" after the press, \"title\" with it withheld"
+  },
+  "a-pad-phone": {
+   "group": "a",
+   "name": "phone: the judges' own commands (qa/pad.mjs) reach the game",
+   "result": "PASS",
+   "measured": "phase \"play\" after press and 10 s; then stick x 1.00, moved 14.7 m to the right in 1.5 s"
+  },
+  "a-pad-laptop": {
+   "group": "a",
+   "name": "laptop: the judges' own commands (qa/pad.mjs) reach the game",
+   "result": "PASS",
+   "measured": "phase \"play\" after press and 10 s; then stick x 1.00, moved 14.7 m to the right in 1.5 s"
+  },
+  "b-touch-1": {
+   "group": "b",
+   "name": "phone touch, seed 1: a run can end home and a run can end lost",
+   "result": "PASS",
+   "measured": "skilled home 3:33 with 56; tries home 3:40 with 33; thrash lost 0:51 with 8; rest lost 2:50 with 8"
+  },
+  "b-touch-2": {
+   "group": "b",
+   "name": "phone touch, seed 2: a run can end home and a run can end lost",
+   "result": "PASS",
+   "measured": "skilled home 3:32 with 33; tries home 3:49 with 24; thrash lost 0:54 with 9; rest lost 2:41 with 8"
+  },
+  "b-touch-3": {
+   "group": "b",
+   "name": "phone touch, seed 3: a run can end home and a run can end lost",
+   "result": "not run",
+   "measured": ""
+  },
+  "b-mouse-1": {
+   "group": "b",
+   "name": "laptop mouse, seed 1: a run can end home and a run can end lost",
+   "result": "PASS",
+   "measured": "skilled home 3:27 with 49; tries home 3:45 with 26; thrash lost 1:23 with 8; rest lost 2:51 with 9"
+  },
+  "b-mouse-2": {
+   "group": "b",
+   "name": "laptop mouse, seed 2: a run can end home and a run can end lost",
+   "result": "PASS",
+   "measured": "skilled home 3:34 with 47; tries home 3:47 with 24; thrash lost 0:49 with 11; rest lost 2:51 with 9"
+  },
+  "b-mouse-3": {
+   "group": "b",
+   "name": "laptop mouse, seed 3: a run can end home and a run can end lost",
+   "result": "not run",
+   "measured": ""
+  },
+  "b-keys-1": {
+   "group": "b",
+   "name": "laptop keys, seed 1: a run can end home and a run can end lost",
+   "result": "PASS",
+   "measured": "skilled home 3:25 with 33; tries home 3:33 with 30; thrash lost 1:21 with 9; rest lost 2:41 with 8"
+  },
+  "b-keys-2": {
+   "group": "b",
+   "name": "laptop keys, seed 2: a run can end home and a run can end lost",
+   "result": "PASS",
+   "measured": "skilled home 3:26 with 44; tries home 3:34 with 33; thrash lost 0:58 with 9; rest lost 2:51 with 7"
+  },
+  "b-keys-3": {
+   "group": "b",
+   "name": "laptop keys, seed 3: a run can end home and a run can end lost",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-thrash-touch-1": {
+   "group": "c",
+   "name": "phone touch, seed 1: thrashing is clearly losing by 1:00 and loses",
+   "result": "PASS",
+   "measured": "at 1:00 already over aboard against 46 for skilled (38 fewer); lost 0:51 with 8, 0 hits, 16 fell"
+  },
+  "c-rest-touch-1": {
+   "group": "c",
+   "name": "phone touch, seed 1: a resting hand is hit by visible things and loses",
+   "result": "PASS",
+   "measured": "lost 2:50 with 8, 19 aboard at 1:00, hit 9 times (geese, tower, arch, cell, dragon), 18 fell"
+  },
+  "c-cause-touch-1": {
+   "group": "c",
+   "name": "phone touch, seed 1: every drop in the count has a cause on screen",
+   "result": "PASS",
+   "measured": "60 falls in 4 runs, 0 drops with no cause"
+  },
+  "c-thrash-touch-2": {
+   "group": "c",
+   "name": "phone touch, seed 2: thrashing is clearly losing by 1:00 and loses",
+   "result": "PASS",
+   "measured": "at 1:00 already over aboard against 45 for skilled (36 fewer); lost 0:54 with 9, 0 hits, 15 fell"
+  },
+  "c-rest-touch-2": {
+   "group": "c",
+   "name": "phone touch, seed 2: a resting hand is hit by visible things and loses",
+   "result": "PASS",
+   "measured": "lost 2:41 with 8, 21 aboard at 1:00, hit 8 times (geese, tower, arch, cell, dragon), 19 fell"
+  },
+  "c-cause-touch-2": {
+   "group": "c",
+   "name": "phone touch, seed 2: every drop in the count has a cause on screen",
+   "result": "PASS",
+   "measured": "100 falls in 4 runs, 0 drops with no cause"
+  },
+  "c-thrash-touch-3": {
+   "group": "c",
+   "name": "phone touch, seed 3: thrashing is clearly losing by 1:00 and loses",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-rest-touch-3": {
+   "group": "c",
+   "name": "phone touch, seed 3: a resting hand is hit by visible things and loses",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-cause-touch-3": {
+   "group": "c",
+   "name": "phone touch, seed 3: every drop in the count has a cause on screen",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-thrash-mouse-1": {
+   "group": "c",
+   "name": "laptop mouse, seed 1: thrashing is clearly losing by 1:00 and loses",
+   "result": "PASS",
+   "measured": "at 1:00 10 aboard against 37 for skilled (27 fewer); lost 1:23 with 8, 4 hits, 21 fell"
+  },
+  "c-rest-mouse-1": {
+   "group": "c",
+   "name": "laptop mouse, seed 1: a resting hand is hit by visible things and loses",
+   "result": "PASS",
+   "measured": "lost 2:51 with 9, 20 aboard at 1:00, hit 9 times (geese, tower, arch, cell, dragon), 18 fell"
+  },
+  "c-cause-mouse-1": {
+   "group": "c",
+   "name": "laptop mouse, seed 1: every drop in the count has a cause on screen",
+   "result": "PASS",
+   "measured": "90 falls in 4 runs, 0 drops with no cause"
+  },
+  "c-thrash-mouse-2": {
+   "group": "c",
+   "name": "laptop mouse, seed 2: thrashing is clearly losing by 1:00 and loses",
+   "result": "PASS",
+   "measured": "at 1:00 already over aboard against 36 for skilled (25 fewer); lost 0:49 with 11, 1 hits, 15 fell"
+  },
+  "c-rest-mouse-2": {
+   "group": "c",
+   "name": "laptop mouse, seed 2: a resting hand is hit by visible things and loses",
+   "result": "PASS",
+   "measured": "lost 2:51 with 9, 21 aboard at 1:00, hit 9 times (geese, tower, arch, cell, dragon), 18 fell"
+  },
+  "c-cause-mouse-2": {
+   "group": "c",
+   "name": "laptop mouse, seed 2: every drop in the count has a cause on screen",
+   "result": "PASS",
+   "measured": "104 falls in 4 runs, 0 drops with no cause"
+  },
+  "c-thrash-mouse-3": {
+   "group": "c",
+   "name": "laptop mouse, seed 3: thrashing is clearly losing by 1:00 and loses",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-rest-mouse-3": {
+   "group": "c",
+   "name": "laptop mouse, seed 3: a resting hand is hit by visible things and loses",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-cause-mouse-3": {
+   "group": "c",
+   "name": "laptop mouse, seed 3: every drop in the count has a cause on screen",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-thrash-keys-1": {
+   "group": "c",
+   "name": "laptop keys, seed 1: thrashing is clearly losing by 1:00 and loses",
+   "result": "PASS",
+   "measured": "at 1:00 13 aboard against 37 for skilled (24 fewer); lost 1:21 with 9, 4 hits, 19 fell"
+  },
+  "c-rest-keys-1": {
+   "group": "c",
+   "name": "laptop keys, seed 1: a resting hand is hit by visible things and loses",
+   "result": "PASS",
+   "measured": "lost 2:41 with 8, 21 aboard at 1:00, hit 8 times (geese, tower, arch, cell, dragon), 19 fell"
+  },
+  "c-cause-keys-1": {
+   "group": "c",
+   "name": "laptop keys, seed 1: every drop in the count has a cause on screen",
+   "result": "PASS",
+   "measured": "102 falls in 4 runs, 0 drops with no cause"
+  },
+  "c-thrash-keys-2": {
+   "group": "c",
+   "name": "laptop keys, seed 2: thrashing is clearly losing by 1:00 and loses",
+   "result": "PASS",
+   "measured": "at 1:00 already over aboard against 37 for skilled (28 fewer); lost 0:58 with 9, 2 hits, 16 fell"
+  },
+  "c-rest-keys-2": {
+   "group": "c",
+   "name": "laptop keys, seed 2: a resting hand is hit by visible things and loses",
+   "result": "PASS",
+   "measured": "lost 2:51 with 7, 22 aboard at 1:00, hit 9 times (geese, tower, arch, cell, dragon), 20 fell"
+  },
+  "c-cause-keys-2": {
+   "group": "c",
+   "name": "laptop keys, seed 2: every drop in the count has a cause on screen",
+   "result": "PASS",
+   "measured": "106 falls in 4 runs, 0 drops with no cause"
+  },
+  "c-thrash-keys-3": {
+   "group": "c",
+   "name": "laptop keys, seed 3: thrashing is clearly losing by 1:00 and loses",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-rest-keys-3": {
+   "group": "c",
+   "name": "laptop keys, seed 3: a resting hand is hit by visible things and loses",
+   "result": "not run",
+   "measured": ""
+  },
+  "c-cause-keys-3": {
+   "group": "c",
+   "name": "laptop keys, seed 3: every drop in the count has a cause on screen",
+   "result": "not run",
+   "measured": ""
+  },
+  "d-a1": {
+   "group": "d",
+   "name": "judge a1's recorded hands (resting finger) lose",
+   "result": "not run",
+   "measured": ""
+  },
+  "d-a2": {
+   "group": "d",
+   "name": "judge a2's recorded hands (thrasher) lose",
+   "result": "not run",
+   "measured": ""
+  }
+ },
+ "runs": {
+  "skilled, phone touch, seed 1": {
+   "end": "home",
+   "t": 213.8,
+   "aboard": 56,
+   "at60": 46,
+   "hits": [
+    "tower",
+    "tower",
+    "tower"
+   ],
+   "fell": 10,
+   "caught": 42,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "1:01 hit tower -1 (45)",
+    "1:07 hit tower -2 (43)",
+    "1:21 hit tower -7 (38)"
+   ]
+  },
+  "tries, phone touch, seed 1": {
+   "end": "home",
+   "t": 220.8,
+   "aboard": 33,
+   "at60": 27,
+   "hits": [
+    "cell",
+    "dragon",
+    "geese"
+   ],
+   "fell": 16,
+   "caught": 25,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:15 slid -1 (23)",
+    "0:31 slid -2 (23)",
+    "1:30 slid -1 (29)",
+    "1:48 slid -1 (30)",
+    "2:12 hit cell -4 (28)",
+    "2:22 slid -1 (30)",
+    "2:44 hit dragon -4 (31)",
+    "3:01 hit geese -2 (31)"
+   ]
+  },
+  "thrash, phone touch, seed 1": {
+   "end": "lost",
+   "t": 51.6,
+   "aboard": 8,
+   "at60": null,
+   "hits": [],
+   "fell": 16,
+   "caught": 0,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:11 slid -8 (16)",
+    "0:22 slid -1 (15)",
+    "0:27 slid -4 (11)",
+    "0:38 slid -3 (8)"
+   ]
+  },
+  "rest, phone touch, seed 1": {
+   "end": "lost",
+   "t": 170.9,
+   "aboard": 8,
+   "at60": 19,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 18,
+   "caught": 2,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:33 hit geese -4 (20)",
+    "0:53 hit tower -1 (19)",
+    "1:06 hit arch -2 (18)",
+    "1:11 hit tower -3 (16)",
+    "1:43 hit cell -2 (14)",
+    "2:09 hit cell -1 (13)",
+    "2:15 hit cell -1 (12)",
+    "2:28 hit dragon -2 (10)",
+    "2:38 hit dragon -2 (8)"
+   ]
+  },
+  "skilled, laptop mouse, seed 1": {
+   "end": "home",
+   "t": 207.9,
+   "aboard": 49,
+   "at60": 37,
+   "hits": [
+    "cell",
+    "cell",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 25,
+   "caught": 50,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:16 slid -1 (24)",
+    "1:39 hit cell -7 (36)",
+    "2:07 hit cell -6 (38)",
+    "2:36 hit dragon -5 (45)",
+    "2:43 hit dragon -6 (39)"
+   ]
+  },
+  "tries, laptop mouse, seed 1": {
+   "end": "home",
+   "t": 225.4,
+   "aboard": 26,
+   "at60": 32,
+   "hits": [
+    "tower",
+    "cell",
+    "dragon",
+    "geese"
+   ],
+   "fell": 26,
+   "caught": 28,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:16 slid -1 (24)",
+    "0:46 slid -1 (29)",
+    "1:00 hit tower -1 (31)",
+    "1:39 slid -1 (32)",
+    "2:00 hit cell -13 (20)",
+    "2:18 slid -1 (22)",
+    "2:48 hit dragon -2 (26)",
+    "3:05 hit geese -6 (23)"
+   ]
+  },
+  "thrash, laptop mouse, seed 1": {
+   "end": "lost",
+   "t": 83,
+   "aboard": 8,
+   "at60": 10,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower"
+   ],
+   "fell": 21,
+   "caught": 5,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:11 slid -6 (18)",
+    "0:20 slid -2 (16)",
+    "0:24 slid -1 (17)",
+    "0:27 slid -1 (16)",
+    "0:31 slid -1 (16)",
+    "0:33 hit geese -3 (13)",
+    "0:43 slid -1 (12)",
+    "0:50 slid -2 (11)",
+    "0:56 slid -1 (10)",
+    "0:59 hit tower -1 (10)",
+    "1:09 slid -1 (9)",
+    "1:09 hit arch -1 (8)"
+   ]
+  },
+  "rest, laptop mouse, seed 1": {
+   "end": "lost",
+   "t": 171.5,
+   "aboard": 9,
+   "at60": 20,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 18,
+   "caught": 3,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:33 hit geese -4 (20)",
+    "0:51 hit tower -1 (19)",
+    "1:06 hit arch -2 (19)",
+    "1:11 hit tower -3 (17)",
+    "1:44 hit cell -2 (15)",
+    "2:09 hit cell -1 (14)",
+    "2:16 hit cell -1 (13)",
+    "2:28 hit dragon -2 (11)",
+    "2:39 hit dragon -2 (9)"
+   ]
+  },
+  "skilled, laptop keys, seed 1": {
+   "end": "home",
+   "t": 205.7,
+   "aboard": 33,
+   "at60": 37,
+   "hits": [
+    "geese",
+    "cell",
+    "dragon",
+    "dragon",
+    "dragon",
+    "geese"
+   ],
+   "fell": 27,
+   "caught": 36,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:33 hit geese -5 (27)",
+    "2:11 hit cell -9 (36)",
+    "2:24 hit dragon -3 (33)",
+    "2:34 hit dragon -5 (30)",
+    "2:43 hit dragon -2 (33)",
+    "2:49 hit geese -3 (30)"
+   ]
+  },
+  "tries, laptop keys, seed 1": {
+   "end": "home",
+   "t": 213,
+   "aboard": 30,
+   "at60": 27,
+   "hits": [
+    "geese",
+    "tower",
+    "tower",
+    "arch",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon",
+    "dragon",
+    "geese"
+   ],
+   "fell": 37,
+   "caught": 43,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:33 hit geese -3 (23)",
+    "0:52 hit tower -1 (27)",
+    "1:00 hit tower -2 (25)",
+    "1:10 hit arch -3 (23)",
+    "1:45 hit cell -2 (30)",
+    "1:56 hit cell -5 (26)",
+    "2:11 hit cell -5 (26)",
+    "2:30 hit dragon -3 (33)",
+    "2:41 hit dragon -6 (31)",
+    "2:49 hit dragon -4 (27)",
+    "2:56 hit geese -3 (25)"
+   ]
+  },
+  "thrash, laptop keys, seed 1": {
+   "end": "lost",
+   "t": 81.6,
+   "aboard": 9,
+   "at60": 13,
+   "hits": [
+    "geese",
+    "tower",
+    "tower",
+    "tower"
+   ],
+   "fell": 19,
+   "caught": 5,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:11 slid -3 (21)",
+    "0:17 slid -1 (20)",
+    "0:22 slid -2 (18)",
+    "0:27 slid -2 (16)",
+    "0:31 slid -1 (15)",
+    "0:33 hit geese -3 (12)",
+    "0:39 slid -1 (11)",
+    "0:47 slid -1 (12)",
+    "0:55 slid -1 (13)",
+    "1:02 hit tower -1 (12)",
+    "1:05 slid -1 (11)",
+    "1:07 hit tower -2 (9)"
+   ]
+  },
+  "rest, laptop keys, seed 1": {
+   "end": "lost",
+   "t": 161,
+   "aboard": 8,
+   "at60": 21,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower",
+    "cell",
+    "cell",
+    "cell",
+    "dragon"
+   ],
+   "fell": 19,
+   "caught": 3,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:33 hit geese -3 (21)",
+    "0:51 hit tower -1 (20)",
+    "1:06 hit arch -2 (21)",
+    "1:11 hit tower -4 (17)",
+    "1:44 hit cell -2 (15)",
+    "2:09 hit cell -2 (13)",
+    "2:16 hit cell -3 (10)",
+    "2:28 hit dragon -2 (8)"
+   ]
+  },
+  "skilled, phone touch, seed 2": {
+   "end": "home",
+   "t": 212.6,
+   "aboard": 33,
+   "at60": 45,
+   "hits": [
+    "tower",
+    "tower",
+    "dragon",
+    "dragon",
+    "geese"
+   ],
+   "fell": 30,
+   "caught": 39,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:50 slid -1 (44)",
+    "1:01 hit tower -1 (44)",
+    "1:09 hit tower -2 (43)",
+    "1:12 slid -1 (42)",
+    "2:31 hit dragon -9 (46)",
+    "2:41 hit dragon -10 (38)",
+    "2:56 hit geese -6 (32)"
+   ]
+  },
+  "tries, phone touch, seed 2": {
+   "end": "home",
+   "t": 229.2,
+   "aboard": 24,
+   "at60": 19,
+   "hits": [
+    "geese",
+    "tower",
+    "tower",
+    "tower",
+    "cell",
+    "dragon",
+    "dragon",
+    "geese"
+   ],
+   "fell": 36,
+   "caught": 36,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:22 slid -2 (23)",
+    "0:29 slid -3 (21)",
+    "0:36 hit geese -3 (18)",
+    "0:56 hit tower -1 (18)",
+    "1:04 hit tower -2 (17)",
+    "1:31 hit tower -2 (19)",
+    "1:46 slid -3 (18)",
+    "2:12 slid -2 (19)",
+    "2:20 slid -1 (18)",
+    "2:23 hit cell -3 (15)",
+    "2:44 hit dragon -6 (16)",
+    "2:55 hit dragon -4 (18)",
+    "3:12 hit geese -4 (21)"
+   ]
+  },
+  "thrash, phone touch, seed 2": {
+   "end": "lost",
+   "t": 54.7,
+   "aboard": 9,
+   "at60": null,
+   "hits": [],
+   "fell": 15,
+   "caught": 0,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:11 slid -8 (16)",
+    "0:23 slid -2 (14)",
+    "0:29 slid -1 (13)",
+    "0:35 slid -1 (12)",
+    "0:38 slid -1 (11)",
+    "0:41 slid -2 (9)"
+   ]
+  },
+  "rest, phone touch, seed 2": {
+   "end": "lost",
+   "t": 161.1,
+   "aboard": 8,
+   "at60": 21,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower",
+    "cell",
+    "cell",
+    "cell",
+    "dragon"
+   ],
+   "fell": 19,
+   "caught": 3,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:33 hit geese -2 (22)",
+    "0:51 hit tower -1 (21)",
+    "1:06 hit arch -2 (20)",
+    "1:11 hit tower -3 (18)",
+    "1:43 hit cell -1 (18)",
+    "2:09 hit cell -6 (12)",
+    "2:15 hit cell -2 (10)",
+    "2:28 hit dragon -2 (8)"
+   ]
+  },
+  "skilled, laptop mouse, seed 2": {
+   "end": "home",
+   "t": 214.6,
+   "aboard": 47,
+   "at60": 36,
+   "hits": [
+    "tower",
+    "tower",
+    "tower",
+    "tower",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 33,
+   "caught": 56,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:16 slid -1 (24)",
+    "1:01 hit tower -1 (35)",
+    "1:07 hit tower -2 (33)",
+    "1:14 hit tower -3 (30)",
+    "1:25 hit tower -3 (29)",
+    "2:13 hit cell -6 (32)",
+    "2:21 hit cell -2 (35)",
+    "2:33 hit dragon -8 (37)",
+    "2:43 hit dragon -3 (38)",
+    "2:51 hit dragon -4 (39)"
+   ]
+  },
+  "tries, laptop mouse, seed 2": {
+   "end": "home",
+   "t": 227,
+   "aboard": 24,
+   "at60": 16,
+   "hits": [
+    "geese",
+    "tower",
+    "tower",
+    "cell",
+    "dragon",
+    "dragon",
+    "geese"
+   ],
+   "fell": 38,
+   "caught": 38,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:22 slid -2 (24)",
+    "0:32 slid -1 (23)",
+    "0:36 hit geese -5 (18)",
+    "0:47 slid -1 (17)",
+    "0:59 hit tower -1 (16)",
+    "1:07 hit tower -2 (14)",
+    "1:42 slid -1 (20)",
+    "2:21 hit cell -9 (21)",
+    "2:39 hit dragon -4 (26)",
+    "2:53 hit dragon -8 (18)",
+    "3:08 hit geese -4 (23)"
+   ]
+  },
+  "thrash, laptop mouse, seed 2": {
+   "end": "lost",
+   "t": 49.1,
+   "aboard": 11,
+   "at60": null,
+   "hits": [
+    "geese"
+   ],
+   "fell": 15,
+   "caught": 2,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:12 slid -2 (22)",
+    "0:15 slid -6 (16)",
+    "0:28 slid -1 (15)",
+    "0:31 slid -3 (12)",
+    "0:33 hit geese -2 (10)",
+    "0:36 slid -1 (9)"
+   ]
+  },
+  "rest, laptop mouse, seed 2": {
+   "end": "lost",
+   "t": 171.5,
+   "aboard": 9,
+   "at60": 21,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 18,
+   "caught": 3,
+   "unseen": [],
+   "story": [
+    "0:07 the hill tearing loose -16 (24)",
+    "0:33 hit geese -3 (21)",
+    "0:51 hit tower -1 (20)",
+    "1:06 hit arch -2 (20)",
+    "1:11 hit tower -3 (18)",
+    "1:43 hit cell -1 (17)",
+    "2:09 hit cell -1 (16)",
+    "2:15 hit cell -2 (14)",
+    "2:28 hit dragon -2 (12)",
+    "2:38 hit dragon -3 (9)"
+   ]
+  },
+  "skilled, laptop keys, seed 2": {
+   "end": "home",
+   "t": 206.7,
+   "aboard": 44,
+   "at60": 37,
+   "hits": [
+    "geese",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon",
+    "dragon",
+    "geese"
+   ],
+   "fell": 33,
+   "caught": 53,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:33 hit geese -5 (27)",
+    "1:39 hit cell -3 (43)",
+    "2:05 hit cell -4 (42)",
+    "2:12 hit cell -1 (42)",
+    "2:25 hit dragon -4 (44)",
+    "2:29 slid -1 (44)",
+    "2:35 hit dragon -4 (41)",
+    "2:42 hit dragon -8 (35)",
+    "2:50 hit geese -3 (32)"
+   ]
+  },
+  "tries, laptop keys, seed 2": {
+   "end": "home",
+   "t": 214.9,
+   "aboard": 33,
+   "at60": 23,
+   "hits": [
+    "geese",
+    "tower",
+    "tower",
+    "arch",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 37,
+   "caught": 46,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:34 hit geese -6 (19)",
+    "0:54 hit tower -1 (23)",
+    "1:01 hit tower -2 (21)",
+    "1:09 hit arch -3 (22)",
+    "1:44 hit cell -3 (29)",
+    "1:56 hit cell -4 (26)",
+    "2:17 hit cell -5 (28)",
+    "2:30 hit dragon -5 (29)",
+    "2:42 hit dragon -3 (29)",
+    "2:49 hit dragon -5 (24)"
+   ]
+  },
+  "thrash, laptop keys, seed 2": {
+   "end": "lost",
+   "t": 58.2,
+   "aboard": 9,
+   "at60": null,
+   "hits": [
+    "geese",
+    "tower"
+   ],
+   "fell": 16,
+   "caught": 1,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:12 slid -5 (19)",
+    "0:21 slid -4 (16)",
+    "0:33 slid -1 (15)",
+    "0:33 hit geese -4 (11)",
+    "0:39 slid -1 (10)",
+    "0:45 slid -1 (9)"
+   ]
+  },
+  "rest, laptop keys, seed 2": {
+   "end": "lost",
+   "t": 171,
+   "aboard": 7,
+   "at60": 22,
+   "hits": [
+    "geese",
+    "tower",
+    "arch",
+    "tower",
+    "cell",
+    "cell",
+    "cell",
+    "dragon",
+    "dragon"
+   ],
+   "fell": 20,
+   "caught": 3,
+   "unseen": [],
+   "story": [
+    "0:06 the hill tearing loose -16 (24)",
+    "0:33 hit geese -2 (22)",
+    "0:51 hit tower -1 (21)",
+    "1:06 hit arch -2 (21)",
+    "1:11 hit tower -3 (19)",
+    "1:44 hit cell -2 (17)",
+    "2:09 hit cell -4 (13)",
+    "2:15 hit cell -1 (12)",
+    "2:28 hit dragon -2 (10)",
+    "2:38 hit dragon -3 (7)"
+   ]
+  }
+ },
+ "problems": []
+}

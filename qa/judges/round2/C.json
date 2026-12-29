@@ -1,0 +1,37 @@
+{"panel":"C","device":"phone",
+"runs":[
+{"ending":"Lost at about 1:53: \"The hill went back to sleep. Only 9 left, and nobody to ring the bell.\"","notes":"Seed 31, played like a beginner. The waking is superb. Flew fine over the clouds (25 to 28 aboard), then the rock pillars took the count from 28 to 9 in under a minute. Markers said people were over the side but it was not obvious how to fetch them."},
+{"ending":"Lost at about 3:25 with the lighthouse in sight: \"Only 9 left\". Tip shown: \"Next time, lean less and lean sooner\".","notes":"Seed 32, played on purpose: chased parachutes, leaned hard. Reached the storm and the final dragon flock over the sea. Recovered from 12 to 19, which felt good. Geese finished it, with 12 falling to 9 in one hit. Catches sometimes happened with no input from me."}
+],
+"people":[
+{"name":"Leo","age":7,"stop_scrolling":9,"beauty":8,"fun":7,"clear_without_help":5,"original":8,"finished":8,"would_share":6,"overall":7,"best":"Poking the hill and it is a dragon, with sheep on parachutes.","worst":"The rules are all words. He sees the big number go down and does not know why it matters or what the bell is.","would_quit_at":"1:55, when it goes dark and his sheep are gone","says":"The hill is a dragon and the sheep have umbrellas, look, look!"},
+{"name":"Beatriz","age":36,"stop_scrolling":9,"beauty":8,"fun":6,"clear_without_help":6,"original":8,"finished":7,"would_share":7,"overall":7,"best":"The cloth banners on the clothes line, the grass title and the teacup as a tilt gauge make one coherent, hand-made look.","worst":"Over the rocks the screen fills with white circles, arrows, name labels, \"Oof\" and a red banner, all on top of the village she wants to look at.","would_quit_at":"never in the first run, she would try once more","says":"Gorgeous, but the labels are shouting over the picture."},
+{"name":"Kwame","age":19,"stop_scrolling":8,"beauty":8,"fun":6,"clear_without_help":6,"original":7,"finished":7,"would_share":6,"overall":6,"best":"The wake-up, and the last stretch where a whole flock of dragons is racing to the lighthouse.","worst":"The open cloud section is long and nothing happens to your count whatever you do. Then the rocks punish all at once.","would_quit_at":"3:27, after losing right next to the lighthouse","says":"Looks expensive, but I am not sure how much of the catching was me."},
+{"name":"Ingrid","age":64,"stop_scrolling":7,"beauty":8,"fun":5,"clear_without_help":5,"original":8,"finished":7,"would_share":6,"overall":6,"best":"The messages: a sheep that \"has become weather\" is exactly her sort of joke.","worst":"The people and sheep are very small on a phone and the circles are thin. By the time she has read the banner the next thing has happened.","would_quit_at":"1:55, at the first sleep screen","says":"I have lost sheep before, but never off the back of a dragon."},
+{"name":"Hana","age":23,"stop_scrolling":9,"beauty":8,"fun":6,"clear_without_help":6,"original":8,"finished":7,"would_share":8,"overall":7,"best":"A tiny lit village with sheep riding a mossy dragon through rain, and the named sheep coming home.","worst":"The sheep and villagers, the cutest part, are only dots at flying distance, and the one close-up is a cropped blocky sheep against a huge eye.","would_quit_at":"never, she replays to reach the lighthouse","says":"I would post the dragon waking up before I even finished playing."}
+],
+"live_view":[
+{"name":"Leo","fun_to_watch":7,"understood":3,"charm":8,"overall":6,"worst":"He sees animals and lanterns but cannot read what anyone is doing, and much of it is too small."},
+{"name":"Beatriz","fun_to_watch":6,"understood":7,"charm":8,"overall":7,"worst":"Later the hill is wall-to-wall lanterns, sheep, paper and animals, with no single place for the eye to go."},
+{"name":"Kwame","fun_to_watch":6,"understood":6,"charm":6,"overall":6,"worst":"The score balloon is the only clear event. The stage icons at the bottom are clearer than the hill itself."},
+{"name":"Ingrid","fun_to_watch":5,"understood":5,"charm":7,"overall":5,"worst":"The name tags and speech bubbles are small and come and go, so who is doing what stays a mystery."},
+{"name":"Hana","fun_to_watch":8,"understood":7,"charm":9,"overall":8,"worst":"In the big crowd the animals shrink into a row of tiny look-alike heads."}
+],
+"top_fixes":[
+{"what":"Show the rescue without words: a short pictured cue (the fallen sheep, an arrow and the dragon scooping underneath) the first time someone goes over the side.","where":"about 0:29 to 1:05, first overboard","why":"A child who cannot read and a slow reader both saw the number fall and did not know what to do.","severity":3},
+{"what":"Thin out the overlays: one marker per cluster, fade labels quickly, and never stack name labels over the village.","where":"rock section, 1:05 to 1:45","why":"Circles, arrows, names, \"Oof\" and banners pile up (\"Peggy and 3 more\", \"Captain Hobb and 2 more\", \"Nettie and 1 more\" at once) exactly when steering matters.","severity":3},
+{"what":"Ease the first rock section and teach it: an early wide-gap pillar with a lean arrow, and fewer riders lost per bump on the first try.","where":"0:55 to 1:50","why":"Run one went from 28 aboard to 9 in about 50 seconds after 50 easy ones, and ended before the storm or the sea.","severity":3},
+{"what":"Give a last chance before the sleep screen: a few seconds of slow motion with the nearest faller highlighted when the count drops under ten.","where":"1:52 and 3:21","why":"Both runs ended abruptly while parachutes were still floating in view; the second with the lighthouse right there.","severity":2},
+{"what":"Make the steering visibly matter in the calm stretch: a catch or a near miss within the first few seconds that only happens if you move.","where":"0:25 to 0:52","why":"Parachutes hang far ahead for a long time and the count sits still, so it reads as watching.","severity":2},
+{"what":"Replace the whiteout with a cloud that still shows the dragon's outline, or cut it to a quick flash.","where":"0:17 to 0:23","why":"For a moment the phone shows only a blank cream screen with a banner and teacup, which looks like a failed load.","severity":2},
+{"what":"Reframe the wake-up close-up so the eye and face read as an eye and face.","where":"0:09 to 0:11","why":"The first thing after the poke is a cropped blocky sheep, leaves and a huge disc filling the screen.","severity":1},
+{"what":"Live view: keep one big focal action at a time, with larger bubbles and names, and dim the clutter around it.","where":"live view from about 12:58 on","why":"Understanding drops as lanterns, sheep and paper fill the hill.","severity":2}
+],
+"bugs":[
+"Seed 31 at 0:22.8 (003.jpg) and seed 32 at 0:17.7 (002.jpg): the whole play area is blank cream, only the banner, count and teacup visible.",
+"Seed 32 at 1:20.3 (007.jpg): the camera or dragon pushes into a green rock top and half the village is hidden behind it.",
+"Seed 32 at 1:28.2 (007.jpg): a \"Mister Socks and 1 more\" label and arrow sit faded over the dragon's neck and are unreadable.",
+"Seed 32 at 2:41.4 (011.jpg): a faint dragon head shows through a dark surface ahead, like a ghost copy.",
+"Live view, ten-moments strip, last frame (1:15): the speech bubble has shrunk to text too small to read."
+]
+}

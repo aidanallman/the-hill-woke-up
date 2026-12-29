@@ -1,0 +1,194 @@
+{
+ "panel": "E",
+ "device": "phone",
+ "runs": [
+  {
+   "ending": "Reached the lighthouse at about 3:40 with 24 aboard, then the postcard card at 3:52 (seed 151)",
+   "notes": "Small, gentle leans. Poked the hill at about 0:04, had control from about 0:14. Count went 24, 19, 28, 24; never felt close to failing. The sights change well (clouds, stone towers, arches, storm, dragon flock, sunset coast) but the thing I did from 1:00 to 2:45 barely changed."
+  },
+  {
+   "ending": "Lost at about 1:10 with 8 aboard, 'The hill went back to sleep' (seed 152)",
+   "notes": "Threw the finger edge to edge every 3 s on purpose. Count fell 24 to 13 by 0:34, last-chance 'Catch Doris' at 0:58, then the sleep ending. 'Wake it again' restarted straight into flying with no intro."
+  }
+ ],
+ "people": [
+  {
+   "name": "Mateo",
+   "age": 22,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "The hill opening a giant eye and turning into a dragon (0:05 to 0:11).",
+   "worst": "The first two seconds are a quiet village and a small 'Poke the hill'; after the dragon wakes, the flying is much calmer than the opening promised.",
+   "would_quit_at": "1:30, he has seen the lean-and-catch loop and the next new sight is slow to arrive",
+   "says": "Bro, the hill is a dragon, watch this bit."
+  },
+  {
+   "name": "Aisha",
+   "age": 33,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "The postcard ending: picture, head count, faces, one dry line, Share button.",
+   "worst": "The postcard's middle is small type ('4 caught in a row', '18 still floating about') that nobody would read in a shared image, and the headline number carries no sense of whether 24 is good.",
+   "would_quit_at": "never, she would finish the flight to see the ending",
+   "says": "That wake-up is the clip, and the postcard is the reason people would post it."
+  },
+  {
+   "name": "Bill",
+   "age": 67,
+   "stop_scrolling": 6,
+   "beauty": 8,
+   "fun": 5,
+   "clear_without_help": 5,
+   "original": 7,
+   "finished": 7,
+   "would_share": 5,
+   "overall": 6,
+   "best": "The teacup at the bottom tipping and spilling; he knew at once what it meant.",
+   "worst": "Name tags, rings, dashed ovals, pop-ups and banners all at once, some of it small white print; he could not tell what the dashed oval was for.",
+   "would_quit_at": "2:10 in the storm, too much on the screen and the job has not changed",
+   "says": "Handsome piece of work, I'll give it that, but I don't know half of what it's shouting at me."
+  },
+  {
+   "name": "Linh",
+   "age": 11,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 8,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 8,
+   "overall": 8,
+   "best": "Catching sheep and people with names under their umbrellas, and the rude notes about them coming back.",
+   "worst": "Banners with sentences go by while she is steering, so she misses the jokes and has to ask what they said.",
+   "would_quit_at": "never on the first run",
+   "says": "The sheep are back! My brother wants to do the leaning."
+  },
+  {
+   "name": "Oskar",
+   "age": 48,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 6,
+   "overall": 7,
+   "best": "No ads, no menu, one tap and it is going; the retry skips the whole opening.",
+   "worst": "About ten seconds of watching after the poke before he may touch anything, and scraping an arch seems to cost nothing.",
+   "would_quit_at": "2:00, the middle is long for something played between chores",
+   "says": "Nice that it just starts; make the middle shorter or make it bite."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Mateo",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 7,
+   "overall": 6,
+   "worst": "The big event at the top holds nearly still for seconds (snail cart, ten-moment strip) while the rest of the hill is dim and tiny."
+  },
+  {
+   "name": "Aisha",
+   "fun_to_watch": 8,
+   "understood": 8,
+   "charm": 8,
+   "overall": 8,
+   "worst": "The animal names (Lark, Alder, Bramble) are never tied to a job, so it reads as a storybook more than a real AI team at work."
+  },
+  {
+   "name": "Bill",
+   "fun_to_watch": 5,
+   "understood": 6,
+   "charm": 7,
+   "overall": 5,
+   "worst": "One line says AI agents are building a game, but he cannot see anybody doing real work, only animals showing off finished things."
+  },
+  {
+   "name": "Linh",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 9,
+   "overall": 7,
+   "worst": "The little animals lower down are too small and dark to see what they are doing."
+  },
+  {
+   "name": "Oskar",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 8,
+   "overall": 6,
+   "worst": "'Anyone can play it' appears while the last step at the bottom, 'ready', is still unlit, so he cannot tell if it finished."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Give the middle stretch a new verb or a real threat every 30 to 40 seconds, or cut the flight to about 2:30.",
+   "where": "1:00 to 2:45",
+   "why": "Scenery changes but the player keeps doing the same lean-and-catch; three of five would drift off here, and careful small moves never endanger the run (24 aboard at the end).",
+   "severity": 3
+  },
+  {
+   "what": "Cut what is on screen at once: one label at a time, fewer rings and dashed ovals, and keep 'Got X!', 'Hold on, X!' and name tags from landing on each other.",
+   "where": "0:28 to 0:50, again in the storm and near the flock",
+   "why": "Names, targets, warnings, bursts and top banners compete with the dragon; older and younger players miss what matters.",
+   "severity": 2
+  },
+  {
+   "what": "Make hitting an arch or rock visibly cost something, or show that the duck saved someone.",
+   "where": "1:24, 1:33, 1:45",
+   "why": "'Scrape!' popped with the count unchanged, so 'Duck! Slide down' felt optional.",
+   "severity": 2
+  },
+  {
+   "what": "Draw the overhead arches as solid, readable objects.",
+   "where": "1:20.8 and 1:36.3",
+   "why": "They show as see-through, hatched green sheets that look like a rendering fault in an otherwise rich world.",
+   "severity": 2
+  },
+  {
+   "what": "Do not park the picture-lesson card over the hill; put it higher or make it smaller.",
+   "where": "0:30 to 0:34 first run, 0:24 second run",
+   "why": "It covers the village and catch zone at the moment the player is learning to steer.",
+   "severity": 2
+  },
+  {
+   "what": "Get the player's finger on the dragon sooner after the poke, or let a tap skip ahead.",
+   "where": "0:04 to 0:14",
+   "why": "Ten seconds of watching is long for Mateo and Oskar, lovely as it is.",
+   "severity": 1
+  },
+  {
+   "what": "On the postcard, make the numbers agree at a glance and say what a good result is.",
+   "where": "3:52 and 1:14 cards",
+   "why": "'24 made it home' sits beside '18 still floating about', and '8 still aboard' beside '33 still floating about' after starting with 24.",
+   "severity": 1
+  },
+  {
+   "what": "Live view: tie each animal to its job in the caption, light the 'ready' step when the game is out, and let more of the lower hill visibly work.",
+   "where": "live view, whole clip and the last still",
+   "why": "The 'real AI team' idea is carried almost only by the subtitle.",
+   "severity": 2
+  }
+ ],
+ "bugs": [
+  "'Got Bramwell!' is printed over the 'Hold on, M...' label so neither reads cleanly (run 1, 2:49.2, picture 011). Similar overlap of 'Got Duchess!' over 'Hold on, Ivy!' (run 2, 0:44.4, picture 003).",
+  "Arch overhead drawn as a translucent hatched sheet over the sky and parachutists (run 1, 1:20.8 picture 006 and 1:36.3 picture 007). May be intentional; it looks like a fault.",
+  "Loss card reads '8 still aboard' and '33 still floating about' although the run started with 24 aboard (run 2, 1:14, picture 004).",
+  "Live view: caption 'The hill is out in the world: anyone can play it' while the 'ready' icon is still dim (still-8)."
+ ]
+}

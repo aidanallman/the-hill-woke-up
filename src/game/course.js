@@ -7,34 +7,36 @@ import { look } from '../shared/look.js';
 import { rng } from '../shared/rng.js';
 import { clamp, smooth } from './camera.js';
 import { SKY } from '../village/Drifters.js';
-import { tell } from '../ui/words.js';
+import { HIT, tell } from '../ui/words.js';
+import { Aim } from './aim.js';
+import { memory } from './save.js';
 const FACE = 2.4; // as in run.js
 export const TUNE = {
   ahead: 300, side: [36, 54], reach: { x: 26, z: 34, up: 18, down: 14 }, // where people wait, and how close is close enough
   lead: { squall: 2.8, wash: 5.8 }, // the rest are set out TUNE.ahead metres early
   near: 17,            // metres of daylight that still count as a near miss
-  bump: { tower: 2, arch: 4, geese: 4, cell: 3, dragon: 3, wash: 2 }, // how many a hit sends over
+  bump: { tower: 3, arch: 4, geese: 3, cell: 5, dragon: 3, wash: 1 }, // how many a hit sends over: the stones and the storm are where it is lost, the last stretch gives a way back
   rest: 2.6,           // seconds to get your breath back before the next thing may hit us
 };
 // seconds into each stretch, what, and how. side: 1 right, -1 left, 0 straight ahead, otherwise it swaps sides by itself
 const PLAN = {
-  meadow: [[4.6, 'one', { want: 'Kevin', off: 17 }], [8.4, 'two', { off: 34 }]],
+  meadow: [[4.6, 'one', { want: 'Kevin', off: 44 }], [8.4, 'two', { off: 42 }]],
   clouds: [[3, 'curve', { n: 3, off: 38 }], [7.5, 'two', { off: 39 }], [12, 'curve', { n: 4, off: 40 }], [16.5, 'geese'], [18, 'curve', { off: 46 }], [22.5, 'two', { off: 39 }], [26, 'fork']], // gathering: friends close by, one flock to learn on. The stones do the testing
-  needles: [[2, 'one'], [7, 'two'], [12, 'one', { dy: -16 }], [17, 'curve', { n: 3 }], [22, 'one'], [26.5, 'two'], [31, 'one', { dy: -16 }], [35.5, 'ring'], [40, 'one'], [43, 'two']],
-  weather: [[2, 'one'], [4, 'cell'], [7, 'two'], [11, 'squall'], [12.5, 'one'], [16, 'cell'], [18.5, 'curve', { n: 3 }], [24, 'squall'], [25.5, 'one'], [29, 'cell'], [31, 'two'], [35.5, 'cell'], [37, 'one']],
-  herd: [[0.5, 'curve'], [5, 'curve'], [9.5, 'two'], [11.8, 'wash'], [15, 'curve'], [18.5, 'highlow'], [22, 'curve'], [26, 'fork']],
-  home: [[0.5, 'one'], [4, 'geese'], [5.5, 'two'], [10, 'curve', { n: 3 }], [13, 'geese'], [15, 'one'], [18.5, 'two', { off: 30 }], [22.5, 'one', { off: 24 }]],
+  needles: [[1.4, 'trail'], [7, 'two'], [11.5, 'one'], [15, 'one', { dy: -16 }], [18.5, 'curve', { n: 3 }], [23, 'ring'], [27.5, 'one', { dy: -16 }], [30.5, 'two']],
+  weather: [[1.5, 'one'], [3.5, 'cell'], [6.5, 'two'], [10, 'squall'], [11.5, 'one'], [15, 'cell'], [17.5, 'curve', { n: 3 }], [20.5, 'squall'], [22, 'one'], [24.5, 'cell']],
+  herd: [[0.5, 'curve'], [5, 'curve'], [9.5, 'two'], [11.8, 'wash'], [14.5, 'highlow'], [17, 'curve', { n: 4 }], [20.8, 'fork']],
+  home: [[1, 'one'], [4, 'geese'], [5.5, 'two'], [9.5, 'curve', { n: 3, off: 36 }], [13, 'two', { off: 30 }], [16.4, 'one', { off: 24 }]],
 };
 const MET = { meadow: 1, clouds: 2, needles: 5, weather: 8, herd: 40, home: 40 };
-const PEOPLE = /one|two|curve|highlow|fork|ring/, V = () => new THREE.Vector3(), wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+const PEOPLE = /trail|one|two|curve|highlow|fork|ring/, V = () => new THREE.Vector3(), wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Course {
   constructor(run) {
-    this.run = run; this.r = rng(run.seed * 4231 + 77); this.held = []; this.danger = []; this.side = this.r() < 0.5 ? -1 : 1; this.line = null; this.log = []; this.ix = this.wx = this.lift = 0; this.rest = 0; this.squall = null; this.wash = null; this.seen = new Map(); this.v = V(); this.lookK = 0; this.lookAt = V(); this.told = 0; Object.assign(run.drifters.reach, TUNE.reach); Object.assign(SKY, { side: 20, cross: 40, ahead: [90, 80, 20], stay: 8 }); // whoever falls floats ahead and out to their own side: a lean fetches them, waiting does not
+    this.run = run; this.r = rng(run.seed * 4231 + 77); this.held = []; this.danger = []; this.side = this.r() < 0.5 ? -1 : 1; this.line = null; this.log = []; this.ix = this.wx = this.lift = 0; this.rest = 0; this.squall = null; this.wash = null; this.seen = new Map(); this.v = V(); this.lookK = 0; this.lookAt = V(); this.told = 0; Object.assign(run.drifters.reach, TUNE.reach); Object.assign(SKY, { side: 20, cross: 40, ahead: [90, 80, 20], stay: 8, sweep: 0.58, arc: 9 }); this.aim = new Aim(run, this); // whoever falls floats ahead and out to their own side: a lean fetches them, waiting does not
     this.rewind(run.s);
   }
   rewind(s) { this.list = []; for (const b of route.BEATS) for (const [t, type, o] of PLAN[b.stage] || []) { const at = b.from + t * route.SPEED; if (at < b.to - 5) this.list.push({ at, go: at - (TUNE.lead[type] ? TUNE.lead[type] * route.SPEED : TUNE.ahead), type, o: o || {} }); } this.list.sort((a, b) => a.go - b.go); this.i = 0; while (this.i < this.list.length && this.list[this.i].go < s - 120) this.i++; }
-  stop() { for (const q of this.danger) q.gone && q.gone(); this.danger.length = this.held.length = 0; this.squall = this.wash = null; this.ix = this.wx = this.lift = 0; }
+  stop() { this.aim.reset(); for (const q of this.danger) q.gone && q.gone(); this.danger.length = this.held.length = 0; this.squall = this.wash = null; this.ix = this.wx = this.lift = 0; }
 
   // ---- who is still out there. Our own first, Kevin before anybody
   out() { const { village: v, drifters: d } = this.run, busy = new Set(d.list.filter(x => x.state !== 'flung' || x.t < 4).map(x => x.id)); return v.set.rigs.filter(r => r.id < v.slide.items.length && v.slide.items[r.id].mode === 'gone' && !busy.has(r.id) && !/chimney|bell/.test(r.kind)); }
@@ -48,8 +50,8 @@ export class Course {
     const h = { d, id: d.id, x: p.x, y: p.y, z: p.z, dy: o.dy || 0, vel, t: 0, ring: o.ring || null, free: !!o.free, born: run.s }; this.held.push(h); this.lineX = p.x; return h;
   }
   // where a hill with nobody steering would be, this many metres on: the same gentle rules as run.js, played ahead
-  drift(a) {
-    const f = this.run.flight; let s = this.run.s, x = f.base.x, h = f.heading; const step = 23, dt = step / 46;
+  drift(a, hop = 0) {
+    const f = this.run.flight; let s = this.run.s, x = f.base.x, h = f.heading + hop; const step = 23, dt = step / 46;
     for (let q = 0; q < a; q += step) { const p = route.pathX(s), e = wrapA(h - Math.atan2(route.pathX(s + 60) - p, 60)), d = (x - p) / 190, b = clamp(Math.max(0, Math.abs(d) - 0.85) * Math.sign(d), -1, 1), t = clamp(Math.max(0, Math.abs(e) - 0.7) * Math.sign(e), -1, 1); h -= clamp((t * 1.9 + b * 1.1 + e / FACE) * dt, -0.5, 0.5); x += Math.tan(clamp(h, -1, 1)) * Math.min(step, a - q); s += step; } return x;
   }
   level(a) { const f = this.run.flight, y = f.base.y, k = 1 - smooth(240, 262, y); return k > 0 && this.run.s < 700 ? Math.min(route.FLY_Y ?? 262, y + Math.max(0, f.vel.y) * a / 46) * k + y * (1 - k) : y; }
@@ -62,6 +64,7 @@ export class Course {
     else if (type === 'curve') { const n = o.n || 5; for (let i = 0; i < n; i++) { const u = i / (n - 1); this.put(rest + S * (Math.max(35, off * 0.85) + Math.sin(u * Math.PI) * 34), y + Math.sin(u * Math.PI) * 5, z - i * 34); } }
     else if (type === 'highlow') { this.put(x, y + 24, z, { dy: 24 }); this.put(rest - side * Math.max(33, off * 0.75), y - 20, z - 150, { dy: -20 }); }
     else if (type === 'fork') { for (let i = 0; i < 3; i++) this.put(rest - off - 6 + i * 5, y + (i % 2) * 5, z - i * 12, { want: 'sheep', free: 1 }); this.put(rest + off + 8, y, z - 12, { want: ['piano', 'cow', 'boat', 'bed', 'granny'].find(k => this.out().some(q => q.kind === k)), free: 1 }); }
+    else if (type === 'trail') { const c = (run.world.course || []).find(c => c.type === 'tower' && c.s > run.s + 200), d = c ? c.x - road : 0, s2 = Math.sign(rest - (c ? c.x : road)) || S; this.side = s2; [[-170, 0.5], [-100, 0.85], [0, 1]].forEach(([dz, k]) => { const s = c ? c.s + dz : run.s + A + 170 + dz; this.put(route.pathX(s) + d + s2 * 88 * k, y, -s); }); run.ui.note(tell.rock); } // the first stone: three friends show the way round
     else if (type === 'ring') for (let i = 0; i < 4; i++) this.put(x, y, z, { ring: { x: rest + side * (off + 6), z: z - 20, r: 24, a: i * 1.571, w: 0.5 }, free: i > 0 });
   }
   trouble(type) {
@@ -77,20 +80,20 @@ export class Course {
   seenIt(type) { this.log.push({ type, t: +this.run.t.toFixed(1), s: Math.round(this.run.s) }); }
 
   update(dt) {
-    const { run } = this, f = run.flight, s = run.s; this.ix = this.wx = this.lift = 0; if (dt <= 0) return; this.rest -= dt; const end = run.wander ? 1e9 : route.HOME_S - 330;
-    while (this.i < this.list.length && s > this.list[this.i].go) { const m = this.list[this.i++]; if (m.at > end) continue; if (PEOPLE.test(m.type)) { const n = this.held.length, low = s > 1200 && run.aboard < 27 && m.type !== 'ring'; this.people(low ? 'curve' : m.type, low ? { n: 4, off: 52 } : m.o, clamp(m.at - s, 170, TUNE.ahead)); if (this.held.length > n) this.seenIt(m.type); } else { this.trouble(m.type); this.seenIt(m.type); } }
+    const { run } = this, f = run.flight, s = run.s; { const was = this.arch; this.arch = (run.world.course || []).find(c => c.type === 'arch' && c.s > s - 70) || null; if (was && was !== this.arch && !(this.under ||= new Set()).has(was.id)) { this.under.add(was.id); const n = run.hits.filter(h => h === 'arch').length, under = Math.abs(f.base.x - was.x) < was.r && f.base.y < was.under; if (n <= (this.bonks || 0)) run.ducked = true; if (n <= (this.bonks || 0) && under && run.scrapes === (this.scraped || 0)) { run.pop(tell.duck[this.ducks = ((this.ducks ?? -1) + 1) % tell.duck.length], null, true); run.near++; run.village.cheer(0, 0, 40); run.sound.play('cheer', { gain: 0.7 }); this.seenIt('duck'); } this.bonks = n; } if (this.arch && this.arch.s - s > 160) this.scraped = run.scrapes; } this.ix = this.wx = this.lift = 0; if (dt <= 0) return; this.rest -= dt; this.calmT = (this.calmT || 0) - dt; const end = run.wander ? 1e9 : route.HOME_S - 330;
+    while (this.i < this.list.length && s > this.list[this.i].go) { const m = this.list[this.i++]; if (m.at > end || run.chance) continue; if (PEOPLE.test(m.type)) { const n = this.held.length, low = s > 1200 && run.aboard < 27 && !/ring|trail/.test(m.type); this.people(low ? 'curve' : m.type, low ? { n: 4, off: 52 } : m.o, clamp(m.at - s, 170, TUNE.ahead)); if (this.held.length > n) this.seenIt(m.type); } else if (!(this.calmT > 0)) { this.trouble(m.type); this.seenIt(m.type); } }
     const h = f.heading, fx = Math.sin(h), fz = -Math.cos(h), D = run.drifters;
     // the ones we placed
-    for (const q of [...this.held]) { const d = q.d; q.t += dt; if (!D.list.includes(d)) { this.held.splice(this.held.indexOf(q), 1); continue; }
+    for (const q of [...this.held]) { const d = q.d; q.t += dt; if (q.to) { if (q.t > 0.7 && d.state === 'rise') d.state = 'float'; const k = smooth(0, 0.7, q.t); q.x = q.from.x + (q.to.x - q.from.x) * k; q.z = q.from.z + (q.to.z - q.from.z) * k; } if (!D.list.includes(d)) { this.held.splice(this.held.indexOf(q), 1); continue; }
       if (q.ring) { q.ring.a += q.ring.w * dt; q.x = q.ring.x + Math.cos(q.ring.a) * q.ring.r; q.z = q.ring.z + Math.sin(q.ring.a) * q.ring.r; } else { q.x += q.vel.x * dt; q.z += q.vel.z * dt; }
-      const dx = q.x - f.base.x, dz = q.z - f.base.z, a = dx * fx + dz * fz, side = dx * -fz + dz * fx; if (a > 90) q.y += clamp(this.level(a) + 3 + q.dy - q.y, -8 * dt, 14 * dt);
+      if (run.chance && run.chance.q === q) this.#inView(q, dt); const dx = q.x - f.base.x, dz = q.z - f.base.z, a = dx * fx + dz * fz, side = dx * -fz + dz * fx; if (a > 90 || run.chance && run.chance.q === q) q.y += clamp(this.level(a) + 3 + q.dy - q.y, -8 * dt, 14 * dt);
       if (q.d.state !== 'sweep') { d.x = q.x; d.y = q.y; d.z = q.z; }
       if (a < -90) { this.held.splice(this.held.indexOf(q), 1); D.drop(d.id); if (!q.free) run.missed(); }
     }
-    this.#dangers(dt, fx, fz); this.#wind(dt); this.#stones(dt); this.#look(dt);
+    this.#dangers(dt, fx, fz); this.#wind(dt); this.#stones(dt); this.#look(dt); this.aim.update(dt);
   }
   #dangers(dt, fx, fz) {
-    const { run } = this, f = run.flight; const all = [...this.danger]; for (const p of run.world.passers || []) if (!p.said) { p.said = 1; const q = { type: 'dragon', pos: p.pos, r: p.r, h: p.r * 0.7, t: 0, from: 1 }; this.danger.push(q); }
+    const { run } = this, f = run.flight; const all = [...this.danger]; for (const p of run.world.passers || []) if (!p.said) { p.said = 1; const q = { type: 'dragon', pos: p.pos, vel: p.vel, r: p.r, h: p.r * 0.7, t: 0, from: 1 }; this.danger.push(q); }
     for (const q of all) { q.t += dt; const p = q.pos, dx = p.x - f.base.x, dz = p.z - f.base.z, a = dx * fx + dz * fz, side = dx * -fz + dz * fx, dy = p.y - f.base.y, eta = a / 58;
       if (q.type === 'geese') { if (eta > 2.3 && q.g.pos) { const want = f.base.x + f.vel.x * eta; p.x += clamp(want - p.x, -q.aim * dt, q.aim * dt); p.y += clamp(f.base.y + 2 - p.y, -9 * dt, 9 * dt); } if (eta < 3 && !q.honk) { q.honk = 1; run.sound.play('birds', { pan: clamp(side / 60, -1, 1) }); } }
       if (q.type === 'cell') { const glow = smooth(300, 40, a); q.g.glow = glow; if (a > 120) p.y += clamp(f.base.y - p.y, -8 * dt, 8 * dt); if (a < 24 && !q.cracked) { q.cracked = 1; look.uFlashPos.value.copy(p); q.g.crack(); } }
@@ -100,13 +103,28 @@ export class Course {
   }
   // something hit the hill. side is where it came from; they go over on the far side, or the low one
   thump(type, side) {
-    const { run } = this, f = run.flight, rx = Math.cos(f.heading), rz = Math.sin(f.heading); this.rest = TUNE.rest; run.bumps++; f.addJolt(-side * rx * 5, 2.6, -side * rz * 5); if (f._roll) f._roll.v -= side * 2.6; f.speed *= type === 'tower' ? 0.74 : 0.88; run.row = 0; run.gapT = 2.2; run.rig.bump(1.1); run.ui.tea.jolt(1.6); run.emit('bump', f.base); run.slow = Math.max(run.slow, 0.45); run.hits.push(type); run.pop('Oof', null, true, '#ff6a45'); run.saidT = run.t;
-    const n = TUNE.bump[type] + (this.r() < 0.4 ? -1 : 0); run.knock(n, -side); this.seenIt('hit ' + type);
+    const { run } = this, f = run.flight, rx = Math.cos(f.heading), rz = Math.sin(f.heading); this.rest = /tower|arch|dragon/.test(type) ? 4.5 : TUNE.rest; run.bumps++; const K = /tower|arch/.test(type) && run.hits.filter(h => /tower|arch/.test(h)).length < 2 ? 0.5 : 1; f.addJolt(-side * rx * 5 * K, 2.6 * K, -side * rz * 5 * K); if (f._roll) f._roll.v -= side * 2.6 * K; f.speed *= type === 'tower' ? 0.74 : 0.88; run.row = 0; run.gapT = 2.2; run.rig.bump(1.1); run.ui.tea.jolt(1.6); run.emit('bump', f.base); run.slow = Math.max(run.slow, 0.45); run.hits.push(type); run.pop(HIT[type] || 'Oof!', null, true, '#ff6a45'); run.saidT = run.t;
+    const rocks = run.hits.filter(h => /tower|arch/.test(h)).length, n = Math.min(TUNE.bump[type] + (this.r() < 0.4 ? -1 : 0), /tower|arch/.test(type) ? type === 'arch' && !run.hits.includes('arch') ? 1 : rocks + (memory.flights ? 1 : 0) : 9); // the first knocks teach, the later ones cost
+     run.knock(n, -side); this.seenIt('hit ' + type);
   }
   close(type) { const { run } = this; run.near++; run.village.cheer(0, 0, 40); run.sound.play('cheer', { gain: 0.6 }); run.pop('Close!', null); this.seenIt('near ' + type); }
+  // the last one to fall is carried out ahead and off to their own side, and waits there. One good lean fetches them, waiting does not
+  lifeline(near) {
+    const { run } = this, f = run.flight, D = run.drifters, A = 172, r = near ? near.rig : this.out()[0]; if (!r) return null; const road = route.pathX(run.s + A), rest = this.drift(A), c = Math.cos(f.heading), sn = Math.sin(f.heading); let side = near ? Math.sign((near.x - f.base.x) * c + (near.z - f.base.z) * sn) || 1 : this.side; if (Math.abs(rest - road) > 70) side = -Math.sign(rest - road);
+    const to = V().set(rest + side * 49, f.base.y + 4, f.base.z - A); if (run.world.collide) for (let i = 0; i < 10; i++) { const h = run.world.collide(to, 24, run.hit) || run.hit; if (!h.hit) break; to.x += h.push.x + Math.sign(h.push.x || 1) * 2; } if (!this.clearTo(to)) { to.x = rest - side * 49; side = -side; if (!this.clearTo(to)) return 0; } const from = V().set(f.base.x + (to.x - f.base.x) * 0.25, f.base.y - 14, to.z + 30); // they pop up in front of us, never behind
+
+    for (const q of [...this.held]) { this.held.splice(this.held.indexOf(q), 1); D.drop(q.id); } const vel = V(), d = D.spawn({ id: r.id, pos: from, vel, hold: true }); if (!d) return null; d.state = 'rise'; // cannot be had until the wind has set them down
+    const h = { d, id: d.id, x: from.x, y: from.y, z: from.z, dy: 1, vel, t: 0, ring: null, free: true, born: run.s, to, from }; this.held.push(h); this.aim.only = d; this.calmT = 6; return h;
+  }
+  // nothing but air between our eyes and that place
+  clearTo(p) { const { run } = this, c = run.rig.cam.position, w = run.world; if (!w.collide) return true; for (let i = 2; i <= 12; i++) { const h = w.collide(this.v.copy(c).lerp(p, i / 12), 4, run.hit) || run.hit; if (h.hit) return false; } return true; }
+  // while the last chance lasts they drift along the edge of the picture and never out of it
+  #inView(q, dt) { const { run } = this, f = run.flight, cam = run.rig.cam, c = Math.cos(run.rig.h), s = Math.sin(run.rig.h), dx = q.x - cam.position.x, dz = q.z - cam.position.z, a = Math.max(30, dx * s - dz * c), side = dx * c + dz * s, lim = a * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * 0.68, over = Math.abs(side) - lim; if (over > 0) { const k = Math.sign(side) * Math.min(over, 130 * dt); q.x -= k * c; q.z -= k * s; if (q.to) { q.to.x -= k * c; q.to.z -= k * s; } } }
+  // not many left: friends float in close by, a little to the side, and nothing new gets in the way while we fetch them
+  rescue() { const { run } = this, n = this.held.length; this.people('curve', { n: 4, off: 38 }, 200); this.calmT = 7; if (this.held.length > n) this.seenIt('rescue'); }
   // rock: one hit each, and a cheer for squeezing by
   #stones() {
-    const { run } = this, f = run.flight, w = run.world; if (!w.course || !w.collide) return; for (const c of w.course) { const a = c.s - run.s; if (a > 60 || a < -70) continue; const m = this.seen.get(c.id) || { min: 1e9 }; this.seen.set(c.id, m); if (a > -20 && a < 30) { this.v.copy(f.base); const h = w.collide(this.v, 0, run.hit) || run.hit; m.min = Math.min(m.min, h.dist - 24); } if (a < -45 && !m.done) { m.done = 1; if (!m.hit && m.min > 0 && m.min < TUNE.near + 6) this.close(c.type); } }
+    const { run } = this, f = run.flight, w = run.world; if (!w.course || !w.collide) return; for (const c of w.course) { const a = c.s - run.s; if (a > 60 || a < -70) continue; const m = this.seen.get(c.id) || { min: 1e9 }; this.seen.set(c.id, m); if (a > -20 && a < 30) { this.v.copy(f.base); const h = w.collide(this.v, 0, run.hit) || run.hit; m.min = Math.min(m.min, h.dist - 24); } if (a < -45 && !m.done) { m.done = 1; if (c.type !== 'arch' && !m.hit && m.min > 0 && m.min < TUNE.near + 6) this.close(c.type); } }
   }
   stone(id, type, side) { const m = this.seen.get(id) || { min: 0 }; this.seen.set(id, m); if (m.hit || this.rest > 0) return false; m.hit = 1; this.thump(type || 'tower', side); return true; }
   #wind(dt) {

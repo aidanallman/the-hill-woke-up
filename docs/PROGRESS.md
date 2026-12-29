@@ -98,3 +98,37 @@ First public build 03:28 on Dec 29 from fa3f509, at https://aidanallman.github.i
 - rest 23, 24, 23 at 0:45, 20, 22, 22 at 1:00, lost at 173, 181, 181 s
 **Looked at.** Load frame by frame in both shapes, "Tap to try again" with and without the still, key hint, arrow steering, Escape and Enter, tapping a sheep, soft and rough landing (Bump, three over), reduced motion (title camera still, shake switched off).
 **Weak.** A resting hand is only 2 to 4 down at 1:00 and loses at the very end of its luck: two near variants of the tuning got it home with 10 and 11. It gets shoved into waiting people when stone pushes it aside. An off-screen arrow can still sit on top of a ring at the edge. Real phone still unchecked.
+
+## Lark, whole clouds and weather you can see through (05:30, Dec 29)
+- **Square holes.** `netArrays` in `src/world/nets.js` never draws the outermost layer of its box, and coarse cloud shapes (and one herd dragon body) reached it, so a square of skin was missing. One empty cell all round now. Checked by counting open edges on every cloud, cell and body at every resolution: none. Towers and arches stay open underneath on purpose. The gain is a few dozen triangles.
+- **White.** `Veil` in `src/world/Storm.js` is two sheets: one behind the hill that may go fully white (it hides the change of scenery), one in front that is half strength at most and thin over the village. Numbers in `veils()` in World.js.
+- **Lightning.** Capped in `cloudShade`, `lookSky` and the glow round a cracking cell in Cells.js. That glow, close to the camera, was what blanked the picture at 2:21.
+- **Cloud sheet.** It sinks into a trough between camera and hill (`uLane` in CloudSea.js). Only the picture: `heightAt` is unchanged, so play is too.
+- **Weak.** A storm cloud melting out of the way leaves a loose shred for a moment near the last wall, and very near clouds show straight coarse edges.
+
+## Pilot, third shift (Dec 29, morning)
+
+**New.** `src/game/aim.js` picks the one person best placed to be caught and works out where on the hill they would come down if the player let go now. The interface draws a patch there: dashed and pale off the hill, gold on it, and gold means they will be caught. A catch lands on the patch. At most two names on screen, on slate; one danger sign at a time; nothing is marked that is hidden behind rock or roofs (`#plain` in game.js).
+**Last chance.** Under ten, once a flight: `#lastChance` in run.js, `lifeline` in course.js. Slow motion, one friend 49 m off to their own side, reach 20 m. Caught: everybody back up to 13.
+**Fairness.** `knock()` caps what hits may take when there were over 20 aboard in the last 45 s. The warning at 14 brings four friends and nine easier seconds, only for a hand that has steered in the last 8 s. Early stone hits cost 1, 2, then full price. `reach.x` shrinks to a tenth when nobody has steered for 8 s, so a resting finger catches nobody.
+**Teaching.** `#teach` in game.js: lean both ways, tap only, duck for the first bridge. `src/ui/scoop.js` is the rescue picture, once.
+**Endings.** `src/ui/card.js` paints both. `memory.far` is the furthest a lost flight has got.
+**Tool.** `node tools/film.mjs gentle --from 11 --to 40 --every 1 --out shots/x` films a bot; `--when 30 --then "js"` changes something on the way (autoplay takes the last two as well).
+
+## Pilot, finishing touches (06:25, Dec 29)
+- **Shouts.** `#seat` in `src/ui/chalk.js` finds each one a free place near where it belongs. `ui.js` tells it the room the hint takes (`chalk.hint`). In two herd flights, phone and laptop, no shout or danger sign touched a name.
+- **Rock.** Stone between camera and hill is drawn by `melt` and `archMelt` in `src/world/Needles.js`: depth first, then a real see-through fade. All other stone is plain. The first three frames after planting draw it once so the graphics card has met it.
+- **Second flight.** Clear eyes checked after a lost flight and after a landing.
+- **Weak.** Clouds close to the camera still fade through fine grain. The rock fade was not timed against the old one, nor on a real phone.
+
+## Pilot, last round before the freeze (Dec 29, morning)
+
+**Shorter middle.** `T` in `src/world/route.js`: needles 32 s (was 45), weather 26 (40), herd 22 (30), home 24 (30). Meadow and clouds as they were. The whole way is 6435 m (was 8280). Landing geography hangs off `HOME_S`, so it only moved closer. Music goes by stage name and the lighthouse line by share of the way, so both follow by themselves.
+**What moved, for the trailer.** Metres from the start: needles 1755 to 3195, storm 3195 to 4365, herd 4365 to 5355, home 5355 to 6435. Arches at 2475 and 3025, the second one has a waterfall over it. Neighbours cross our line 380 and 850 m into the herd (were 385, 830, 1170). The light starts turning rose 610 m into the herd, so shots 9c (1000) and 9d (1180) in `tools/trailer/shots.js` need a place below 600 to stay honey coloured. Shots 1 to 7 find their own places.
+**One voice.** `#talk` in `src/ui/ui.js` decides who may speak, by rank: last chance, the goal (first thing said, at 0:08, for 3.7 s), wind, a hit, duck, loud banner, rescue picture, a lesson, a catch, a banner, hold on, the leaning lesson. The rest wait (`wait` in chalk.js, `queue` in line.js) and go stale after a few seconds. One name at most, hidden while anything but a banner speaks.
+**Lessons.** `ui.chalk.ask` from `#teach` in run.js: the cup and the patch, once each, first two flights. The cup steps aside (`#aside` in tea.js) for a patch, the rescue picture and the duck hand.
+**First swipes.** `SOFT` in run.js, at most until 0:44: `village.slide.soft` makes everybody catch the rim, so a lean alone loses nobody. Geese still cost.
+**Last chance.** `lifeline` starts them inside the picture, `#inView` in course.js keeps them there, the camera pulls back. With rock in the way it waits up to 4 s, then it is not offered.
+**Neighbours.** Two cross our line (was three on a strong laptop), they swing wide and drop sooner, the little one and the big one keep off our wings (`_flyFamily` in Herd.js). Gold chevrons by the danger sign point to the clear side and go when we are clear.
+**Cost and praise.** `graze` costs one person, at most every 4 s. A clean duck gets a word. The second bridge pours water.
+**Bells.** `BELLS` in words.js: 10, 35, 50. Save and Keep flying are off the postcard (the code for both is still there).
