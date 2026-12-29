@@ -131,7 +131,7 @@ const P = keys([[-0.5, 84, 14.5, 42, 34, -8, 8.2, 4.6], [0.9, 80, 13.5, 40, 34, 
       const N = ui.title, cv = ui.titleCv; cv.style.visibility = 'visible'; for (const c of cv.parentNode.children) if (c !== cv) c.style.visibility = 'hidden'; const up = N.update.bind(N); N.update = () => {}; this.title = dt => up(dt, { w: innerWidth, h: innerHeight, hand: null, handText: '' }); this.N = N; const o = world.homeSpot; T.cam = t => { const h = o.heading || 0, p = at(-66 - t * 0.7, 38, 100 - t * 1.6, h, o.pos); aim(p, at(11, 29.5, -20, h, o.pos), 50); }; world.herd.object3d.position.y = -4000; // the others would fly straight through the letters
       return run.phase + ' with ' + run.aboard; },
     step(t, dt) { run.phaseT = 0.5; if (t > 0.5) { if (!this.on) { this.on = 1; this.N.on(); } this.title(dt); } },
-    draw(t) { const a = ss(0.72, 0.9, t), b = ss(0.8, 0.98, t); /* the link stays two full seconds */ lines('Play it free in your browser', 1375, 84, a); lines('aidanallman.github.io/the-hill-woke-up', 1480, 63, b); },
+    draw(t) { const a = ss(0.5, 0.64, t), b = ss(0.54, 0.68, t); /* the link stays well over two seconds */ lines('Play it free in your browser', 1375, 84, a); lines('aidanallman.github.io/the-hill-woke-up', 1480, 63, b); },
   };
   const lines = (text, y, most, k) => { if (k <= 0) return; const size = Math.min(most, most * 880 / Hand.measure(text, most)); og.save(); og.globalAlpha = k; og.shadowColor = 'rgba(12,24,34,.5)'; og.shadowBlur = 22; Hand.write(og, text, 500, y, size, { align: 'center', color: EDGE, weight: 25 }); og.shadowColor = 'transparent'; Hand.write(og, text, 500, y, size, { align: 'center', color: INK, weight: 12.5 }); og.restore(); };
 

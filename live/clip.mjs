@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A vertical time-lapse of real events, exact to the frame and streamed straight into ffmpeg.
-//   node live/clip.mjs                      the whole night in 28 seconds, to deliverables/raw/liveview.mp4
+//   node live/clip.mjs                      the whole night in 30 seconds, to deliverables/raw/liveview.mp4
 //   node live/clip.mjs --from 21:43 --to 23:30 --dur 26 --out deliverables/raw/night.mp4
 //   --log FILE   another events file instead of live/data/events.jsonl, to rehearse the ending without touching the record
 //   --from/--to  clock time of the night (HH:MM), a time in ms, or left out for the whole night
@@ -15,7 +15,7 @@ import { readAll } from './server.mjs';
 const a = {}; const v = process.argv.slice(2); for (let i = 0; i < v.length; i++) if (v[i].startsWith('--')) a[v[i].slice(2)] = v[i + 1] === undefined || v[i + 1].startsWith('--') ? '1' : v[++i];
 const events = readAll(a.log && resolve(a.log)), first = events[0].t, TZ = -6 * 36e5; // the hill keeps US Central winter time
 const when = (s, dflt) => { if (!s) return dflt; if (/^\d{10,}$/.test(s)) return +s; const m = /^(\d{1,2}):(\d{2})$/.exec(s); if (!m) throw new Error('time looks like 23:05'); const day = Math.floor((first + TZ) / 864e5) * 864e5 - TZ; let t = day + (+m[1] * 60 + +m[2]) * 6e4; if (t < first - 6e4 * 30) t += 864e5; return t; };
-const t0 = Math.round(when(a.from, first - 4000)), t1 = Math.round(when(a.to, events.at(-1).t + 9000)), dur = +(a.dur || 28), fps = +(a.fps || 30), w = +(a.w || 1080), h = +(a.h || 1920), out = resolve(ROOT, a.out || 'deliverables/raw/liveview.mp4');
+const t0 = Math.round(when(a.from, first - 4000)), t1 = Math.round(when(a.to, events.at(-1).t + 9000)), dur = +(a.dur || 30), fps = +(a.fps || 30), w = +(a.w || 1080), h = +(a.h || 1920), out = resolve(ROOT, a.out || 'deliverables/raw/liveview.mp4');
 const dflt = [join(process.env.HILL_RAW || 'deliverables/raw', 'liveview-music.wav'), join(ROOT, 'deliverables/raw/liveview-music.wav')].find(existsSync) || '', music = a.music === 'none' ? null : a.music ? resolve(ROOT, a.music) : existsSync(dflt) ? dflt : null;
 mkdirSync(dirname(out), { recursive: true }); const tmp = out.replace(/\.mp4$/, '') + '.part.mp4';
 if (!events.some(e => e.type === 'milestone' && /\bfinal release\b/i.test(e.text || '') && e.t <= t1)) console.log('No milestone with the words "final release" in this log: the clip will end without the eye opening.');

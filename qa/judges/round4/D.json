@@ -1,0 +1,193 @@
+{
+ "panel": "D",
+ "device": "laptop",
+ "runs": [
+  {
+   "ending": "Seed 231: lost at about 2:40 with 9 aboard (needed ten). 'The hill went back to sleep. Got as far as the big dragons.'",
+   "notes": "First-timer play: slow, rough mouse steering. Poke, wake-up and take-off understood at once. Rocks, tea tilt and 'Duck! Mouse down' cost most passengers; lost the rest in the storm. Arrow keys also tried."
+  },
+  {
+   "ending": "Seed 232: won at about 3:05 with 21 home, one bell of three. 'A brisk sort of flight. The chapel would like a word.'",
+   "notes": "Chased rings, got 3 and 5 in a row, peaked at 34 aboard, then lost a batch in the storm and more to the big dragons and geese. Lean left, right, centre between rings was enough to do well. The landing at the lighthouse is the best picture in the game."
+  }
+ ],
+ "people": [
+  {
+   "name": "Dmitri",
+   "age": 31,
+   "stop_scrolling": 7,
+   "beauty": 8,
+   "fun": 6,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 5,
+   "overall": 6,
+   "best": "Catch streaks, the three bells (10/35/50) and a fixed route give a reason to fly it again and do better.",
+   "worst": "The skill is mostly 'put the mouse where the yellow ring says'. I see no risk-for-reward choice, no time, no visible score besides heads, and streaks ('5 in a row!') flash by without any visible payoff.",
+   "would_quit_at": "never in the first run; 2 or 3 runs total, then done unless 50 turns out to need real routing",
+   "says": "Gorgeous, and the second run was clearly better than the first, but show me what a great run is made of."
+  },
+  {
+   "name": "Sofia",
+   "age": 13,
+   "stop_scrolling": 9,
+   "beauty": 9,
+   "fun": 9,
+   "clear_without_help": 7,
+   "original": 9,
+   "finished": 9,
+   "would_share": 9,
+   "overall": 8,
+   "best": "Poking a hill and it turns out to be a dragon with a whole village and sheep on its back, then the sheep parachute in with names.",
+   "worst": "Sometimes there are so many umbrellas, names, rings and red signs that I don't know which one is mine.",
+   "would_quit_at": "never",
+   "says": "The hill is a DRAGON and it has a windmill on it, I'm showing everyone."
+  },
+  {
+   "name": "Wei",
+   "age": 40,
+   "stop_scrolling": 8,
+   "beauty": 9,
+   "fun": 7,
+   "clear_without_help": 7,
+   "original": 8,
+   "finished": 8,
+   "would_share": 7,
+   "overall": 7,
+   "best": "The cold open: title grown out of turf, one instruction, eye, take-off. Then four very different skies and a real ending with a postcard. Few contest entries have this arc.",
+   "worst": "The middle minute is one repeated action under a pile of overlays (name tags, rings, ticks, edge arrows, banners, bursts), and the wind arrows point one way while the word says the other.",
+   "would_quit_at": "never",
+   "says": "Easily among the most polished AI-made entries I've seen; the flying is thinner than the pictures."
+  },
+  {
+   "name": "Fatima",
+   "age": 58,
+   "stop_scrolling": 7,
+   "beauty": 9,
+   "fun": 6,
+   "clear_without_help": 5,
+   "original": 8,
+   "finished": 8,
+   "would_share": 5,
+   "overall": 6,
+   "best": "'Poke the hill' with a little hand. I clicked, and something wonderful happened, and moving the mouse was all I needed.",
+   "worst": "Messages arrive faster than I can read them, in several places at once. I did not understand the yellow circles for a while, and whether the arrows meant the wind or where I should go.",
+   "would_quit_at": "2:05, the storm, if it were going badly: dark, busy, and names disappearing",
+   "says": "It is like a lovely picture book that keeps shouting at me."
+  },
+  {
+   "name": "Noah",
+   "age": 27,
+   "stop_scrolling": 8,
+   "beauty": 8,
+   "fun": 7,
+   "clear_without_help": 6,
+   "original": 8,
+   "finished": 7,
+   "would_share": 6,
+   "overall": 7,
+   "best": "Teaching happens in play: the hand, 'Now the other way', the tea cup as a tilt gauge. Red banners carry words and faces, so colour is never the only signal for a loss.",
+   "worst": "The landing ring is a thin yellow outline on orange wings and yellow-green grass, and it fades further in places; for me it often melts into the background. The count turning orange or red differs mostly in hue until 'need ten' appears.",
+   "would_quit_at": "never, though I'd be squinting in the green and storm stretches",
+   "says": "Outline that ring in dark and stop the arrows arguing with the text, and I'd have very little to complain about."
+  }
+ ],
+ "live_view": [
+  {
+   "name": "Dmitri",
+   "fun_to_watch": 4,
+   "understood": 7,
+   "charm": 7,
+   "overall": 5,
+   "worst": "Nothing to do and little to anticipate; the hill below is idle while one caption at the top carries it."
+  },
+  {
+   "name": "Sofia",
+   "fun_to_watch": 8,
+   "understood": 7,
+   "charm": 9,
+   "overall": 8,
+   "worst": "Lots of tiny animals at the bottom are hard to tell apart, and I can't press them."
+  },
+  {
+   "name": "Wei",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "It reads as a charming summary with captions; I can't see real agent work (what broke, what changed in the game) behind 'rebuilt the middle of the game'."
+  },
+  {
+   "name": "Fatima",
+   "fun_to_watch": 7,
+   "understood": 6,
+   "charm": 9,
+   "overall": 7,
+   "worst": "'AI agents' means little to me, and small name cards sit half hidden behind other things."
+  },
+  {
+   "name": "Noah",
+   "fun_to_watch": 6,
+   "understood": 7,
+   "charm": 8,
+   "overall": 7,
+   "worst": "Three competing text layers (headline caption, faint name tags, bottom icon bar); the faded tags are unreadable and the caption covers the middle of the scene."
+  }
+ ],
+ "top_fixes": [
+  {
+   "what": "Make the wind warning say one direction only: the big arrow must point the way the player should move, or be drawn clearly as wind (streaks, no arrowhead) with the instruction arrow next to the word.",
+   "where": "storm, 1:47 and 1:59 (seed 232: arrow points right beside 'Lean left'); 2:19 (seed 231: arrow points left beside 'Lean right')",
+   "why": "It reads as two opposite orders at the moment a mistake costs passengers.",
+   "severity": 1
+  },
+  {
+   "what": "Thin out the overlays: show one name tag and one ring for the nearest catch only, and at most one banner or burst at a time.",
+   "where": "0:35 to 2:30, worst at 0:52, 2:10 and 2:40",
+   "why": "Targets, hazards and news compete; a new player cannot tell which mark is theirs, and the dragon gets buried.",
+   "severity": 2
+  },
+  {
+   "what": "Give the landing ring a dark outer edge and a solid fill pulse so it holds on orange wing, yellow grass and in the storm.",
+   "where": "whole flight, e.g. 1:47 and 2:25 of seed 231, 2:16 of seed 232",
+   "why": "It is the main instruction and it is thin, pale and sometimes nearly invisible, worse for red-green colour blindness.",
+   "severity": 2
+  },
+  {
+   "what": "Make streaks and big catches matter on screen: a visible multiplier or bonus passenger, and list best streak and lost passengers on the postcard, with personal best.",
+   "where": "'3 in a row!' / '5 in a row!' and the end card",
+   "why": "Skilled players have little to master beyond the head count.",
+   "severity": 2
+  },
+  {
+   "what": "Add one real choice to the steering, such as two groups falling where only one can be reached, or a risky line past rocks with a rare passenger, and signal it clearly.",
+   "where": "the middle minute, 1:00 to 2:00",
+   "why": "Following the next ring becomes the same action over and over.",
+   "severity": 2
+  },
+  {
+   "what": "Limit how far the camera and dragon pitch so the village top stays in view.",
+   "where": "mouse near the bottom or during climb/dive (seed 232 0:19 to 0:22, seed 231 1:23)",
+   "why": "The village goes edge-on or disappears behind the dragon's belly and the ring collapses to a line, so the catch cannot be judged.",
+   "severity": 2
+  },
+  {
+   "what": "After a failed 'Last chance' catch, go straight to the sleep ending or say plainly that it is over.",
+   "where": "seed 231, 2:25 to 2:40",
+   "why": "The card says the flight goes on only if Clementine is caught, the count stayed at 9 and the flight carried on for several seconds into a new sky before ending, so the loss was unclear.",
+   "severity": 3
+  },
+  {
+   "what": "Make the end card's advice line and passenger faces bigger.",
+   "where": "postcard",
+   "why": "The retry tip ('start round the rocks while they are far') is the smallest text on the card.",
+   "severity": 3
+  }
+ ],
+ "bugs": [
+  "Seed 232 at 1:47.6 and 1:58.9: 'Lean left' label under an arrow pointing right. Seed 231 at 2:19.1: 'Lean right' under an arrow pointing left.",
+  "Seed 232 at 0:21.5: camera shows only the dragon's belly and legs; village hidden, landing ring floating at the left wing. At 0:19.5 and 1:12.4 (also seed 231 1:23.8) the back is edge-on and the landing ring is a flat line.",
+  "Seed 231 at 2:25 to 2:38: 'Last chance! Catch Clementine and the flight goes on' shown, count stayed 9, flight continued into the next sky before the lost postcard appeared (may be intended delay)."
+ ]
+}

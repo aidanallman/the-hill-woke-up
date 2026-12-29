@@ -4,6 +4,8 @@ A tiny village sits on a grassy hill. At dawn the hill opens one enormous eye, u
 
 You fly the hill.
 
+![The eye opens beside a sheep](docs/pictures/eye.jpg)
+
 **Play it:** https://aidanallman.github.io/the-hill-woke-up/
 
 Works in a normal browser on a phone or a computer.
@@ -17,6 +19,11 @@ Works in a normal browser on a phone or a computer.
 **Watch it being made:** https://aidanallman.github.io/the-hill-woke-up/watch/
 
 A small studio of AI agents built this overnight. The page above replays their night on the hill, made from the real log of what each one did.
+
+| | |
+|---|---|
+| ![Taking off](docs/pictures/take-off.jpg) | ![Umbrellas by the waterfalls](docs/pictures/umbrellas.jpg) |
+| ![The storm](docs/pictures/storm.jpg) | ![The night shift, the view of the team at work](docs/pictures/night-shift.jpg) |
 
 ## What is inside
 

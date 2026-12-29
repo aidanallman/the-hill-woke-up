@@ -1,0 +1,41 @@
+{
+ "round": "round4",
+ "judges": 20,
+ "panels": 4,
+ "game": {
+  "stop_scrolling": 8.15,
+  "beauty": 8.4,
+  "fun": 6.4,
+  "clear_without_help": 6.65,
+  "original": 8.15,
+  "finished": 7.85,
+  "would_share": 6.75,
+  "overall": 7.05
+ },
+ "median_overall": 7,
+ "lowest": [
+  "Chidi 41 (phone) 6: Too much arrives at once: yellow rings, dotted lines, names, arrows, warning triangles and banners, and I could not tell which to obey.",
+  "Rosa 71 (phone) 6: The messages leave before I finish reading, and I did not know if 'down a bit' meant my finger or the dragon.",
+  "Ji-woo 16 (phone) 6: Very forgiving and one verb: slide to the ring, wait, slide again. Flinging it side to side for 20 seconds cost nothing.",
+  "Kwame 19 (phone) 6: It is one move, slide left or right under the ring, for about three minutes, and rocks and geese barely change what the thumb does.",
+  "Dmitri 31 (laptop) 6: The skill is mostly 'put the mouse where the yellow ring says'. I see no risk-for-reward choice, no time, no visible score besides heads, and streaks ('5 in a row!') flash by without any visible payoff.",
+  "Fatima 58 (laptop) 6: Messages arrive faster than I can read them, in several places at once. I did not understand the yellow circles for a while, and whether the arrows meant the wind or where I should go."
+ ],
+ "phone": 6.9,
+ "laptop": 7.2,
+ "would_quit": [
+  "Chidi: 1:15, after hitting rocks several times without knowing how early to move",
+  "Rosa: 1:20, at the ducking and rocks",
+  "Ji-woo: 1:30, same catch loop in new scenery and no reason to chase the second bell",
+  "Leo: 2:05, the storm is dark, the same leaning goes on and the signs mean nothing to him",
+  "Kwame: 1:40, after the second rock it feels like the same catch on repeat",
+  "Fatima: 2:05, the storm, if it were going badly: dark, busy, and names disappearing"
+ ],
+ "live_view": {
+  "judges": 20,
+  "fun_to_watch": 6.55,
+  "understood": 6.85,
+  "charm": 8,
+  "overall": 6.7
+ }
+}
